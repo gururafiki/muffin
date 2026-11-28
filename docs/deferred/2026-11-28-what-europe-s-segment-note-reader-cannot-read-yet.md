@@ -63,23 +63,29 @@ letter-spacing broke the name. Each loss in the gate was read with every rule to
     traced.
 15. **Footnote digits in names** (`UK and Ireland 1`): stored as written.
 
-**THE LARGEST REMAINING CAUSE IS A NOTE WITH NO `<table>`, not a table rule.** Split by outcome, the
-2,280 FY2022+ reports in the v2 gate read:
+**A NOTE WITH NO `<table>` IS AS COMMON AS ONE WHOSE TABLES ARE NOT READ, AND IT IS THREE SHAPES.**
+Every report production held on 2026-11-28 (2,366 since FY2022), by what its note block holds:
 
-| | Reports | GB | SE | NO | DK | BE | IT |
-|---|---|---|---|---|---|---|---|
-| place a split | 878 | 321 | 172 | 58 | 16 | 29 | 10 |
-| no note block | 227 | 135 | 38 | 13 | 8 | 5 | 1 |
-| **a block with no `<table>`** | **876** | 217 | 225 | 124 | 92 | 52 | 42 |
-| tables, none read | 299 | 104 | 65 | 31 | 1 | 18 | 12 |
+| Block | All | GB | SE | NO | DK | FI | NL | BE | FR | IT | ES |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| a `<table>` | 1,211 | 425 | 237 | 89 | 17 | 61 | 147 | 47 | 78 | 56 | 46 |
+| positioned spans | 221 | 12 | 43 | 45 | 46 | 8 | 14 | 24 | 2 | 23 | 2 |
+| neither | 706 | 205 | 182 | 79 | 46 | 41 | 31 | 28 | 11 | 66 | 14 |
+| no note block | 228 | 135 | 38 | 13 | 8 | 16 | 5 | 5 | 3 | 2 | 1 |
 
-(The placed count comes from this split's own predicate, so it reads 878 where the PR counted 806
-of 2,146.) Novo Nordisk is the example: its block is 2,212 `<span>`s. Each line of the page is one
-absolutely positioned span (`left`, `top` inline), and its cells are runs separated by spacer spans
-of stated width (`Net sales` · 289,456 · 271,764 · 215,098 · 19,608 …). The rows and their order can
-be recovered; a column follows from the run order and the header lines. This is Airbus's shape,
-which cause 6 recorded as "not read, by design". At 876 reports it is the main reason Denmark and
-Norway read so little.
+- **Positioned spans (221)** are Novo Nordisk's shape, and Airbus's (cause 6). Each line of the page
+  is one absolutely positioned span (`left`, `top` inline), and its cells are runs separated by
+  spacer spans of stated width (`Net sales` · 289,456 · 271,764 · 215,098 · 19,608 …). The rows and
+  their order can be recovered, and columns follow from the run order and the header lines. These
+  are most of Denmark's and Norway's misses.
+- **Neither (706)** is mixed. A sample of ten held:
+  - single-segment prose with nothing to read (a North Sea producer, an Italian group);
+  - tables tagged as bare text with the layout gone. Cloetta, Lundbeck and a Swedish property
+    company read `Hyresintäkter 2 890 2 597 - - …`, where a space is both the thousands separator
+    and the cell break, so the figures are ambiguous;
+  - `div` layouts with no positions (Smiths Group, a Norwegian group).
+- A first count read this as 876 positioned blocks. That counted every block with no `<table>`,
+  not every positioned one.
 
 **Parity against the SEC (2026-11-28), read from this machine:**
 - Shell FY2024-FY2025: segments (6) and regions (4) equal SEC's to the million, member by member
@@ -99,8 +105,10 @@ Norway read so little.
   search choose; gate over the drained reports first.
 - Causes 8 and 10: a subtotal member between segments and the total. Measure how many reports
   carry one before writing the rule, since `segment_member_class` already names subtotals for SEC.
-- A positioned-line reader for blocks with no `<table>` (876 reports): one row per absolutely
-  positioned span, cells as the runs between spacers. The user decides whether to build it.
+- A positioned-line reader for the 221 positioned blocks: one row per absolutely positioned span,
+  cells as the runs between spacers. The user decides whether to build it. The bare-text tables are
+  ambiguous where a space is the thousands separator; leave them unless a rule can be proven on
+  the figures adding up.
 - After the drain, count `no_anchor`, `no_kind` and `no_note` by country and language before
   writing any other new rule.
 - Footnote digits: strip a trailing ` 1`..` 9` only where the table carries a matching footnote.
