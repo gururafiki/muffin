@@ -6642,6 +6642,36 @@ muffin-ingest#213, muffin-deployment#560. Record: the Phase 6c spec, "Step 7 as 
   trap as 2026-10-26: count runs before retrying.
 - **filings.xbrl.org at 8 s a request held for the whole drain**: 575 lists and 2,456 reports with
   no 429. Its xBRL-JSON compresses ~16× as zstd Parquet (9.1 GB held as 579 MB).
+- **A GATE OF NINE CAPTURED REPORTS SAID 8 OF 9; THE DRAIN'S FIRST READS SAID 44 OF 207.** The nine
+  were chosen to cover table shapes and so had none of the common transport problems. The largest
+  was pdf2htmlEX splitting words with empty spans, which a reader joining cells with spaces turns
+  into `Cle an A ir`. **Gate a reader over every document production holds before draining**, not
+  only over the fixtures it was written from. Version 2 (muffin-ingest#214) took the whole held set
+  from 492 to 806 of 2,146 reports placing a split.
+- **FIXING A PARSER CAN EXPOSE READS THAT WERE RIGHT BY ACCIDENT.** Joining words correctly made
+  Schroders' split disappear: version 1 had skipped a sentence's `included in note 1(b)` only
+  because the letter-spacing broke its words. VBG's total earned its metric the same way. Each loss
+  in the gate was re-read with every rule switched off in turn, which named the rule each time. A
+  loss is not a regression until you know which rule it depends on.
+- **COUNT THE SHAPE YOU MEAN, NOT ITS ABSENCE.** "876 blocks with no `<table>`" read as 876
+  positioned layouts like Novo Nordisk's. Classified, they were 221 positioned, 706 mixed
+  (single-segment prose, tables tagged as bare text, `div` layouts), and the rest. The first number
+  would have sized a reader for four times its yield.
+- **PARITY AGAINST A SECOND REGULATOR IS MEMBER BY MEMBER.** Shell's and TotalEnergies' ESEF
+  segments and regions equal their SEC 20-F splits to the million for FY2024-FY2025. Totals alone
+  would also have matched for a split with two members swapped.
+
+### Taiwan's segment note (2026-11-28, probe only)
+
+Record: `docs/deferred/2026-11-28-taiwan-s-segment-note-is-in-its-pdf-reports.md`. Nothing built.
+
+- **MOPS's XBRL report carries no segment note; its PDF report does.** `t164sb01` renders the filed
+  iXBRL in big5: 120-151 `tifrs-notes` concepts and no dimension but `ComponentsOfEquityAxis`, for
+  TSMC, Hon Hai, Delta and Formosa Plastics alike. The IFRS 8 note is in
+  `202504_<code>_AI1.pdf` on `doc.twse.com.tw` (`t57sb01 step=1` lists a year, `step=9` returns a
+  one-time `/pdf/` link). It has a real text layer, and its tables add up to revenue.
+- **The node now reaches it at 94 KB/s**, against ~10 KB/s on 2026-11-26. One measurement says the
+  route works today; it does not say it stays fast.
 
 ## Running an OpenSandbox server locally
 
