@@ -1051,3 +1051,13 @@ not name (`Ireland, UK`, `Amerika2`) or junk (`(a), (b)`).
 
 **Known cost:** in two filers, a regional-segments table now takes the geography axis first and
 displaces a finer country table.
+
+**Version 5 live, and `esef` enabled (2026-11-28):** rolled at 21:17 UTC, deployed at 21:29, re-read
+by `ugbscsac` (172 runs, 0 failed; 356 rows changed, 495 retracted). In production after it:
+- identical-axis pairs went from 8 to 5;
+- of 1,068 FY2022+ geography splits, none is a list of divisions;
+- Lagercrantz serves its divisions once, as segments;
+- 529 securities hold an ESEF split, 518 of them for FY2023 or later.
+
+`esef` was enabled by muffin-deployment#564 (deployed at 23:01, 10 coverage countries). Its
+registry and floor schedules went RUNNING with muffin-ingest#216 (rolled at 23:06).

@@ -4803,11 +4803,16 @@ Decisions (the user, 2026-11-26):
         geography table with no place in any reading is now refused; glued footnote markers
         tolerated; a place row for UK, Ireland, Southern Europe, Amerika. Gate: 41 removed, 24
         replaced by real geography, 19 gained, 41 regional segments moved to geography, placing
-        1,249 -> 1,242. Roll, deploy, re-read, then enable.
-  - [ ] Enable `esef` (muffin-deployment#564, green; its migration is ordered after #565's) and
-        declare `esef_registry` and `esef_filers_floor` RUNNING (muffin-ingest#216, green): merge
-        and deploy #564, then merge and roll #216 after a dry run of the floor, once `dezgigyx`
-        is read.
+        1,249 -> 1,242. Rolled 21:17 UTC, deployed 21:29, re-read `ugbscsac` (172 runs, 0
+        failed, 356 rows changed, 495 retracted). Production after it: identical-axis pairs 8 -> 5
+        (OVHcloud's product lines are its segments; Halma 2022), and of 1,068 FY2022+ geography
+        splits none is a list of divisions. 529 securities hold an ESEF split, 518 for FY2023+.
+  - [x] 2026-11-28: `esef` enabled (muffin-deployment#564, deployed 23:01 UTC, 10 coverage
+        countries) and its registry and floor schedules declared RUNNING (muffin-ingest#216, rolled
+        23:06; one EDINET run killed and re-executed). The floor's first tick, 09:15 UTC on 11-29,
+        dry-ran at 24 runs; every list was fetched on 11-28, so it should ask the index nothing.
+  - [ ] Check the first floor tick (11-29 09:15) asked nothing new, and render a Danish and a
+        Swedish stock page against live data (Novo Nordisk, Lagercrantz).
   - [ ] Parity against SEC 20-F filers (Shell, Novo, Sanofi, TotalEnergies), read in a gate (the
         registry skips them by decision 2); per-language skip audit over the first drain.
 - [ ] 8. F: probe Taiwan MOPS's segment note; result back to the user.
