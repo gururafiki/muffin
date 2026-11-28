@@ -4772,16 +4772,16 @@ Decisions (the user, 2026-11-26):
         50 rows; Schneider 6/6, 12; L'Oréal 5 filings on 4 listings). OR.PA's stock page rendered
         from the rebuilt app against live data: products 6 lines, segments 4 with margins,
         geography 5 zones, all in the filing's own words.
-  - [ ] 2026-11-28: reader version 2 (muffin-ingest#214, muffin-deployment#561). The drain's
+  - [x] 2026-11-28: reader version 2 (muffin-ingest#214, muffin-deployment#561). The drain's
         first stage-2 reads placed a split for 44 of 207 FY2022+ reports in a 59-filer sample, so
         the v1 stage-2 backfill `uyqdjoku` was cancelled. Gate over all 2,593 held reports: 492 ->
         806 of 2,146 FY2022+ reports place a split, 942 gained, broken-looking splits 16.2% ->
         10.9%, 6 lost (none a right split). Roll #214 after the SEC wave, then deploy #561, then
         the stage-2 backfill.
-  - [ ] Stage-1 drain `qnwqorcl` over all 858 filers (priority -1): at 10:40 UTC 575 listed,
+  - [x] Stage-1 drain `qnwqorcl` over all 858 filers (priority -1): at 10:40 UTC 575 listed,
         2,456 reports, 2 over 64 MB, 0 refused, 9.1 GB of JSON held as 579 MB. Then a stage-2
         backfill of `esef_segment`, reading `no_note` / `no_anchor` by country.
-  - [ ] 2026-11-28, the user: **a positioned-line reader now, before enabling `esef`**, for the 221
+  - [x] 2026-11-28, the user: **a positioned-line reader now, before enabling `esef`**, for the 221
         blocks printed as absolutely positioned spans with no `<table>` (Novo Nordisk; most of DK
         and NO). Gated over every held report. Bare-text and `div` blocks stay unread. v2's stage-2
         re-read `fytdgnrh` (858 filers) runs meanwhile.
@@ -4791,14 +4791,14 @@ Decisions (the user, 2026-11-26):
         Gate over 3,681 held reports: FY2022+ placing 1,111 -> 1,249, 288 splits gained, none lost
         or changed; DK 16 -> 53, SE 168 -> 196, NO 52 -> 71. Rolled, deployed, re-read by
         `npifgfzj` (172 runs, 0 failed): 1,320 reports wrote rows, 531 securities hold a split.
-  - [ ] 2026-11-28: version 4 (muffin-ingest#217, muffin-deployment#565). The served rows showed
+  - [x] 2026-11-28: version 4 (muffin-ingest#217, muffin-deployment#565). The served rows showed
         GN Store Nord's divisions on the geography axis too (9 splits, 5 securities): a region
         name set in its own taller row beside unlabelled figures. A label-only line now pairs with
         the nearer adjacent unlabelled figure row. Gate: placing unchanged at 1,249, 3 gained, 1
         lost (an Italian 2023 geography read right by accident), 5 changed. Rolled 19:10 UTC,
         deployed 19:21, re-read `dezgigyx` (172 runs, 0 failed). GN as served: Europe, North
         America, Rest of World, summing to its segments' 16,782 m DKK.
-  - [ ] 2026-11-28: version 5 (muffin-ingest#218, muffin-deployment#566). Lagercrantz's served
+  - [x] 2026-11-28: version 5 (muffin-ingest#218, muffin-deployment#566). Lagercrantz's served
         geography held its divisions; 66 of 1,231 FY2022+ geography splits held not one place. A
         geography table with no place in any reading is now refused; glued footnote markers
         tolerated; a place row for UK, Ireland, Southern Europe, Amerika. Gate: 41 removed, 24
@@ -4813,7 +4813,7 @@ Decisions (the user, 2026-11-26):
         dry-ran at 24 runs; every list was fetched on 11-28, so it should ask the index nothing.
   - [ ] Check the first floor tick (11-29 09:15) asked nothing new, and render a Danish and a
         Swedish stock page against live data (Novo Nordisk, Lagercrantz).
-  - [ ] Parity against SEC 20-F filers (Shell, Novo, Sanofi, TotalEnergies), read in a gate (the
+  - [x] Parity against SEC 20-F filers (Shell, Novo, Sanofi, TotalEnergies), read in a gate (the
         registry skips them by decision 2); per-language skip audit over the first drain.
 - [ ] 8. F: probe Taiwan MOPS's segment note; result back to the user.
   - [x] 2026-11-28: probed. The XBRL report carries no segment note; the PDF report does, and
