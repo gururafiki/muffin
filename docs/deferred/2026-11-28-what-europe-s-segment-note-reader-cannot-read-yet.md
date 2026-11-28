@@ -87,6 +87,24 @@ Every report production held on 2026-11-28 (2,366 since FY2022), by what its not
 - A first count read this as 876 positioned blocks. That counted every block with no `<table>`,
   not every positioned one.
 
+**The per-country skip audit (2026-11-28, version 3, 2,983 reports since FY2022).** By outcome:
+
+| | GB | SE | FR | NO | NL | ES | IT | FI | DK | BE |
+|---|---|---|---|---|---|---|---|---|---|---|
+| reports | 812 | 512 | 417 | 233 | 218 | 211 | 210 | 126 | 124 | 104 |
+| place a split | 339 | 197 | 250 | 72 | 116 | 80 | 44 | 55 | 53 | 37 |
+| no note block | 141 | 38 | 18 | 13 | 5 | 3 | 7 | 16 | 8 | 5 |
+| a block with no table left | 213 | 185 | 68 | 84 | 34 | 60 | 96 | 41 | 49 | 29 |
+| every table skipped by kind | 25 | 1 | 9 | 6 | 10 | 11 | 7 | 0 | 3 | 3 |
+| tables, none anchored | 94 | 91 | 72 | 58 | 53 | 57 | 56 | 14 | 11 | 30 |
+
+Of the 75 reports whose every table was skipped, 10 place a split when the one `skip` heading is
+switched off. About seven are right: WH Smith's four segments, Senior's Aerospace and Flexonics,
+Arcadis's four divisions, JDE Peet's five regions, and Coloplast's FY2025 regions. Three are
+wrong: Demant's product lines read as geography, a regions table mixing levels, and a French
+cash-flow table. So the skip errs in both directions at about the same rate, on ~0.3% of reports.
+The fix would be to scope the skip to the table the sentence introduces, not to drop it.
+
 **Parity against the SEC (2026-11-28), read from this machine:**
 - Shell FY2024-FY2025: segments (6) and regions (4) equal SEC's to the million, member by member
   (FY2025 266,886m). Shell's 8-line product split (257,352m, contract revenue only) is not read.
