@@ -6661,6 +6661,22 @@ muffin-ingest#213, muffin-deployment#560. Record: the Phase 6c spec, "Step 7 as 
   segments and regions equal their SEC 20-F splits to the million for FY2024-FY2025. Totals alone
   would also have matched for a split with two members swapped.
 
+- **A NOTE WITH NO `<table>` CAN STILL BE A TABLE.** 221 European notes are pages converted from
+  PDF: absolutely positioned spans, each with `left`, `top`, `width` and spacer spans of stated
+  width. `facets/positioned.py` (muffin-ingest#215) rebuilds them as tables, and the existing reader
+  reads those unchanged, which is what kept the change to 288 splits gained and none lost. Things
+  only driving real pages found:
+  - a style regex for `left` also matches `margin-left`, so every span read `left: 0`;
+  - a flat width per character drifts over a long line of Swedish figures and invents columns,
+    while Helvetica's glyph widths keep the right edges within 6 px;
+  - a span's stated width runs up to the next span, so touching edges do not mean one word; a span
+    ending in a space does;
+  - a single short line (`DKK million`, `Hydra-`) emitted as a paragraph ends the table and turns
+    the headers above it into prose.
+- **CodeQL BLOCKS A PR ON A REGEX WITH NESTED REPETITION.** `[¹²³]+` inside a repeated group was
+  "exponential backtracking", high severity, and failed the required `CodeQL` check. Match one
+  marker anchored at the end and strip in a loop instead.
+
 ### Taiwan's segment note (2026-11-28, probe only)
 
 Record: `docs/deferred/2026-11-28-taiwan-s-segment-note-is-in-its-pdf-reports.md`. Nothing built.
