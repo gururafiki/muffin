@@ -994,3 +994,28 @@ fixtures are three real blocks (Coloplast, GN Store Nord, Nyfosa).
 **Gate over 3,681 held reports:** FY2022+ reports placing a split 1,111 -> 1,249 of 2,983, 288
 splits gained, none lost or changed, and every change is in a block version 2 saw no table in. DK
 16 -> 53 of 124, SE 168 -> 196, NO 52 -> 71, IT 31 -> 44, BE 27 -> 37.
+
+**Version 3 live (2026-11-28):** rolled, deployed, and re-read by backfill `npifgfzj` (172 runs,
+0 failed). 1,320 reports wrote rows, and 531 securities hold an ESEF split (520 for FY2023 or
+later). Maersk is served in USD, its reporting currency.
+
+### Reader version 4 (2026-11-28): a label pairs with its figures, muffin-ingest#217, muffin-deployment#565
+
+Reading the served rows after version 3 found GN Store Nord's three divisions on the geography axis
+as well as the segments axis. Its regional table centres each region's name in a taller row than
+the figures, so `Europe` is a line of its own just under a line of figures with no label. Read
+apart, the division columns were summed down the unlabelled rows and filed as geography. Nine
+splits over five securities carried the signature: identical members on two axes from one filing.
+
+`positioned._pair_labels` gives a label-only line to the nearer adjacent row of figures with no
+label, within one line height. A line further away stays apart, and a test pins that.
+
+**Gate over 3,681 held reports, against version 3:** FY2022+ reports placing a split unchanged at
+1,249; 3 splits gained (Rockwool's geography among them), 1 lost, 5 changed. The changes are GN's
+geography and two Swedish splits gaining a residual member worth 0. The loss is an Italian 2023
+geography that version 3 placed only because its total row had no label. Labelled, the row reads
+as a total, which matches the tagged revenue for 2023 but not for 2024, so the table no longer
+anchors. Accepted: the rule is right, and the old read was right by accident.
+
+Rolled at 19:10 UTC (one EDINET backfill run killed and re-executed), deployed at 19:21, re-read by
+backfill `dezgigyx`.

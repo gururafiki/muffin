@@ -131,6 +131,11 @@ The fix would be to scope the skip to the table the sentence introduces, not to 
   `and Outdoors`), and Airbus, whose rebuilt tables anchor nothing. The bare-text tables are
   ambiguous where a space is the thousands separator; leave them unless a rule can be proven on
   the figures adding up.
+- ~~A label set in its own taller row beside unlabelled figures~~ (GN Store Nord's regions, filed as
+  geography with the divisions' values). **Fixed 2026-11-28** in version 4 (muffin-ingest#217,
+  muffin-deployment#565): a label-only line pairs with the nearer adjacent unlabelled figure row
+  within one line height. Gate: placing unchanged at 1,249, 3 gained, 1 lost (an Italian 2023
+  geography read right by accident), 5 changed.
 - After the drain, count `no_anchor`, `no_kind` and `no_note` by country and language before
   writing any other new rule.
 - Footnote digits: strip a trailing ` 1`..` 9` only where the table carries a matching footnote.
