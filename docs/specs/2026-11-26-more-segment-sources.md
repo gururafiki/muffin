@@ -976,3 +976,21 @@ split 492 -> 806 of 2,146, 942 splits gained, splits flagged as broken-looking 1
 were lost against version 1 and each was read: none was a right split. Fixing the joining exposed
 two reads version 1 got right by accident (Schroders, VBG), so each loss was read with every rule
 toggled off in turn before it was called a regression. Remaining misses are in the deferred note.
+
+### Reader version 3 (2026-11-28): positioned pages, muffin-ingest#215, muffin-deployment#563
+
+221 of 2,366 FY2022+ reports tag the note as a page converted from PDF, absolutely positioned
+spans with no `<table>` (most of Denmark's and Norway's). The user decided to read them before
+enabling `esef`. `facets/positioned.py` rebuilds such a page as `<table>` HTML:
+- rows are spans sharing a `top`;
+- a run's extent is its span's width shared out by Helvetica's glyph widths;
+- columns are the right edges of the data rows' figures;
+- header pieces go over the group of columns under their centre when a row of repeating years
+  sizes the groups, and otherwise over the stretches they cover or the nearest column.
+
+The segment reader then reads the result as any table. 19 rules are mutation-proven, and the
+fixtures are three real blocks (Coloplast, GN Store Nord, Nyfosa).
+
+**Gate over 3,681 held reports:** FY2022+ reports placing a split 1,111 -> 1,249 of 2,983, 288
+splits gained, none lost or changed, and every change is in a block version 2 saw no table in. DK
+16 -> 53 of 124, SE 168 -> 196, NO 52 -> 71, IT 31 -> 44, BE 27 -> 37.

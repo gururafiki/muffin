@@ -105,9 +105,12 @@ Every report production held on 2026-11-28 (2,366 since FY2022), by what its not
   search choose; gate over the drained reports first.
 - Causes 8 and 10: a subtotal member between segments and the total. Measure how many reports
   carry one before writing the rule, since `segment_member_class` already names subtotals for SEC.
-- A positioned-line reader for the 221 positioned blocks: one row per absolutely positioned span,
-  cells as the runs between spacers. **Decided 2026-11-28 by the user: build it now, before
-  enabling `esef`.** The bare-text tables are
+- ~~A positioned-line reader for the 221 positioned blocks.~~ **Built 2026-11-28** (version 3,
+  muffin-ingest#215, muffin-deployment#563), as the user decided. Gate over 3,681 held reports:
+  FY2022+ reports placing a split 1,111 -> 1,249, 288 gained, none lost or changed; DK 16 -> 53 of
+  124, SE 168 -> 196, NO 52 -> 71. Of the 221 positioned blocks, about half now place a split.
+  Still missed among them: wrapped header stacks a column off (Rockwool's `segment`, JD's
+  `and Outdoors`), and Airbus, whose rebuilt tables anchor nothing. The bare-text tables are
   ambiguous where a space is the thousands separator; leave them unless a rule can be proven on
   the figures adding up.
 - After the drain, count `no_anchor`, `no_kind` and `no_note` by country and language before

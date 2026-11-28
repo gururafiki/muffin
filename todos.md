@@ -4785,6 +4785,11 @@ Decisions (the user, 2026-11-26):
         blocks printed as absolutely positioned spans with no `<table>` (Novo Nordisk; most of DK
         and NO). Gated over every held report. Bare-text and `div` blocks stay unread. v2's stage-2
         re-read `fytdgnrh` (858 filers) runs meanwhile.
+  - [x] 2026-11-28: v2's stage-2 re-read `fytdgnrh` done: 172 runs, 3,362 reports (3,358 read, 4
+        too large, 0 failed), 785 of 858 filers held, 1,073 reports placing a split.
+  - [ ] 2026-11-28: positioned reader built (muffin-ingest#215, muffin-deployment#563, version 3).
+        Gate over 3,681 held reports: FY2022+ placing 1,111 -> 1,249, 288 splits gained, none lost
+        or changed; DK 16 -> 53, SE 168 -> 196, NO 52 -> 71. Roll, deploy, stage-2 re-read.
   - [ ] Enable `esef` (the guard test asserts it is disabled, so the PR changes it), declare
         `esef_registry` and `esef_filers_floor` RUNNING, roll.
   - [ ] Parity against SEC 20-F filers (Shell, Novo, Sanofi, TotalEnergies), read in a gate (the
