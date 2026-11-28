@@ -63,8 +63,32 @@ letter-spacing broke the name. Each loss in the gate was read with every rule to
     traced.
 15. **Footnote digits in names** (`UK and Ireland 1`): stored as written.
 
-**Yield is still lowest in Norway (52 of 226) and Denmark (16 of 117).** Not yet investigated by
-language.
+**THE LARGEST REMAINING CAUSE IS A NOTE WITH NO `<table>`, not a table rule.** Split by outcome, the
+2,280 FY2022+ reports in the v2 gate read:
+
+| | Reports | GB | SE | NO | DK | BE | IT |
+|---|---|---|---|---|---|---|---|
+| place a split | 878 | 321 | 172 | 58 | 16 | 29 | 10 |
+| no note block | 227 | 135 | 38 | 13 | 8 | 5 | 1 |
+| **a block with no `<table>`** | **876** | 217 | 225 | 124 | 92 | 52 | 42 |
+| tables, none read | 299 | 104 | 65 | 31 | 1 | 18 | 12 |
+
+(The placed count comes from this split's own predicate, so it reads 878 where the PR counted 806
+of 2,146.) Novo Nordisk is the example: its block is 2,212 `<span>`s. Each line of the page is one
+absolutely positioned span (`left`, `top` inline), and its cells are runs separated by spacer spans
+of stated width (`Net sales` · 289,456 · 271,764 · 215,098 · 19,608 …). The rows and their order can
+be recovered; a column follows from the run order and the header lines. This is Airbus's shape,
+which cause 6 recorded as "not read, by design". At 876 reports it is the main reason Denmark and
+Norway read so little.
+
+**Parity against the SEC (2026-11-28), read from this machine:**
+- Shell FY2024-FY2025: segments (6) and regions (4) equal SEC's to the million, member by member
+  (FY2025 266,886m). Shell's 8-line product split (257,352m, contract revenue only) is not read.
+- TotalEnergies FY2024-FY2025: segments (6) and regions (5) equal SEC's, member by member
+  (FY2025 201,196m).
+- Novo Nordisk: nothing read (its block has no table, above).
+- Sanofi, which holds no SEC split and so is ESEF's: one segment (`Biopharma`) and three regions
+  summing to revenue (FY2025 43,626m).
 
 ## What to do
 
@@ -75,8 +99,10 @@ language.
   search choose; gate over the drained reports first.
 - Causes 8 and 10: a subtotal member between segments and the total. Measure how many reports
   carry one before writing the rule, since `segment_member_class` already names subtotals for SEC.
-- After the drain, count `no_anchor`, `no_kind` and `no_note` by country and language, starting
-  with NO and DK, before writing any new rule.
+- A positioned-line reader for blocks with no `<table>` (876 reports): one row per absolutely
+  positioned span, cells as the runs between spacers. The user decides whether to build it.
+- After the drain, count `no_anchor`, `no_kind` and `no_note` by country and language before
+  writing any other new rule.
 - Footnote digits: strip a trailing ` 1`..` 9` only where the table carries a matching footnote.
 
 ## Done when
