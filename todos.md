@@ -4796,7 +4796,14 @@ Decisions (the user, 2026-11-26):
         name set in its own taller row beside unlabelled figures. A label-only line now pairs with
         the nearer adjacent unlabelled figure row. Gate: placing unchanged at 1,249, 3 gained, 1
         lost (an Italian 2023 geography read right by accident), 5 changed. Rolled 19:10 UTC,
-        deployed 19:21, stage-2 re-read `dezgigyx` running; then check GN as served.
+        deployed 19:21, re-read `dezgigyx` (172 runs, 0 failed). GN as served: Europe, North
+        America, Rest of World, summing to its segments' 16,782 m DKK.
+  - [ ] 2026-11-28: version 5 (muffin-ingest#218, muffin-deployment#566). Lagercrantz's served
+        geography held its divisions; 66 of 1,231 FY2022+ geography splits held not one place. A
+        geography table with no place in any reading is now refused; glued footnote markers
+        tolerated; a place row for UK, Ireland, Southern Europe, Amerika. Gate: 41 removed, 24
+        replaced by real geography, 19 gained, 41 regional segments moved to geography, placing
+        1,249 -> 1,242. Roll, deploy, re-read, then enable.
   - [ ] Enable `esef` (muffin-deployment#564, green; its migration is ordered after #565's) and
         declare `esef_registry` and `esef_filers_floor` RUNNING (muffin-ingest#216, green): merge
         and deploy #564, then merge and roll #216 after a dry run of the floor, once `dezgigyx`

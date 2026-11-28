@@ -1019,3 +1019,35 @@ anchors. Accepted: the rule is right, and the old read was right by accident.
 
 Rolled at 19:10 UTC (one EDINET backfill run killed and re-executed), deployed at 19:21, re-read by
 backfill `dezgigyx`.
+
+**Version 4 live (2026-11-28):** re-read by `dezgigyx` (172 runs, 0 failed, 3,895 filings
+stamped). GN's geography is now Europe 6,742 · North America 6,485 · Rest of World 3,555 (DKK m),
+summing to the same 16,782 as its segments. The identical-axis signature went from 9 pairs over 5
+securities to 8 over 4. OVHcloud's product lines are its segments, so the pair is legitimate there;
+Halma's is a 2022 zero; Oxford Biomedica's and Lagercrantz's were the next defect.
+
+### Reader version 5 (2026-11-28): a geography table needs a place, muffin-ingest#218, muffin-deployment#566
+
+Lagercrantz's served geography held its five divisions. The prose describing them mentions their
+"geografiska marknader", every table under it took the geography kind, and with no reading of
+places the cross-tab rule fell back to any reading. Over the version-4 gate, **66 of 1,231 FY2022+
+geography splits held not one place.** About 50 are business divisions (SSAB, Saab, Addtech, AFRY,
+Essity, HEXPOL, Centrica, Boliden, Edenred, Thales); the rest are real regions the vocabulary did
+not name (`Ireland, UK`, `Amerika2`) or junk (`(a), (b)`).
+
+- A geography table where no reading holds a single place is refused and counted under `no_kind`.
+  A first cut that required most members to be places refused 175 real lists, because the
+  vocabulary names few countries in Swedish or Spanish. One known place is the threshold.
+- Place matching also tries a name without a glued footnote marker (`EMEA1`, `Asien3`).
+- One member row: `^(uk|ireland|southern europe|amerika)\b`, each name read in the gate.
+
+**Gate over 3,681 held reports, against version 4:**
+- 41 mislabelled splits removed;
+- 24 wrong geography splits replaced by the filing's real one;
+- 19 geography splits gained;
+- 41 regional operating segments moved from segments to geography (the reader's rule for a table of
+  places, now that UK names one);
+- FY2022+ reports placing a split 1,249 -> 1,242.
+
+**Known cost:** in two filers, a regional-segments table now takes the geography axis first and
+displaces a finer country table.

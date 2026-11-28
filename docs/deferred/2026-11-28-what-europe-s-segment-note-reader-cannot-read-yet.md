@@ -136,6 +136,14 @@ The fix would be to scope the skip to the table the sentence introduces, not to 
   muffin-deployment#565): a label-only line pairs with the nearer adjacent unlabelled figure row
   within one line height. Gate: placing unchanged at 1,249, 3 gained, 1 lost (an Italian 2023
   geography read right by accident), 5 changed.
+- ~~Business divisions filed as geography~~ (66 of 1,231 FY2022+ geography splits held not one place:
+  Lagercrantz, SSAB, Saab, Addtech, Essity…). **Fixed 2026-11-28** in version 5 (muffin-ingest#218,
+  muffin-deployment#566): a geography table with not one place in any reading is refused. Gate: 41
+  removed, 24 replaced by real geography, 19 gained, 41 regional segments moved to geography,
+  placing 1,249 -> 1,242. Still open from it: in two filers a regional-segments table takes the
+  geography axis ahead of a finer country table, and the place vocabulary names few countries in
+  Swedish and Spanish (`Frankrike`, `Tyskland`, `Kanada`), which matters wherever a rule needs MOST
+  members to be places.
 - After the drain, count `no_anchor`, `no_kind` and `no_note` by country and language before
   writing any other new rule.
 - Footnote digits: strip a trailing ` 1`..` 9` only where the table carries a matching footnote.
