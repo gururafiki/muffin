@@ -4781,6 +4781,10 @@ Decisions (the user, 2026-11-26):
   - [ ] Stage-1 drain `qnwqorcl` over all 858 filers (priority -1): at 10:40 UTC 575 listed,
         2,456 reports, 2 over 64 MB, 0 refused, 9.1 GB of JSON held as 579 MB. Then a stage-2
         backfill of `esef_segment`, reading `no_note` / `no_anchor` by country.
+  - [ ] 2026-11-28, the user: **a positioned-line reader now, before enabling `esef`**, for the 221
+        blocks printed as absolutely positioned spans with no `<table>` (Novo Nordisk; most of DK
+        and NO). Gated over every held report. Bare-text and `div` blocks stay unread. v2's stage-2
+        re-read `fytdgnrh` (858 filers) runs meanwhile.
   - [ ] Enable `esef` (the guard test asserts it is disabled, so the PR changes it), declare
         `esef_registry` and `esef_filers_floor` RUNNING, roll.
   - [ ] Parity against SEC 20-F filers (Shell, Novo, Sanofi, TotalEnergies), read in a gate (the
@@ -4791,7 +4795,10 @@ Decisions (the user, 2026-11-26):
         segment, its IFRS 15 note splits revenue three ways). 94 KB/s from the node. 151 of 158
         large Taiwanese equities ($1.86 T) have no split.
         `docs/deferred/2026-11-28-taiwan-s-segment-note-is-in-its-pdf-reports.md`.
-  - [ ] The user decides whether to build F.
+  - [x] 2026-11-28, the user: **build F after ESEF** (step 8b), once `esef` is enabled and its
+        drain audited, reusing the China PDF reader. Same shape as step 6.
+  - [ ] 8b. Plan and build Taiwan: Traditional-Chinese `cn_pdf` vocabulary, MOPS registry and
+        lane, XBRL revenue anchor, gate over held reports, tiny subset live.
 - [ ] 9. Docs, skills, memory.
 
 ### Phases 7-8 — derived and serving, then retirement — not started

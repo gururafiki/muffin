@@ -52,9 +52,9 @@ later.** The seven that do are reached through the SEC (TSMC's ADR, by the sibli
 
 ## What to do
 
-The user decides whether to build F; nothing is built without that decision. If built, follow the
-spec's step-5 shape (control rows, lane, reader gate, tiny subset live).
+**Decided 2026-11-28 by the user: build F after ESEF** (step 8b), once `esef` is enabled and its
+drain audited. Follow the spec's step-5 shape: control rows, lane, reader gate, tiny subset live.
 
 ## Done when
 
-The user has decided, and F is either built and gated, or recorded as not built.
+F is built, gated over held reports, and live on a tiny subset.

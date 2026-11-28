@@ -106,7 +106,8 @@ Every report production held on 2026-11-28 (2,366 since FY2022), by what its not
 - Causes 8 and 10: a subtotal member between segments and the total. Measure how many reports
   carry one before writing the rule, since `segment_member_class` already names subtotals for SEC.
 - A positioned-line reader for the 221 positioned blocks: one row per absolutely positioned span,
-  cells as the runs between spacers. The user decides whether to build it. The bare-text tables are
+  cells as the runs between spacers. **Decided 2026-11-28 by the user: build it now, before
+  enabling `esef`.** The bare-text tables are
   ambiguous where a space is the thousands separator; leave them unless a rule can be proven on
   the figures adding up.
 - After the drain, count `no_anchor`, `no_kind` and `no_note` by country and language before
