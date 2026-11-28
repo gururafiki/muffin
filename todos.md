@@ -4786,6 +4786,12 @@ Decisions (the user, 2026-11-26):
   - [ ] Parity against SEC 20-F filers (Shell, Novo, Sanofi, TotalEnergies), read in a gate (the
         registry skips them by decision 2); per-language skip audit over the first drain.
 - [ ] 8. F: probe Taiwan MOPS's segment note; result back to the user.
+  - [x] 2026-11-28: probed. The XBRL report carries no segment note; the PDF report does, and
+        Formosa Plastics, Hon Hai and Delta print IFRS 8 tables summing to revenue (TSMC: one
+        segment, its IFRS 15 note splits revenue three ways). 94 KB/s from the node. 151 of 158
+        large Taiwanese equities ($1.86 T) have no split.
+        `docs/deferred/2026-11-28-taiwan-s-segment-note-is-in-its-pdf-reports.md`.
+  - [ ] The user decides whether to build F.
 - [ ] 9. Docs, skills, memory.
 
 ### Phases 7-8 — derived and serving, then retirement — not started
