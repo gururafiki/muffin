@@ -6676,6 +6676,27 @@ muffin-ingest#213, muffin-deployment#560. Record: the Phase 6c spec, "Step 7 as 
 - **CodeQL BLOCKS A PR ON A REGEX WITH NESTED REPETITION.** `[¹²³]+` inside a repeated group was
   "exponential backtracking", high severity, and failed the required `CodeQL` check. Match one
   marker anchored at the end and strip in a loop instead.
+- **A GATE THAT COUNTS "PLACES A SPLIT" COUNTS A SPLIT ON THE WRONG AXIS AS A SUCCESS.** Two
+  defects passed every gate and were found only by reading served rows after a re-read: GN Store
+  Nord's divisions filed as geography as well as segments (a region name centred in a taller row
+  than its figures, version 4), and Lagercrantz's divisions filed as geography alone (version 5).
+  Each has a signature a query can find over the whole table: identical members on two axes from
+  one filing (9 pairs over 5 securities), and a geography split with not one known place among its
+  members (66 of 1,231 since FY2022). **After a reader re-read, run the signature queries, not only
+  the counts.**
+- **A KIND NAMED IN PROSE CAN NAME THE WRONG AXIS, AND THE SPLIT'S OWN MEMBERS ARE THE EVIDENCE.**
+  Prose describing the segments often mentions markets ("geografiska marknader"), and every table
+  under it took the geography kind. The cross-tab rule preferred a reading of places but fell back
+  to any reading, so the divisions went in as geography. A geography table with not one place in
+  any reading is now refused.
+- **"MOST MEMBERS ARE PLACES" IS THE WRONG THRESHOLD WHEN THE VOCABULARY IS THIN.** That first cut
+  refused 175 real geography splits: the place patterns name few countries in Swedish or Spanish
+  (`Frankrike`, `Tyskland`, `Kanada`). A list of countries nearly always holds one name the
+  vocabulary knows, and a list of divisions none, so the threshold is one place. Measure a
+  vocabulary-dependent rule's losses by gate before choosing its threshold.
+- **POSTGRES READS `\b` AS A BACKSPACE, NOT A WORD BOUNDARY** (`\y` is the boundary). The reader's
+  member patterns are Python regexes, so a SQL count of "members matching a place pattern" over
+  `segment_note_rule` returned nonsense. Measure Python patterns in Python, over the gate's output.
 
 ### Taiwan's segment note (2026-11-28, probe only)
 
