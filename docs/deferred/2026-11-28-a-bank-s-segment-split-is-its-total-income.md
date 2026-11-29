@@ -29,6 +29,21 @@ Storing either as revenue would mislabel it.
   SBI…) stay revenue. China's banks are read as revenue from 营业收入 (ICBC ¥838,270 m).
   Cross-GAAP bank comparison stays a curation question.
 
+## Measured 2026-11-29: MUFG has no tagged figure to reconcile against
+
+MUFG's FY2026 report (`S100YJQO`), read in the parity gate:
+- The business table states **粗利益** by business group (リテール・デジタル, 法人・ウェルス,
+  コーポレートバンキング, グローバルコマーシャル, 受託財産, グローバルCIB, 顧客部門小計, 市場,
+  その他), summing to its own 合計: ¥5,991,251 m (FY2025 ¥4,808,291 m). The rows beneath are
+  銀信単体 2行合算, 金利収支 and 非金利収支, a parent-bank sub-split.
+- **No consolidated 業務粗利益 is tagged in the instance.** The only income figure tagged for the
+  year is 経常収益 (`jppfs_cor:OrdinaryIncomeBNK` ¥14,620,843 m), which the region table already
+  reconciles to and which the reader stores as revenue.
+- So for EDINET the "filing's own total-income figure" can only be the table's own 合計 column, a
+  management-basis total, as China's note is anchored on its own total column. That is a new
+  anchor kind for EDINET, not a vocabulary row. Decide it when this step is planned: anchor on the
+  table's own total for a bank's `粗利益` table only, or leave MUFG's business lines out.
+
 ## What to do
 
 1. Schema (muffin-deployment):
