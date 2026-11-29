@@ -18,7 +18,10 @@ of its 473 large equities ($5.74 T, measured 2026-11-29).
 - Archive backfill `ntiipgwg`, launched 2026-11-27 20:00 UTC: `raw_edinet_filings` alone over the
   grid, priority −1, ~240 runs of ~9 minutes. At 2026-11-28 22:04 UTC: 172 SUCCESS, 62 queued,
   6 FAILURE. Every failure was a run killed by a roll and re-executed. Raw holds 13 GB on a disk
-  at 65% (63 GB free).
+  at 65% (63 GB free). At 2026-11-29 01:20 UTC: 195 SUCCESS, 39 queued, 1 started, 7 FAILURE
+  (the newest, `8bf9223a`, ended at 23:06 on 11-28 with no message: a deploy or roll). So step 1
+  counts the materialised `raw_edinet_filings` partitions against the grid rather than trusting
+  which failures were re-executed.
 - `new_edinet_filers` and the registry are running; `edinet_daily`, `edinet_code_list` and
   `edinet_reports_due` are not, and `market.disclosure_source.enabled` is false for `edinet`.
 - Europe's version 4 and 5 defects passed every gate, and were found only by reading served

@@ -4217,6 +4217,17 @@ Measured 2026-11-09: SEC segment runs fail 17% on `pending_segments` timeouts, a
                   **13,307 of 41,236** full reports, 1,745 of them filed 2021+. Sample, classify, fix
                   under the gate, re-queue all, drain, re-measure:
                   [why China's reports read into no rows](docs/deferred/2026-11-29-why-china-s-reports-read-into-no-rows.md).
+                  - [x] **2026-11-29: sampled 240 and classified** (table in the note): 78 read now
+                        with today's reader, 89 state a split under a heading not yet known (a long
+                        tail: a heading list cannot cover it), 29 carry no split keyword, the rest
+                        small. 13,288 PDF reports re-queued under the 11-16 rule.
+                  - [x] 2026-11-29: the 17,508 never-read `年度报告` rows are 9,739 `.html` web
+                        editions, 7,723 `.js` data files and 45 PDFs, so nothing large is unread.
+                  - [ ] muffin-deployment PR: the re-queue migration
+                        `20261129030000_china_s_reports_read_into_no_rows_are_read_again.sql`, then a
+                        paced backfill over `grid:cninfo_filer` at priority −1 (~20-28 GB of PDFs).
+                  - [ ] After the drain: the census over every held no-row PDF, the header-row
+                        reader for the older forms, gated, then a second re-queue (no fetch).
             - [x] Classified 55 old reports: FY2010-2014 are mostly one combined
                   `分行业、产品` table (16 of 31) or a table per axis (8), and FY2006 and earlier
                   vary too much to read.

@@ -85,6 +85,10 @@ declares `cninfo_filers_floor` RUNNING. Its 2026-11-29 07:35 tick dry-ran at 49 
 ## Still open
 
 1. **The 44:** read by the floor's first ticks. Check `every_cninfo_report_was_read` afterwards.
+   Measured 2026-11-29: 45 PDFs have never been read. The other 17,463 never-read rows typed
+   `年度报告` are not reports to read: 9,739 `.html` web editions of the 2007-2014 reports (a PDF
+   filed within three days for 98-100% of them) and 7,723 `.js` data files. The lane queues PDFs
+   only, so the floor's first ticks fetch little.
 2. **A lag the other way** (found 2026-11-27): 304 reports' rows are dated two or more years before
    their filing year. Judged against stored revenue:
    - 39 match their stated year (re-issued editions, correct);
@@ -98,7 +102,8 @@ declares `cninfo_filers_floor` RUNNING. Its 2026-11-29 07:35 tick dry-ran at 49 
 3. **Reports read into no rows were not re-queued** (6,955 before 2016, 3,150 after). The older-forms
    gate gained 2 of 150 such reports. **Decided 2026-11-29 (the user): re-read all of them, and find
    out why each reads no rows, so that everything a report states is parsed.** Planned in
-   [why China's reports read into no rows](2026-11-29-why-china-s-reports-read-into-no-rows.md).
+   [why China's reports read into no rows](2026-11-29-why-china-s-reports-read-into-no-rows.md);
+   sampled and classified 2026-11-29, and 13,288 such PDF reports are re-queued.
 4. Retention pruned 6,245 read reports (7.5 GB) during pass 9, before `cninfo_retention` was
    stopped. Re-reading any of them fetches it again. This only matters for item 3.
 
