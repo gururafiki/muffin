@@ -6762,7 +6762,7 @@ These rules govern how Claude approaches planning, implementation, and communica
 
 8. **Implement in stages that end live** — components → tests → a local run on a tiny subset → parity when replacing data → PR → a live run on a tiny subset → continuous ingestion and backfill, without waiting for the drain → observability, UI, docs → review.
 
-9. **Change the data model rather than work around it** — expand/contract: new tables beside the old, re-point readers, keep the old as a backup. Every action left for later gets a note at `docs/deferred/<yyyy>-<mm>-<dd>-<name>.md` (why, context links, what to do, done when) plus a dated line in `todos.md`.
+9. **Change the data model rather than work around it** — expand/contract: new tables beside the old, re-point readers, keep the old as a backup. Every action left for later gets a note at `docs/deferred/<yyyy>-<mm>-<dd>-<name>.md` (why, context links, what to do, done when) plus a dated line in `todos.md`. At every step's close, run `python3 docs/scripts/todos_without_a_note.py`: it lists open items with no note, and it is how a decided feature hidden under a ticked parent and a 40-day-overdue drop were found on 2026-11-29.
 
 10. **Deploy only through a PR** in deployable repos (`muffin-ingest`, `muffin-deployment`, `muffin-ui`, `muffin-agent`, the `*-docker` repos): PR → checks green → merge. Umbrella docs, skills and submodule re-pins push directly.
 
