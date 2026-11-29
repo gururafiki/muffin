@@ -4241,6 +4241,12 @@ Measured 2026-11-09: SEC segment runs fail 17% on `pending_segments` timeouts, a
                         roll read with it.
                   - [ ] Re-queue the reports pass 12 read before 05:17 with the old reader (its
                         first 2 runs, 50 filers), with no fetch, once the pass ends.
+                  - [ ] **2026-11-29: tag `cninfo_filers_floor`'s runs priority −1 in code.** Its
+                        first tick read the re-queue at priority 0 (49 runs, ~205 s each) and held
+                        `sql` 07:36-~10:25, delaying macro_daily two hours and the DART, NSE and
+                        ESEF floors; the queued 14 were moved to −1 by hand. Every 07:35 tick does
+                        this until the re-queue drains
+                        ([note](docs/deferred/2026-11-29-why-china-s-reports-read-into-no-rows.md)).
                   - [ ] **Disk, the user's call (asked 2026-11-29 05:10):** the re-read needs ~31 GB
                         and the 80% alert was ~21 GB away (grow the volume by 50 GB, recommended;
                         or lower http-cache's cap; or pause). Gate sets deleted 05:20: 115 of 182 GB.

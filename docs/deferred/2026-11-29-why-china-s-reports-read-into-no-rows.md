@@ -157,6 +157,19 @@ when it started, and the disk alert fires at 80% by its own formula, about 21 GB
 gate sets (8.3 GB) after muffin-ingest#220 merges still leaves the re-read about 2 GB past the
 alert. A decision for the user: grow the volume, lower http-cache's 40 GB cap, or pause.
 
+### The floor drains the re-queue too, at priority 0 (2026-11-29 09:37)
+
+`cninfo_filers_floor`'s first tick (07:35, the day after it was started) is a whole-grid visit: 49
+runs, and each one reads the re-queued reports its 25 filers hold. One run measured 33 reports
+fetched (259 MB) and 45 read in 205 s, against ~25 s for a DART or NSE floor run with nothing due.
+So the re-queue drains through the floor as well as through pass 12, which is fine, but at the
+floor's priority 0: from 07:36 to ~10:25 it held `sql`, and macro_daily (07:40), the DART (08:05),
+NSE (08:20) and ESEF (09:15) floors and four automation runs queued behind it, macro by two hours.
+The 14 floor runs still queued at 09:37 were moved to priority −1 by hand, ahead of pass 12 (−2) and
+behind the morning lanes. **Until the re-queue drains, every 07:35 tick repeats this.** Fix: tag
+the CNINFO floor's runs −1 in code (`defs/segments/automation.py`), so a re-read never delays the
+other lanes' windows. `/mnt/data` was 70% at 09:37 (121 GB), up 6 GB since 06:00.
+
 ## The order of work (2026-11-29)
 
 1. **Re-queue all 13,288 no-row full PDF reports now**, with today's reader
