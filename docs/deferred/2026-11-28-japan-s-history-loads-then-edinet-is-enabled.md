@@ -1,7 +1,8 @@
 # Japan's history loads, then EDINET is enabled
 
 Created 2026-11-28 · Planned in [the Phase 6c spec](../specs/2026-11-26-more-segment-sources.md),
-step 5 · Status: **open, draining** (the archive backfill `ntiipgwg`)
+step 5 · Status: **enabled 2026-11-29; the version-4 read `hevktsnm` is draining**, then steps 3, 4,
+7 and 8 are re-run on its result
 
 ## Why
 
@@ -71,9 +72,27 @@ of its 473 large equities ($5.74 T, measured 2026-11-29).
     `事業別` 7 (Kubota), `事業の種類別` 2 (SUBARU, Ricoh), `および` 60 (Daicel, Nichiban). Sony's
     `ビジネスセグメント`/`セグメント別` and a `製品・サービス` form changed none and were left out.
   - **Read at version 3: backfill `bemqbadx`** over `grid:edinet_filer`, stage 2 only, priority −1,
-    launched 10:29 UTC.
-- `new_edinet_filers` and the registry are running; `edinet_daily`, `edinet_code_list` and
-  `edinet_reports_due` are not, and `market.disclosure_source.enabled` is false for `edinet`.
+    launched 10:29 UTC, 235 of 235 runs SUCCESS.
+- **The signature queries over the version-3 read found business lines on the geography axis**
+  for three served companies (Nissan, Dainichiseika, Nagase): a table under no heading of its own
+  took the kind of the table before it. Version 4 refuses a geography table with not one place in
+  any reading (Europe's rule, now wherever the vocabulary holds `member` rules), and skips Nagase's
+  `構成比` share column. Re-kinding a table by its members stays Europe-only, so a company whose
+  reportable segments are regions keeps them on `報告セグメント`.
+  - **Gate** (21,286 reports, version 3 against 4): 29 reports change, none loses a split it had
+    reconciled. Every change removes a business table from the geography axis (Nissan ×10,
+    Dainichiseika ×5, Nagase ×5, E34720 ×3, E03555 ×3, E03492 ×2, Rakuten ×1); in 11 the real
+    region table takes its place. Over-covered revenue splits unchanged at 4, all predating
+    version 3. One debatable loss: E03492's long-lived assets by 国内事業/海外事業.
+  - **Live 2026-11-29:** muffin-ingest#223 rolled 15:59 (with #222, which declares `edinet_daily`,
+    `edinet_code_list` and `edinet_reports_due` RUNNING); muffin-deployment#573 (`edinet`
+    enabled) and #574 (the place rules, `構成比`, version 4) deployed 16:09. The deploy left the
+    Dagster containers at their 15:58 start. The roll killed three CNINFO pass-12 runs, re-executed.
+  - **Read at version 4: backfill `hevktsnm`**, `edinet_segment` over the grid, priority −1,
+    launched 16:12 UTC.
+- `edinet_reports_due`'s first tick started at 15:58:45 in the daemon the roll was replacing, and
+  resumes at its next 30-minute interval. At version 4 every held report is due, which is above its
+  1,000 cap, so it asks only for reports filed in the last 14 days; `hevktsnm` re-reads the rest.
 - Europe's version 4 and 5 defects passed every gate, and were found only by reading served
   rows (CLAUDE.md, "A gate that counts 'places a split'…"). Run the same signature queries here.
 
@@ -95,7 +114,8 @@ of its 473 large equities ($5.74 T, measured 2026-11-29).
    from production), member by member.
 6. One ingest PR declaring `edinet_daily`, `edinet_code_list` and `edinet_reports_due` RUNNING,
    after a dry run of each; one deployment PR setting `enabled` and the `JP` coverage row.
-7. Render Toyota's stock page against live data.
+7. Render Kubota's (6326.T) and Nissan's (7201.T) stock pages against live data. Toyota files a
+   20-F, so decision 2 serves its SEC split, not this lane's.
 8. Measure the yield again (large equities with no FY2023+ split), Japan's row first.
 
 Known issues to carry into the read:

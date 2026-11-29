@@ -4843,6 +4843,13 @@ Decisions (the user, 2026-11-26):
     - [ ] ([Japan note](docs/deferred/2026-11-28-japan-s-history-loads-then-edinet-is-enabled.md), steps 6-8.)
           Schedules and the due sensor RUNNING in code (ingest PR), `edinet` enabled with its
           coverage rows (deployment PR), parity against Sony/MUFG/Honda's 20-F splits, kind audit.
+      - [x] 2026-11-29: parity recorded; version 3 live 10:29 and read (`bemqbadx`); its signature
+            queries found business lines on the geography axis (Nissan, Dainichiseika, Nagase),
+            fixed as version 4 (muffin-ingest#223, muffin-deployment#574, gated: 29 reports change,
+            none loses a reconciled split). #222 and #223 rolled 15:59, #573 and #574 deployed
+            16:09: `edinet` enabled, its schedules and due sensor RUNNING.
+      - [ ] The version-4 read `hevktsnm` (16:12 UTC): sum its counters, re-run the signature
+            queries, time the spine, render Kubota and Nissan, measure the yield.
     - [x] **Decided (the user, 2026-11-27): each company serves only its NEWEST regulator.** A
           company that left a regulator kept serving that regulator's last split as another axis
           (Advantest's 2014 SEC split beside its 2026 EDINET one). `security_segment_current`
