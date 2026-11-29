@@ -4243,7 +4243,7 @@ Measured 2026-11-09: SEC segment runs fail 17% on `pending_segments` timeouts, a
                         first 2 runs, 50 filers), with no fetch, once the pass ends
                         ([note](docs/deferred/2026-11-29-why-china-s-reports-read-into-no-rows.md)).
                   - [x] **2026-11-29: tag `cninfo_filers_floor`'s runs priority −1 in code.** Done in
-                        muffin-ingest#224 (merged, rolls after `hevktsnm`), for all four regulator
+                        muffin-ingest#224 (rolled 2026-11-29 17:36), for all four regulator
                         floors, on the run requests rather than the jobs. Its
                         first tick read the re-queue at priority 0 (49 runs, ~205 s each) and held
                         `sql` 07:36-~10:25, delaying macro_daily two hours and the DART, NSE and
@@ -4862,7 +4862,13 @@ Decisions (the user, 2026-11-26):
             fixed as version 4 (muffin-ingest#223, muffin-deployment#574, gated: 29 reports change,
             none loses a reconciled split). #222 and #223 rolled 15:59, #573 and #574 deployed
             16:09: `edinet` enabled, its schedules and due sensor RUNNING.
-      - [ ] The version-4 read `hevktsnm` (16:12 UTC): sum its counters, re-run the signature
+      - [x] 2026-11-29: version 5 (muffin-ingest#225, muffin-deployment#575): a table that places
+            no revenue against a consolidated figure anchors on the segment total its filing tags,
+            and a line over 60 characters is no heading. Gate: 1,060 splits gained, none lost;
+            against the filing's own segment tags, none from agreeing to disagreeing, 921 improved,
+            one real error (J-Oil Mills FY2026). Rolled 17:36 (with #224), deployed 17:46;
+            `hevktsnm` (version 4) cancelled as superseded.
+      - [ ] The version-5 read `dnrfpybs` (17:46 UTC): sum its counters, re-run the signature
             queries, time the spine, render Kubota and Nissan, measure the yield
             ([note](docs/deferred/2026-11-28-japan-s-history-loads-then-edinet-is-enabled.md)).
     - [x] **Decided (the user, 2026-11-27): each company serves only its NEWEST regulator.** A

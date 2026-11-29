@@ -50,12 +50,28 @@ scratchpad of 2026-11-29 (throwaway containers from the production image, raw vo
   all three axes, and is gated over 21,286 reports; a second reader for one axis adds a precedence
   rule and buys nothing measured.
 
+## A, built and gated (2026-11-29)
+
+Built more widely than the banks, because the gate showed it is a general Japan defect:
+muffin-ingest#225 and muffin-deployment#575 (EDINET version 5), with the `total_income` label left
+for the bank step. Over every held report, scored against the tags themselves (B's check, run once
+by hand): no report-year from agreeing to disagreeing, 781 from no split to an agreeing one, 140
+from a wrong split to the right one, one real new error (J-Oil Mills FY2026, a segment table whose
+header is a separate HTML table). Version 4 itself disagrees with the tags in 1,309 report-years,
+which is what B will report on.
+
+The check's lessons, for building B: exclude `ReconcilingItemsMember` and other adjustment members
+by name, but not by a loose word ("Corporate" matched "Logistics, Business and Corporate
+Facilities"); some filers tag parent members (Kyushu FG's "Total Bank", Hasegawa's groups) beside
+their children; a split anchored on `ReportableSegmentsMember` leaves out the other-segments member.
+
 ## What to do
 
-1. Gate A over every held report: how many reports and served companies gain a split, by metric.
-2. Build A with step 2b ([the bank note](2026-11-28-a-bank-s-segment-split-is-its-total-income.md)),
-   a parser-version bump for EDINET, and a re-read (no request).
-3. Build B as a market-verify check (or an asset check on `edinet_segment`), sampled per filer.
+1. ~~Gate A over every held report.~~ Done, above.
+2. The bank step: the `total_income` label row, the serving views, the UI
+   ([the bank note](2026-11-28-a-bank-s-segment-split-is-its-total-income.md)).
+3. Build B as a market-verify check (or an asset check on `edinet_segment`), sampled per filer, with
+   the exclusions above. Its first read lists the 1,209 report-years the tags dispute.
 
 ## Done when
 

@@ -1,7 +1,7 @@
 # Japan's history loads, then EDINET is enabled
 
 Created 2026-11-28 · Planned in [the Phase 6c spec](../specs/2026-11-26-more-segment-sources.md),
-step 5 · Status: **enabled 2026-11-29; the version-4 read `hevktsnm` is draining**, then steps 3, 4,
+step 5 · Status: **enabled 2026-11-29; the version-5 read `dnrfpybs` is draining**, then steps 3, 4,
 7 and 8 are re-run on its result
 
 ## Why
@@ -91,8 +91,29 @@ of its 473 large equities ($5.74 T, measured 2026-11-29).
   - **Read at version 4: backfill `hevktsnm`**, `edinet_segment` over the grid, priority −1,
     launched 16:12 UTC.
 - `edinet_reports_due`'s first tick started at 15:58:45 in the daemon the roll was replacing, and
-  resumes at its next 30-minute interval. At version 4 every held report is due, which is above its
-  1,000 cap, so it asks only for reports filed in the last 14 days; `hevktsnm` re-reads the rest.
+  resumed at 16:28: with every report due (above its 1,000 cap) it asked only for filers with a
+  report filed in the last 14 days, which sit in 38 of the grid's 47 chunks. Those 38 runs re-read
+  their whole chunks at version 4, ahead of `hevktsnm` at priority 0.
+- **Version 5 superseded the version-4 read** (`hevktsnm` cancelled at 60 of 235 runs,
+  2026-11-29 ~17:30). Measured while planning the bank step: the filing tags the total of its own
+  split on the segment-total contexts, and a 151-character list in Musashino Bank's note was read as
+  a heading ([the EDINET tags note](2026-11-29-edinet-tags-its-business-segments.md)).
+  muffin-ingest#225 lets a table that places no revenue against a consolidated figure anchor on
+  that tagged total, and bounds a heading at 60 characters; muffin-deployment#575 raises the
+  version to 5.
+  - **Live 2026-11-29:** muffin-ingest#225 (with #224, the floors at priority −1) rolled 17:36
+    (one CNINFO pass-12 run killed, re-executed); muffin-deployment#575 deployed 17:46, the
+    Dagster containers left at their 17:35 start. **Read at version 5: backfill `dnrfpybs`**,
+    priority −1, launched 17:46 UTC.
+  - **Gate** (21,286 reports, version 4 against 5): 1,060 revenue splits gained, none lost, 153
+    replaced; over-covered revenue splits unchanged at 4.
+  - **Scored against the per-segment revenue each filing tags** (`OperatingSegmentsAxis`,
+    reconciling members excluded): agreeing report-years 22,933 → 23,854, disagreeing 1,309 →
+    1,209, none from agreeing to disagreeing; 781 from no split to an agreeing one, 140 from a wrong
+    split to the right one (Bank of Iwate's services table had held the business axis). Of 40 from
+    none to a disagreeing split, the one real error is J-Oil Mills FY2026 (its segment table's
+    header is a separate HTML table, so product rows read as the business axis); the rest are
+    artifacts of the check (zero-valued members, a ¥8 m segment, parent members in the tags).
 - Europe's version 4 and 5 defects passed every gate, and were found only by reading served
   rows (CLAUDE.md, "A gate that counts 'places a split'…"). Run the same signature queries here.
 
