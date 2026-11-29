@@ -26,6 +26,40 @@ of its 473 large equities ($5.74 T, measured 2026-11-29).
   killed and re-executed), and `raw_edinet_filings` holds **2,349 of 2,349** grid partitions.
   **Step 2 launched 04:55 UTC: `edinet_segment` backfill `rqnemqlt`** over the grid, priority −1,
   max runtime 1800 (CNINFO pass 12's queued runs moved to −2 so it goes first).
+- **Step 2's first 27 runs (2,687 reports, version 2)**: `read` 2,687, `no_note` 42, `no_segments`
+  361, `placed` 83,043 rows. Tables: 20,318, of which 8,738 read, 8,652 skipped by kind, 2,207 no
+  anchor, 705 no unit, 16 no kind. **`rqnemqlt` was cancelled at 05:40 UTC** (41 SUCCESS, 3 roll
+  failures re-executed) because the parity below makes every report due again at version 3.
+- **Parity (step 5), 2026-11-29**, 30 reports of Sony, Honda and MUFG read with production's
+  reader against their 20-F splits (`/tmp/claude-parity` on the node):
+  - **Regions match member by member.** Sony FY2022 and FY2026 equal SEC's geography to the yen.
+    Sony FY2023-25 differ only in 日本, by exactly the financial-services revenue the newer 20-F
+    restated out as discontinued (FY2023: ¥2,692 bn against ¥2,127 bn, a ¥565 bn gap equal to the
+    targets' gap). That is a restatement, not a reader defect.
+  - **Honda's and Sony's business segments and products were never read**, as `no_kind`: the
+    heading rules knew only JGAAP's 報告セグメント and 製品及びサービス. Honda heads 「(1) 事業の
+    種類別セグメント情報」 and 「(2) 製品およびサービスに関する情報」 (hiragana); Sony 「ビジネス
+    セグメント情報」 and 「セグメント別損益」. With wider headings Honda's FY2025 products match its
+    20-F to the billion (四輪車 ¥15,819 bn, 二輪 ¥3,627 bn, 金融 ¥1,858 bn, パワー ¥285 bn,
+    その他 ¥100 bn). Most large Japanese companies report under IFRS.
+  - **Two region tables for one year were stored as one split.** Honda FY2019-23 states revenue by
+    the customer's region and again by its subsidiaries'; both reconcile, and on one axis they
+    summed to 1.85× the company. The first table now keeps the year, as Europe's reader did.
+  - **Sony's row-wise segment tables still place nothing** (`no_anchor`): the 項目 | 2023年度 |
+    2024年度 layout with nested 外部顧客/セグメント間 rows. Sony is excluded by decision 2; whether
+    any production filer shares the layout is for the gate to say.
+  - **Older IFRS and US GAAP reports have no segment block** (Honda before FY2019, Sony before
+    FY2022): the notes are one `NotesToConsolidatedFinancialStatements(IFRS|USGAAP)TextBlock`.
+    In production that is `no_note` 42 of 2,687 reports (1.6%), all history.
+- **Signature queries on the first 2,687 reports**: no split over its target within a filing, and
+  14 served groups over it, all explained by a total read as a member at partition 2 (not served):
+  「連結財務諸表 計上額 (注)3,4」 kept 「,4」 after the footnote was stripped (Toyo Suisan,
+  Tokushu Tokai), and 「合計額」 (Nippon Beet) and 「報告セグメント合計」 (Coca-Cola Bottlers Japan)
+  were not total spellings. Zenrin's year-paired reconciliation table fused 「前連結会計年度」 into a
+  member name (「その他前連結会計年度」).
+- **The fix is version 3**: muffin-ingest branch `edinet-reader-v3` (footnote lists, first table
+  keeps a split) and muffin-deployment branch `edinet-rules-v3` (the headings, the two totals, the
+  version). Gate over all 2,349 held filers launched 05:37 UTC (`/tmp/claude-gate`).
 - `new_edinet_filers` and the registry are running; `edinet_daily`, `edinet_code_list` and
   `edinet_reports_due` are not, and `market.disclosure_source.enabled` is false for `edinet`.
 - Europe's version 4 and 5 defects passed every gate, and were found only by reading served
