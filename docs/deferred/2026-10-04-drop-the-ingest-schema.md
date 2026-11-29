@@ -50,3 +50,21 @@ re-rolling the image before #95 and nothing else: the ledger's rows are untouche
 
 `ingest` does not exist on the node, `quality.yml` is green, and the first night after the drop
 shows the price lane's counters summing to `requested` as before.
+
+## Done 2026-11-29 (found overdue by the todos audit)
+
+The proofs in step 1 held on production, read-only:
+- `n_tup_ins` and `n_tup_upd` are identical to the 10-04 reading;
+- `seq_scan` rose by exactly 55 on every table, one a day: the nightly `pg_dump`;
+- no attempt has started since 2026-10-04 18:12;
+- no code names the schema outside migrations, except a docstring.
+
+**The procedure missed the guard tests.** Four tests of the ledger itself
+(`an-absence-expires`, `the-ledger-s-absences-become-observations`,
+`a-queue-is-filled-breadth-first-and-the-worker-cannot-forge-it`, `the-ledger-refuses-to-guess`)
+write to `ingest.*` and fail once it is dropped. They go with it. The first grep found only two,
+because its output was piped into `head -10`. **List a contract's dependents uncapped.**
+
+Migration `20261129010000_the_ingest_schema_is_dropped.sql`, the regenerated bundle (the nine
+ledger functions removed, 104 files renumbered) and `tests/the-ingest-schema-is-gone.sql` (one
+mutation, recreating the schema, caught) ship as one muffin-deployment PR.

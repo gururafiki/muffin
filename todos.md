@@ -2552,8 +2552,10 @@ returns **0 rows** against `exchange_listing`'s 148,782. The Markets search has 
                         untouched, `security_return` withheld 48 and retracted 59.
                   - [ ] Drop the `ingest` schema on or after 2026-10-18:
                         [note](docs/deferred/2026-10-04-drop-the-ingest-schema.md).
-                        **2026-11-29 audit: OVERDUE.** The schema still exists. Do it as the
-                        note says, after checking nothing reads it.
+                        **2026-11-29 audit: OVERDUE.** The schema still exists. Proofs held
+                        (writes identical to 10-04, `seq_scan` +55 = the nightly dump); four ledger
+                        tests also had to go. **muffin-deployment#567** (node replay clean, 138
+                        tests); merge and deploy after the price night.
             - [x] **A symbol change restarts the price history** (muffin-ingest#99, 3b's
                   prerequisite). Found 2026-10-04: 69 history partitions held two asked symbols
                   (`GELYF` then `0175.HK`, `SPASF` then `S58.SI`), because the extension read only
