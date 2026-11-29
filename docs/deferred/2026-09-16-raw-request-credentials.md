@@ -78,3 +78,11 @@ the production image, with `DART_API_KEY` and `OPENFIGI_API_KEY` passed by name:
 under the root read, `crumb=redacted` on all 13,817 Yahoo summary URLs and no other crumb value,
 `crtfc_key` present on **7,343** DART URLs and **no URL containing any key's value** (306 s, 195 MB).
 A new keyed provider still redacts its credential in its adapter and is scanned the same way.
+
+**Re-scanned 2026-11-29**, after EDINET's, ESEF's, NSE's and the Phase 6b lanes' raw landed: the
+same script in a throwaway container from the production image, with no network, and with
+`ALPHA_VANTAGE_API_KEY`, `DART_API_KEY`, `EDINET_API_KEY`, `FRED_API_KEY`, `OPENFIGI_API_KEY` and
+`TIINGO_TOKEN` passed by name. 111,923 files (98,520 with a `url` column) and 500,687 stored URLs
+in 342 s at a 204 MB peak: `crumb=redacted` on all 14,322 Yahoo summary URLs and no other crumb
+value, `crtfc_key` present on 9,389 DART URLs, and **no URL containing any of the keys' values**.
+EDINET's `Subscription-Key` is not in the script's parameter-name list; the value check covers it.
