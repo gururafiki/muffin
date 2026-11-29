@@ -4240,8 +4240,11 @@ Measured 2026-11-09: SEC segment runs fail 17% on `pending_segments` timeouts, a
                         gained, every fact placed**, every name read by eye. Pass 12's runs after the
                         roll read with it.
                   - [ ] Re-queue the reports pass 12 read before 05:17 with the old reader (its
-                        first 2 runs, 50 filers), with no fetch, once the pass ends.
-                  - [ ] **2026-11-29: tag `cninfo_filers_floor`'s runs priority −1 in code.** Its
+                        first 2 runs, 50 filers), with no fetch, once the pass ends
+                        ([note](docs/deferred/2026-11-29-why-china-s-reports-read-into-no-rows.md)).
+                  - [x] **2026-11-29: tag `cninfo_filers_floor`'s runs priority −1 in code.** Done in
+                        muffin-ingest#224 (merged, rolls after `hevktsnm`), for all four regulator
+                        floors, on the run requests rather than the jobs. Its
                         first tick read the re-queue at priority 0 (49 runs, ~205 s each) and held
                         `sql` 07:36-~10:25, delaying macro_daily two hours and the DART, NSE and
                         ESEF floors; the queued 14 were moved to −1 by hand. Every 07:35 tick does
@@ -4251,7 +4254,8 @@ Measured 2026-11-09: SEC segment runs fail 17% on `pending_segments` timeouts, a
                         $2.10 a month), muffin-deployment#572, deployed 11:35 UTC in place: the
                         filesystem reads 231 GB, 56% used, 99 GB free.
                   - [ ] After the drain: the census over every held no-row PDF, the header-row
-                        reader for the older forms, gated, then a second re-queue (no fetch).
+                        reader for the older forms, gated, then a second re-queue (no fetch)
+                        ([note](docs/deferred/2026-11-29-why-china-s-reports-read-into-no-rows.md)).
             - [x] Classified 55 old reports: FY2010-2014 are mostly one combined
                   `分行业、产品` table (16 of 31) or a table per axis (8), and FY2006 and earlier
                   vary too much to read.
@@ -4789,7 +4793,8 @@ Decisions (the user, 2026-11-26):
         [the EDINET tags note](docs/deferred/2026-11-29-edinet-tags-its-business-segments.md).
   - [ ] Gate segment-total anchors (option A) over every held EDINET report, then build them with
         `total_income` (schema, both readers, UI label), Santander's SEC `GrossProfit` beside them;
-        and the tagged-against-stored guard (option B).
+        and the tagged-against-stored guard (option B)
+        ([note](docs/deferred/2026-11-29-edinet-tags-its-business-segments.md)).
 - [x] 3. B, one split on every listing (deployment #551, ingest #208): N-PORT issuer fill; CNINFO
       HK list and the `FILERS` fix; sibling extension plus a copy of the filer's history; SEC
       fan-out through `security_filer`.
@@ -4858,7 +4863,8 @@ Decisions (the user, 2026-11-26):
             none loses a reconciled split). #222 and #223 rolled 15:59, #573 and #574 deployed
             16:09: `edinet` enabled, its schedules and due sensor RUNNING.
       - [ ] The version-4 read `hevktsnm` (16:12 UTC): sum its counters, re-run the signature
-            queries, time the spine, render Kubota and Nissan, measure the yield.
+            queries, time the spine, render Kubota and Nissan, measure the yield
+            ([note](docs/deferred/2026-11-28-japan-s-history-loads-then-edinet-is-enabled.md)).
     - [x] **Decided (the user, 2026-11-27): each company serves only its NEWEST regulator.** A
           company that left a regulator kept serving that regulator's last split as another axis
           (Advantest's 2014 SEC split beside its 2026 EDINET one). `security_segment_current`
