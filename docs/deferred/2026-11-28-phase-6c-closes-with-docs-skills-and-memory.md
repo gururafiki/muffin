@@ -26,6 +26,15 @@ and skills.
    - `market-health` or `market-diagnose`: the segment signature queries. Identical members on two
      axes from one filing, a geography split with no known place, a business split of places, and a
      split over its target. Measure the patterns in Python, since Postgres reads `\b` as a backspace.
+   - `muffin-deploy`: **a roll also fails runs launched during it**, not only the in-flight ones
+     its warning counts. On 2026-11-29 05:16 three `edinet_segment` backfill runs were launched
+     between the pull and `LOADED` and failed with `DagsterUserCodeUnreachableError` before any
+     step; the roll's own list named one other run. After a roll, list FAILURE runs created in
+     its window, not only the ones it reported, and re-execute them.
+   - `dagster-pipeline-local-test`: **a gate's gains need their member names read by eye**, and
+     the companies a comment names checked against the cover. The CNINFO header-row reader
+     (muffin-ingest#220) took five gates; each found defects the count could not show, and three
+     of my comments first named the wrong company.
 2. **Docs:**
    - `docs/data-coverage.md`: Europe's and Japan's segment coverage, with the yield table;
    - muffin-ingest's README for the `esef` and `edinet` lanes;
