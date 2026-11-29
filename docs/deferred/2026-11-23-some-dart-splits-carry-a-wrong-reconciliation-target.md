@@ -103,6 +103,23 @@ more than 0.5%:
 That is out of 919. Count on `security_segment_latest`, not the raw table, which reads 3× for HL
 Mando's FY2024 products because three reports state FY2024.
 
+## The two worst, read 2026-11-29
+
+Both serve a split that adds up to the company's revenue, against a `reconciled_to` that is a
+small **component** of revenue:
+- **214320.KS (Innocean), FY2025 (`20260310003051`):** the geography split sums to 2,229.95 bn won
+  against a target of **4.03 bn**. That figure is exactly its own `RevenueFromSalesOfGoods`
+  product line. The products split beside it reconciles to its own 2,146.04 bn.
+- **456040.KS, FY2025 (`20260313000943`):** the segments split (Basic Chemical 763.94, Carbon
+  Chemical 1,310.10, Energy Solutions 0, All other 1.02) sums to 2,075.07 bn against a target of
+  **37.47 bn**. The geography split beside it reconciles to 2,113.09 bn.
+
+So the target picker can take a revenue COMPONENT concept as the company total. The plan warned of
+exactly this (`RevenueFromSaleOfGoods` is a component in DART instances, which is why
+`segment_total_concept` is scoped per regulator). A split is then stored as placed against it. Read
+both instances' candidate totals: which concept supplied 4.03 and 37.47, and why a split 500×
+larger was still placed (inheritance from another metric's bucket?).
+
 ## What to do next
 
 1. Read 214320.KS's and 456040.KS's instances: a 552× and a 55× over-coverage is a wrong target
