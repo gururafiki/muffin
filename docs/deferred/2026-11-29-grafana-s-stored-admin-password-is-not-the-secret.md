@@ -1,6 +1,6 @@
 # Grafana's stored admin password is not the secret
 
-Created 2026-11-29 (the item dates from 2026-09-17) · Status: **open, small**
+Created 2026-11-29 (the item dates from 2026-09-17) · Status: **done 2026-11-29** (muffin-deployment#569)
 
 ## Why
 
@@ -20,3 +20,9 @@ replaying panel SQL on the node, and a person reaching for the secret is locked 
 ## Done when
 
 The secret authenticates against Grafana's API after a deploy.
+
+## Done (2026-11-29)
+
+muffin-deployment#569 deployed at 02:45 UTC. Afterwards `/api/user` answered **200** with basic
+auth built from `GF_SECURITY_ADMIN_PASSWORD`, tested inside the Grafana container so the value
+never left it. The secret is now the working credential.

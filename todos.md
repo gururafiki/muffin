@@ -1723,9 +1723,11 @@ cut over one at a time.
 - [x] 2026-09-17 — `muffin-dagster-operations/scripts/evaluation_tree.py` docstring: an AND evaluates
   later operands only over what earlier ones left true, so after a false operand the rest print
   `false` (muffin-deployment#380)
-- [ ] small — reconcile Grafana's stored admin password with `GRAFANA_ADMIN_PASSWORD` in Ansible
+- [x] small — reconcile Grafana's stored admin password with `GRAFANA_ADMIN_PASSWORD` in Ansible
   (`grafana cli admin reset-admin-password` from the secret), so the secret is the working credential
       **2026-11-29 audit:** [note](docs/deferred/2026-11-29-grafana-s-stored-admin-password-is-not-the-secret.md) (2026-11-29).
+      **Done 2026-11-29:** muffin-deployment#569, deployed 02:45 UTC; `/api/user` answers 200 with
+      basic auth from the secret, tested inside the Grafana container.
 - [x] 2026-09-17 — recovery from the exporter incident (muffin-ingest#39). The 09-16 backfills
   reached 09-15 but missed the 09-11 price partition, and the first scheduled night published a
   half price day (throttle), 1 of 61 index scopes (NaN close) and no FX (stale cache). Re-run on
@@ -2550,12 +2552,13 @@ returns **0 rows** against `exchange_listing`'s 148,782. The Markets search has 
                         passed** (spec, "The first night without the ledger"): 100/100 runs, 2,500 =
                         2,459 answered + 41 not askable, 2,459 hits and no new miss, `ingest.*`
                         untouched, `security_return` withheld 48 and retracted 59.
-                  - [ ] Drop the `ingest` schema on or after 2026-10-18:
+                  - [x] Drop the `ingest` schema on or after 2026-10-18:
                         [note](docs/deferred/2026-10-04-drop-the-ingest-schema.md).
                         **2026-11-29 audit: OVERDUE.** The schema still exists. Proofs held
                         (writes identical to 10-04, `seq_scan` +55 = the nightly dump); four ledger
                         tests also had to go. **muffin-deployment#567** (node replay clean, 138
-                        tests); merge and deploy after the price night.
+                        tests). **Deployed 2026-11-29 02:45 UTC:** migration applied, no `ingest`
+                        namespace left, Dagster's services not restarted.
             - [x] **A symbol change restarts the price history** (muffin-ingest#99, 3b's
                   prerequisite). Found 2026-10-04: 69 history partitions held two asked symbols
                   (`GELYF` then `0175.HK`, `SPASF` then `S58.SI`), because the extension read only
@@ -4197,8 +4200,9 @@ Measured 2026-11-09: SEC segment runs fail 17% on `pending_segments` timeouts, a
             declare it RUNNING in code (retention and the stock lists are declared in #183).
             **2026-11-28: found never started** (no stored state, STOPPED in code) while pass 11
             had left 44 reports to it. All 2,177 filers collected; dry run of the 11-29 07:35 tick:
-            49 runs. **muffin-ingest#219** declares it RUNNING; roll after the price night, before
-            07:35, then read the first tick
+            49 runs. **muffin-ingest#219** declares it RUNNING. **Rolled 2026-11-29 02:57 UTC**
+            (`DECLARED_IN_CODE`; the 07:35 tick dry-runs to 49 runs; the one EDINET run the roll
+            killed was re-executed as `6de0d289`). Read the first tick
             ([the page-2 note](docs/deferred/2026-11-15-cninfo-reads-only-the-newest-search-page.md)).
       - [x] [A fifth of China's reports state their split as revenue composition](docs/deferred/2026-11-16-a-fifth-of-china-s-reports-state-their-split-as-revenue-composition.md):
             143 of 716 golden reports, and in the drain **every** Shenzhen report. Built in #183.
@@ -4223,9 +4227,14 @@ Measured 2026-11-09: SEC segment runs fail 17% on `pending_segments` timeouts, a
                         small. 13,288 PDF reports re-queued under the 11-16 rule.
                   - [x] 2026-11-29: the 17,508 never-read `年度报告` rows are 9,739 `.html` web
                         editions, 7,723 `.js` data files and 45 PDFs, so nothing large is unread.
-                  - [ ] muffin-deployment PR: the re-queue migration
-                        `20261129030000_china_s_reports_read_into_no_rows_are_read_again.sql`, then a
-                        paced backfill over `grid:cninfo_filer` at priority −1 (~20-28 GB of PDFs).
+                  - [x] muffin-deployment#570: the re-queue migration
+                        `20261129030000_china_s_reports_read_into_no_rows_are_read_again.sql`.
+                        **Deployed 2026-11-29 02:45 UTC: 13,288 re-queued** (the one-shot's own
+                        count). **Pass 12, backfill `fkzbvyci`**, launched 02:58 UTC over
+                        `grid:cninfo_filer`, priority −1, max runtime 1800; disk before it 119 of
+                        182 GB (55 GB free). Read its counters and the disk when it ends.
+                  - [ ] The header-row reader (branch `china-s-tables-are-found-by-their-header`):
+                        first gate 158 gained, 0 changed, 25 suspect; tightened and re-gating.
                   - [ ] After the drain: the census over every held no-row PDF, the header-row
                         reader for the older forms, gated, then a second re-queue (no fetch).
             - [x] Classified 55 old reports: FY2010-2014 are mostly one combined
@@ -4809,9 +4818,10 @@ Decisions (the user, 2026-11-26):
           ~33 h. Then `edinet_segment` over the grid (no request); read the counters and disk.
           **2026-11-28 22:04:** 172 SUCCESS, 62 queued, 6 roll-killed and re-executed; raw 13 GB,
           disk 65% (63 GB free). Steps after it: [the Japan note](docs/deferred/2026-11-28-japan-s-history-loads-then-edinet-is-enabled.md).
-    - [ ] 2026-11-28: the segment-spine refresh took 190 s of its 300 s bound (alert at 200 s), and
+    - [x] 2026-11-28: the segment-spine refresh took 190 s of its 300 s bound (alert at 200 s), and
           timed out once on 11-23. **Decided 2026-11-29 (the user): raise it to 600 s now**
-          (muffin-deployment#568, deploys after the price night); redesign only if the 7-day peak
+          (muffin-deployment#568, **deployed 2026-11-29 02:45 UTC**: `cron.job` runs it under
+          `600s`, and `cron_job_headroom()` reports bound 600); redesign only if the 7-day peak
           keeps climbing after Japan:
           [the spine note](docs/deferred/2026-11-28-the-segment-spine-refresh-nears-its-bound.md).
     - [ ] ([Japan note](docs/deferred/2026-11-28-japan-s-history-loads-then-edinet-is-enabled.md), steps 6-8.)

@@ -1,8 +1,8 @@
 # The segment-spine refresh nears its bound
 
-Created 2026-11-28 · Found reading `market.cron_job_headroom()` · Status: **decided 2026-11-29 (the user):
-raise the bound to 600 s now** (muffin-deployment#568); redesign only if the 7-day peak keeps
-climbing after Japan
+Created 2026-11-28 · Found reading `market.cron_job_headroom()` · Status: **bound raised to 600 s,
+deployed 2026-11-29 02:45 UTC** (muffin-deployment#568, decided by the user the same day); redesign
+only if the 7-day peak keeps climbing after Japan
 
 ## Why
 
