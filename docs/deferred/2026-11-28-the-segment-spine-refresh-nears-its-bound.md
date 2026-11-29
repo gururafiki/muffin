@@ -1,0 +1,41 @@
+# The segment-spine refresh nears its bound
+
+Created 2026-11-28 · Found reading `market.cron_job_headroom()` · Status: **open, measure after
+Japan's read**
+
+## Why
+
+`muffin-segment-spine` refreshes `market.security_segment_spine` from pg_cron with a 300 s bound.
+Its slowest run in the 24 hours to 2026-11-28 23:15 UTC took **190.1 s**. The cron-headroom alert
+fires at two-thirds of the bound (200 s). Japan's ten-year read is about to add EDINET's segment
+rows, and the refresh cost grows with the table. When the refresh times out, the spine freezes, and
+`derive_segment_classification`, the coverage segment facets and the Business lines dashboard
+all read a stale snapshot (CLAUDE.md, 2026-10-03: ten days frozen). Each run still reports
+success.
+
+## Context
+
+- Same day: `muffin-coverage` 94.8 s, `muffin-universe` 79.5 s, `muffin-quality` 28.6 s,
+  `muffin-facets` 10.4 s, all against 300 s.
+- The spine is `select *` over `security_segment_current`, whose cost is intrinsic
+  (`security_segment_latest` dense-ranks the whole table; CLAUDE.md, 2026-09-08).
+- The bound is ours: a pg_cron job has no PostgREST ceiling.
+
+## What to do
+
+1. After the `edinet_segment` backfill
+   ([the Japan note](2026-11-28-japan-s-history-loads-then-edinet-is-enabled.md)), read
+   `cron_job_headroom()` and `cron.job_run_details` for the spine over a day.
+2. If the slowest run passes 200 s, choose between two options with the user:
+   - **raise the bound** (for example to 600 s). It is cheap, and `refresh … concurrently` does not
+     block readers, but it leaves the cost growing;
+   - **make the refresh cheaper.** Consolidate the dense-rank into an incremental table written by
+     the lanes, or partition the spine by regulator. That means a migration and serving views on
+     the new object.
+3. Whichever is chosen, keep the headroom alert. A number walking toward a hard limit needs an
+   alert, or the limit has to go.
+
+## Done when
+
+The spine's slowest daily run sits under two-thirds of its bound with Japan loaded, or the bound or
+the design has changed by decision.

@@ -4149,6 +4149,11 @@ Measured 2026-11-09: SEC segment runs fail 17% on `pending_segments` timeouts, a
       - [ ] **After the drain:** start `cninfo_filers_floor` (held, because a never-collected
             filer counts as due, so its first tick would ask the whole grid at priority 0), and
             declare it RUNNING in code (retention and the stock lists are declared in #183).
+            **2026-11-28: found never started** (no stored state, STOPPED in code) while pass 11
+            had left 44 reports to it. All 2,177 filers collected; dry run of the 11-29 07:35 tick:
+            49 runs. **muffin-ingest#219** declares it RUNNING; roll after the price night, before
+            07:35, then read the first tick
+            ([the page-2 note](docs/deferred/2026-11-15-cninfo-reads-only-the-newest-search-page.md)).
       - [x] [A fifth of China's reports state their split as revenue composition](docs/deferred/2026-11-16-a-fifth-of-china-s-reports-state-their-split-as-revenue-composition.md):
             143 of 716 golden reports, and in the drain **every** Shenzhen report. Built in #183.
             **Closed 2026-11-23** (the user): the four shapes left unread (brokers, 卓胜微, the 10
@@ -4159,6 +4164,10 @@ Measured 2026-11-09: SEC segment runs fail 17% on `pending_segments` timeouts, a
             2003-2019; ~11,500 across the 1,418 filers with more than page 1). The current reader
             reads 0 of 5 of them: they state the split in older table forms. **Decided 2026-11-23
             (the user): build the older readers, gated, then walk page 2 once per filer.**
+            **Walked 2026-11-23..27 (passes 7-11); 44 left to the floor.** Open, recorded in the note
+            2026-11-28: the 44, the reverse lag (11 misdated by a year, 35 neither, 218 unjudged),
+            and **the user's call** on re-reading the ~10,100 reports read into no rows (~130 gains
+            for ~30 GB).
             - [x] Classified 55 old reports: FY2010-2014 are mostly one combined
                   `分行业、产品` table (16 of 31) or a table per axis (8), and FY2006 and earlier
                   vary too much to read.
@@ -4203,7 +4212,7 @@ Measured 2026-11-09: SEC segment runs fail 17% on `pending_segments` timeouts, a
                   tables state `（万元）` in their header, and `unit_stated_last` matched one item at
                   a time, missing a `单位：（人民币）万元` line drawn as four items (000735 FY2011).
                   Both fixed on the older-forms branch (below); pass 9 waits for its roll.
-            - [ ] **2026-11-26: the older forms end where their tables end, and read their own
+            - [x] **2026-11-26: the older forms end where their tables end, and read their own
                   unit** (muffin-ingest branch `cninfo-older-tables-end-where-they-end`): a table
                   ends at the next numbered section and at accounting indicators in the name column;
                   `构成情况` headings and a revenue label set glyph by glyph are read; a unit in the
@@ -4320,10 +4329,11 @@ Measured 2026-11-09: SEC segment runs fail 17% on `pending_segments` timeouts, a
             eliminations, 067310.KQ 1.70×, …) and 11 under (partial disclosures, served on
             purpose) of 919. (A recount over the raw table reads 3× for HL Mando's FY2024
             products: three reports state FY2024. Count on `security_segment_latest`.)
+            **2026-11-28: the 17 and what to do next are in the note.**
       - [x] **2026-11-23: market-verify failed at 13:26** on `security_filing: HTTP 500 57014`:
             the segment guard filtered 1.24 M filings by accession alone, no index leading on it.
             muffin-deployment#540 asks through the primary key (exit 0 in 15 s on production).
-      - [ ] **2026-11-23: the coverage sample ran past its 300 s bound at 17:23 on 11-22 and 11-23**
+      - [x] **2026-11-23: the coverage sample ran past its 300 s bound at 17:23 on 11-22 and 11-23**
             (mornings 136, 149, 183 s), and the cron-headroom alert fired 144 times in 24 h. Its
             presence flags are index-only scans, and the update-heavy tables' visibility maps were
             stale: `security_filing` made 610,736 heap fetches in 1.24 M rows (9.4 s warm, 122.8 s
@@ -4333,6 +4343,10 @@ Measured 2026-11-09: SEC segment runs fail 17% on `pending_segments` timeouts, a
             thresholds on `security_filing`, `security_metric` (1.34 M dead, 35% all-visible),
             `security_segment`, `security_statement`, `fiscal_period`. Then read `muffin-coverage`,
             `muffin-universe` (244 s) and `muffin-segment-spine` (242 s) for a few days.
+            **Read 2026-11-28 23:15 (`cron_job_headroom()`, slowest run in 24 h against 300 s):**
+            coverage 94.8 s, universe 79.5, quality 28.6, facets 10.4, **segment spine 190.1**:
+            under the 200 s alert, and about to grow with Japan's read
+            ([the spine note](docs/deferred/2026-11-28-the-segment-spine-refresh-nears-its-bound.md)).
             **Merged as muffin-deployment#541, deployed 2026-11-25 11:33.** Autovacuum ran on
             four of the five within minutes (`security_segment` 11:17, `security_filing` and
             `security_statement` 11:19, `security_metric` 11:22; `fiscal_period` last on 11-24).
@@ -4354,7 +4368,7 @@ Measured 2026-11-09: SEC segment runs fail 17% on `pending_segments` timeouts, a
             Last night clean: every scheduled run SUCCESS, `nightly_prices` ended 02:25 (as
             11-26). market-verify 11-26 (12:58) passed; the segment guard sampled 80 securities of
             each of four regulators.
-- [ ] 6. NSE: grid from `security_nse_filer`; retire `in-filings`.
+- [x] 6. NSE: grid from `security_nse_filer`; retire `in-filings`.
       Built: muffin-ingest#182 (rolled 2026-11-16 12:27) and muffin-deployment#519 (deployed
       11:35–11:47: `in-filings` 410; NSE's API moved to `www.nseindia.in`; the edge's 440
       placeholder filings deleted). Golden parity 33,409 of 33,409 rows.
@@ -4455,7 +4469,8 @@ Measured 2026-11-09: SEC segment runs fail 17% on `pending_segments` timeouts, a
       `dart_discovery_cursor`, `security_filer.history_walked_at` and `security.nse_history_walked_at`
       stay until **2026-12-20** ([the retired-columns note](docs/deferred/2026-09-30-the-retired-families-leave-columns-behind.md)).
       Replayed twice on the node (117 of 117 tests) and dry-run on production. Deploys with #520.
-- [ ] 10. Docs, skills, memory.
+- [ ] 10. Docs, skills, memory. Carried into Phase 6c step 9:
+      [the closing note](docs/deferred/2026-11-28-phase-6c-closes-with-docs-skills-and-memory.md).
 - [x] **2026-11-26: [where the missing segments can come from](docs/deferred/2026-11-26-where-the-missing-segments-can-come-from.md)**
       (the user asked). 2,979 large equities ($53.9 T) hold no split. Measured options: A SEC
       vocabulary and size gate (~15, ~$1.8 T), B one company's split on all its listings (101,
@@ -4611,6 +4626,28 @@ Decisions (the user):
 
 Spec: [docs/specs/2026-11-26-more-segment-sources.md](docs/specs/2026-11-26-more-segment-sources.md).
 
+**Remaining, in order (set 2026-11-28; banks before Taiwan is my call, swappable):**
+1. Europe's first scheduled ticks and renders, 11-29 and 11-30
+   ([lane note](docs/deferred/2026-11-28-europe-s-lane-after-it-was-enabled.md)).
+2. Roll muffin-ingest#219 (the CNINFO floor) before 11-29 07:35, and read its first tick.
+3. Japan: archives, then read, signatures, parity, enable
+   ([Japan note](docs/deferred/2026-11-28-japan-s-history-loads-then-edinet-is-enabled.md)), with
+   the spine timing ([spine note](docs/deferred/2026-11-28-the-segment-spine-refresh-nears-its-bound.md)).
+4. Banks' total income, step 2b ([bank note](docs/deferred/2026-11-28-a-bank-s-segment-split-is-its-total-income.md)).
+5. Taiwan, step 8b, starting with its planning pass
+   ([Taiwan note](docs/deferred/2026-11-28-taiwan-s-segment-note-is-in-its-pdf-reports.md)).
+6. Step 9 ([closing note](docs/deferred/2026-11-28-phase-6c-closes-with-docs-skills-and-memory.md)).
+
+Not on that path, each with its note:
+- Petrobras;
+- DART's 17 over-coverages;
+- China's footnote suffix and the note-reader gaps;
+- CNINFO's reverse lag and the no-row re-read (**the user's call**);
+- Europe's reader misses;
+- curation of the new namespaces;
+- the `segment_parser.singleton` drop;
+- English PDFs.
+
 Baseline (2026-11-26): 2,979 large equities ($53.9 T) hold no placed revenue split for FY2023+.
 
 Decisions (the user, 2026-11-26):
@@ -4655,6 +4692,10 @@ Decisions (the user, 2026-11-26):
         and MUFG's 業務粗利益. The 146 banks already serving a split their filing calls revenue
         (JPM, BAC, HSBC, HDFC Bank, SBI…) stay revenue, and China's banks are read as revenue
         from 营业收入 (ICBC ¥838,270 m). Cross-GAAP bank comparison stays a curation question.
+- [ ] 2b. **Banks' total income** (decided by the user 2026-11-27, under step 2 above; not built).
+      Santander's `GrossProfit` and MUFG's 業務粗利益 as a `total_income` segment metric, scoped to
+      what the filing does not call revenue:
+      [the bank note](docs/deferred/2026-11-28-a-bank-s-segment-split-is-its-total-income.md).
 - [x] 3. B, one split on every listing (deployment #551, ingest #208): N-PORT issuer fill; CNINFO
       HK list and the `FILERS` fix; sibling extension plus a copy of the filer's history; SEC
       fan-out through `security_filer`.
@@ -4664,6 +4705,8 @@ Decisions (the user, 2026-11-26):
         splits. Detail in the spec's step 3.
   - [ ] Petrobras (PBR and its local lines): the served split mixes country members with
         segments and over-covers revenue (pre-existing SEC parse). Look at the 20-F's axes.
+        Measured 2026-11-28 (10 members, 89.6 bn against 89.2 bn):
+        [the Petrobras note](docs/deferred/2026-11-28-petrobras-serves-countries-among-its-segments.md).
 - [x] 4. Grow `/mnt/data` to 185 GB (deployment #552, 2026-11-27 01:19: 182 GB filesystem, 82 GB
       free); `cninfo_retention` STOPPED in code (ingest #209, rolled 09:09) and its stored state
       reset (`schedule-reset`, 09:10); the cap check is a gauge.
@@ -4675,11 +4718,12 @@ Decisions (the user, 2026-11-26):
   - [x] 5b. muffin-ui #145 (merged 10:53): printed names (`cninfo:`, `edinet:`, `esef:`) pass
         through `memberLabel`; 142 of 25,521 CNINFO members had rendered split ("1.5 MW",
         "3 C数码").
-  - [ ] 5c. ingest #210: provider, `segment_note`, `facets/edinet`, `defs/edinet` (everything
+  - [x] 5c. ingest #210: provider, `segment_note`, `facets/edinet`, `defs/edinet` (everything
         STOPPED but `new_edinet_filers`). Read-only against production: 2,349 equities mapped,
         8 left to the SEC, 2026-06-25/26 catalogued 604 annual reports, Nintendo/Makita/Yellow Hat
         read into 114 placed rows that reconcile. Merge, then roll outside the 11:00-12:30 SEC wave.
-  - [ ] 5d. Live: registry run, a tiny subset of days and filers, then the schedules and the due
+  - [ ] 5d ([the Japan note](docs/deferred/2026-11-28-japan-s-history-loads-then-edinet-is-enabled.md)).
+        Live: registry run, a tiny subset of days and filers, then the schedules and the due
         sensor declared RUNNING, the ten-year day backfill (oldest first: the window moves) and
         the filer backfill, `edinet` enabled; parity against Sony, MUFG and Honda's 20-F splits
         and a kind audit.
@@ -4702,9 +4746,14 @@ Decisions (the user, 2026-11-26):
           sensor's 14:17 tick ran before the registry). **`ntiipgwg` launched 20:00**:
           `raw_edinet_filings` alone over the grid, priority -1, ~235 runs; expected ~28 GB and
           ~33 h. Then `edinet_segment` over the grid (no request); read the counters and disk.
+          **2026-11-28 22:04:** 172 SUCCESS, 62 queued, 6 roll-killed and re-executed; raw 13 GB,
+          disk 65% (63 GB free).
+    - [ ] 2026-11-28: the segment-spine refresh took 190 s of its 300 s bound (alert at 200 s);
+          time it after Japan's read and decide raise-or-redesign with the user:
+          [the spine note](docs/deferred/2026-11-28-the-segment-spine-refresh-nears-its-bound.md).
     - [ ] Schedules and the due sensor RUNNING in code (ingest PR), `edinet` enabled with its
           coverage rows (deployment PR), parity against Sony/MUFG/Honda's 20-F splits, kind audit.
-    - [ ] **Decided (the user, 2026-11-27): each company serves only its NEWEST regulator.** A
+    - [x] **Decided (the user, 2026-11-27): each company serves only its NEWEST regulator.** A
           company that left a regulator kept serving that regulator's last split as another axis
           (Advantest's 2014 SEC split beside its 2026 EDINET one). `security_segment_current`
           serves only the source whose newest period is the company's newest; the rest stays
@@ -4758,7 +4807,8 @@ Decisions (the user, 2026-11-26):
   - [ ] Found 2026-11-27: a footnote line (`注：…`) is joined as a suffix onto the last row's
         name (`cninfo:其他地区注：2025`, `cninfo:商品及其他注：2、2015年度…`). 6 served rows over
         6 securities; about 117 reports hold prose-shaped members, mostly 2006-2016. A suffix
-        rule in `cn_pdf` that refuses a line starting `注`, gated over the held reports.
+        rule in `cn_pdf` that refuses a line starting `注`, gated over the held reports. Cause 9 of
+        [the China note](docs/deferred/2026-11-27-what-china-s-segment-note-reader-cannot-read-yet.md).
 - [ ] 7. D: ESEF via filings.xbrl.org; enable with coverage rows.
   - [x] 2026-11-28: validated against the API (nine filers; spec "Step 7, D: … validation").
   - [x] 2026-11-28: reader, provider, lane and tests (muffin-ingest#213), control rows and the
@@ -4812,7 +4862,14 @@ Decisions (the user, 2026-11-26):
         23:06; one EDINET run killed and re-executed). The floor's first tick, 09:15 UTC on 11-29,
         dry-ran at 24 runs; every list was fetched on 11-28, so it should ask the index nothing.
   - [ ] Check the first floor tick (11-29 09:15) asked nothing new, and render a Danish and a
-        Swedish stock page against live data (Novo Nordisk, Lagercrantz).
+        Swedish stock page against live data (Novo Nordisk, Lagercrantz):
+        [the lane note](docs/deferred/2026-11-28-europe-s-lane-after-it-was-enabled.md).
+  - [x] 2026-11-29: **yield after Europe.** Large equities (over $2 bn) with no FY2023+ revenue
+        split: 2,846 ($46.0 T, after China) -> **2,501 ($37.37 T)** of 5,815. The ten ESEF countries:
+        226 of 609 ($3.68 T); Japan 462 of 473 ($5.74 T) until its read.
+  - [ ] Reader misses left after version 5 (two displaced country tables, a thin place vocabulary,
+        Keller, KONE, footnote digits, bare-text tables):
+        [the reader note](docs/deferred/2026-11-28-what-europe-s-segment-note-reader-cannot-read-yet.md).
   - [x] Parity against SEC 20-F filers (Shell, Novo, Sanofi, TotalEnergies), read in a gate (the
         registry skips them by decision 2); per-language skip audit over the first drain.
 - [ ] 8. F: probe Taiwan MOPS's segment note; result back to the user.
@@ -4823,9 +4880,12 @@ Decisions (the user, 2026-11-26):
         `docs/deferred/2026-11-28-taiwan-s-segment-note-is-in-its-pdf-reports.md`.
   - [x] 2026-11-28, the user: **build F after ESEF** (step 8b), once `esef` is enabled and its
         drain audited, reusing the China PDF reader. Same shape as step 6.
-  - [ ] 8b. Plan and build Taiwan: Traditional-Chinese `cn_pdf` vocabulary, MOPS registry and
+  - [ ] 8b ([the Taiwan note](docs/deferred/2026-11-28-taiwan-s-segment-note-is-in-its-pdf-reports.md),
+        after Japan and banks' total income). Plan and build Taiwan: Traditional-Chinese `cn_pdf`
+        vocabulary, MOPS registry and
         lane, XBRL revenue anchor, gate over held reports, tiny subset live.
-- [ ] 9. Docs, skills, memory.
+- [ ] 9. Docs, skills, memory (with Phase 6's step 10):
+      [the closing note](docs/deferred/2026-11-28-phase-6c-closes-with-docs-skills-and-memory.md).
 
 ### Phases 7-8 — derived and serving, then retirement — not started
 

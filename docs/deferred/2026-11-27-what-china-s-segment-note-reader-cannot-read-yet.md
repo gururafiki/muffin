@@ -49,6 +49,10 @@ reading the report's own pages on the node. None is a reason to have held the st
    Fosun Pharma. Their mandated table is found but its split is unplaced. The note stage
    deliberately does not run beside a main-business table. This belongs to the main reader, not the
    note.
+9. **A footnote line joined to the last row's name** (found 2026-11-27, main reader `cn_pdf`). A
+   line starting `注：` below a table is taken as a name suffix: `cninfo:其他地区注：2025`,
+   `cninfo:商品及其他注：2、2015年度…`. 6 served rows over 6 securities. About 117 reports hold
+   prose-shaped members, mostly 2006-2016.
 
 ## What to do
 
@@ -60,6 +64,9 @@ reading the report's own pages on the node. None is a reason to have held the st
   gated over the held reports.
 - Cause 8: run the 18 through the main reader's partition step to see why they miss. It may be the
   0.01% tolerance on rounded broker tables.
+- Cause 9: a suffix rule in `cn_pdf` that refuses a line starting `注`, gated over the held reports
+  with `gate_reader.sh`. Then re-queue only the reports whose members change, and confirm the 6
+  served rows lose the suffix.
 
 ## Done when
 

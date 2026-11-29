@@ -1,0 +1,54 @@
+# A bank's segment split is its total income
+
+Created 2026-11-28 · Decided 2026-11-27 (the user) in Phase 6c step 2 · Status: **decided, not
+built**
+
+## Why
+
+Some banks state their business split as total income, not revenue. Today they serve nothing:
+- **Santander:** three 20-Fs are read at parser v20 and no segment row is written. The split is
+  `ifrs-full:GrossProfit`: 69 facts on `SegmentsAxis` contexts, consolidated €58.67 bn in FY2025.
+  No revenue concept sits on a segment context. The revenue we serve for Santander (€66.09 bn,
+  SEC) is a different line, so the split can never reconcile against it.
+- **MUFG:** 業務粗利益 on EDINET.
+
+Storing either as revenue would mislabel it.
+
+## Decisions (the user, 2026-11-27)
+
+- **Its own metric, `total_income`.** Reconciled against the filing's own total-income figure. The
+  stock page labels the split "Total income" and takes shares of it. Classification reads it like
+  revenue. Nothing that is not revenue is stored as revenue.
+- **Scope: follow the filing.** `total_income` applies only where the filing does not call the
+  line revenue:
+  - Santander's `GrossProfit`, and only a bank's, by industry, since an industrial's GrossProfit is
+    gross profit;
+  - MUFG's 業務粗利益.
+
+  The 146 banks already serving a split their filing calls revenue (JPM, BAC, HSBC, HDFC Bank,
+  SBI…) stay revenue. China's banks are read as revenue from 营业收入 (ICBC ¥838,270 m).
+  Cross-GAAP bank comparison stays a curation question.
+
+## What to do
+
+1. Schema (muffin-deployment):
+   - a `total_income` row in the segment metric vocabulary;
+   - `segment_total_concept` rows for `sec` (`GrossProfit`, scoped to banks by SIC 6000-6299, or
+     by the issuer's sector) and for `edinet` (業務粗利益);
+   - serving views and the reconcile guard treating `total_income` as revenue's peer for shares;
+   - `derive_segment_classification` reading it like revenue.
+
+   A guard test makes an industrial's GrossProfit stay out.
+2. Library (muffin-ingest): the SEC and EDINET partition step learns the split from `total_income`
+   when the filing has no revenue split. A fixture where both rules exist (a bank with GrossProfit
+   segments and an industrial with GrossProfit segments) must disagree.
+3. UI (muffin-ui): the business-lines section labels the metric and computes shares against it.
+4. Targeted re-read of the affected SEC and EDINET filings (not a parser-version bump: SEC's
+   history is mostly not in raw).
+5. Measure: Santander and MUFG serve total-income splits; no split of the 146 banks changes; the
+   yield moves.
+
+## Done when
+
+Santander and MUFG render a total-income split on their stock pages, the 146 revenue-serving
+banks are unchanged, and nothing non-bank carries `total_income`.

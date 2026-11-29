@@ -1,7 +1,8 @@
 # CNINFO reads only the newest search page
 
 Created 2026-11-15 · Planned in [the Phase 6 spec](../specs/2026-11-09-segments-and-regulators.md),
-step 4 · Status: **decided 2026-11-23 (the user): build the older readers, then walk page 2.**
+step 4 · Status: **walked 2026-11-23..27 (passes 7-11); three findings open, one for the user.**
+Decided 2026-11-23 (the user): build the older readers, then walk page 2.
 Measured the same day: page 2 holds ~8 full reports a filer, and the current reader reads none
 of them (a widening: decision 2, ported as-is, widened later, measured)
 
@@ -70,7 +71,37 @@ The user chose to build the older readers. The plan follows the Shenzhen variant
 4. Teach stage 1 to walk pages 2..N once per filer, and stage 2 to file every stored page.
 5. Ship, run a live subset, then backfill the walk.
 
+## Walked (2026-11-23 to 11-27)
+
+The older readers shipped in muffin-ingest#199 and, for where older tables end and their units,
+in #203. The re-queues went out in muffin-deployment#539 and #547. Passes 7 to 11 walked
+`history_pages: 3` over the grid (record in `todos.md`, Phase 6 step 4):
+- behind the parser fell 25,240 (all report kinds) → 4,056 full reports → 2,136 → 223 → **44**;
+- pass 11 (2026-11-27 20:00 UTC) left those 44 to the floor.
+
+**The floor had never been started**, so nothing read them. muffin-ingest#219 (2026-11-28)
+declares `cninfo_filers_floor` RUNNING. Its 2026-11-29 07:35 tick dry-ran at 49 runs.
+
+## Still open
+
+1. **The 44:** read by the floor's first ticks. Check `every_cninfo_report_was_read` afterwards.
+2. **A lag the other way** (found 2026-11-27): 304 reports' rows are dated two or more years before
+   their filing year. Judged against stored revenue:
+   - 39 match their stated year (re-issued editions, correct);
+   - 11 match the year after (misdated by a year);
+   - 35 match neither;
+   - 218 cannot be judged (no revenue metric that far back).
+
+   Investigate the 11 and 35 by reading their covers before any re-queue. The wrong-year rule
+   (muffin-deployment#539, #543) dates by the cover, so a misdate here means a cover form it does
+   not know.
+3. **Reports read into no rows were not re-queued** (6,955 before 2016, 3,150 after). The older-forms
+   gate gained 2 of 150 such reports, so re-reading ~10,100 would cost ~30 GB of PDF fetches for
+   ~130 gains. **The user's call:** re-read them, or close with that measurement.
+4. Retention pruned 6,245 read reports (7.5 GB) during pass 9, before `cninfo_retention` was
+   stopped. Re-reading any of them fetches it again. This only matters for item 3.
+
 ## Done when
 
-The page-2 yield is measured, and either history is walked once or the note is closed with that
-measurement.
+The page-2 yield is measured and history is walked once (done 2026-11-27); the 44 are read by the
+floor; the reverse lag is explained or repaired; and the user has decided on the no-row re-read.

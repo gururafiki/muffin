@@ -1,8 +1,8 @@
 # Some DART splits carry a wrong reconciliation target
 
 Created 2026-11-23 · Found by re-running `check_segments_reconcile.py` against production while
-fixing its `security_filing` read (muffin-deployment#540) · Status: **cause found and fixed
-(muffin-deployment#546, merged 2026-11-26); closes once the re-read below is verified**
+fixing its `security_filing` read (muffin-deployment#540) · Status: **cause fixed (muffin-deployment#546), re-read verified 2026-11-27 for HL Mando; 17
+over-covered splits still open**
 
 ## Why
 
@@ -85,3 +85,29 @@ so stage 1 fetches their archives again.
    nothing is unasked; then `dart_segment`.
 3. Read HL Mando's served geography split against `reconciled_to`, and recount the DART splits whose
    sum misses its target.
+
+## Read 2026-11-27
+
+Stage 1 `pnenjxqk`: 109 of 109 SUCCESS, 883 archives named, 700 fetched (680 MB). Stage 2
+`lfvrzxnh`: 109 of 109 SUCCESS, 883 read, 0 failed, 28,976 rows (4,174 changed), 66 retracted.
+
+**HL Mando is fixed:** FY2025 regions 11.04 T won against a target of 11.02 T (1.0016), and
+products 1.0021.
+
+**Still open.** On `security_segment_latest`, FY2025 DART revenue splits missing `reconciled_to` by
+more than 0.5%:
+- **17 over the target:** 214320.KS 552×, 456040.KS 55×, KEPCO 1.49× (segment totals stated before
+  eliminations), 067310.KQ 1.70×, and others;
+- 11 under: partial disclosures, served on purpose.
+
+That is out of 919. Count on `security_segment_latest`, not the raw table, which reads 3× for HL
+Mando's FY2024 products because three reports state FY2024.
+
+## What to do next
+
+1. Read 214320.KS's and 456040.KS's instances: a 552× and a 55× over-coverage is a wrong target
+   (a qualifier axis again, or a per-share figure), not a split.
+2. KEPCO: offer the derived target (consolidated revenue less the intersegment elimination), as
+   the SEC parser does for Southern Copper, and gate it over held DART archives.
+3. Recount the 17 after each fix; close when every over-coverage is explained or fixed.
+

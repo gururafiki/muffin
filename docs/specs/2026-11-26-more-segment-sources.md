@@ -401,16 +401,56 @@ Any finding that changes a decision goes back to the user before it is built.
   - a source's rows can be deleted by `source_code`;
   - China pruning restarts by starting `cninfo_retention`.
 
-## Deferred notes to write
+## Deferred notes (written; status 2026-11-28)
 
-- The SEC re-queue drain (A).
-- The EDINET history drain, and amendments (docType 130).
-- The ESEF drain, and re-filed reports.
-- The China note re-fetch.
-- Segment curation for `edinet:`, `esef:` and `cninfo:` members.
-- Taiwan MOPS (F) result.
-- English PDFs (G).
-- Contract of `segment_parser.singleton`, with a drop date.
+- The SEC re-queue drain (A): **done** in step 2 (1,943 filings re-read, 13 companies gained a
+  split), so no note. Santander's leftover is the bank note below.
+- The EDINET history drain and amendments (docType 130):
+  [Japan's history loads, then EDINET is enabled](../deferred/2026-11-28-japan-s-history-loads-then-edinet-is-enabled.md).
+- The ESEF drain and re-filed reports: the drain is done (`qnwqorcl`), and no filer holds two
+  reports for one period. The first scheduled ticks are in
+  [Europe's lane after it was enabled](../deferred/2026-11-28-europe-s-lane-after-it-was-enabled.md);
+  the reader's misses are in
+  [what Europe's reader cannot read yet](../deferred/2026-11-28-what-europe-s-segment-note-reader-cannot-read-yet.md).
+- The China note re-fetch: **done** (`fnwempps`). What the note reader cannot read is in
+  [China's note reader](../deferred/2026-11-27-what-china-s-segment-note-reader-cannot-read-yet.md).
+- Segment curation for `edinet:`, `esef:` and `cninfo:` members:
+  [the curation note](../deferred/2026-11-26-the-new-segment-namespaces-need-curation.md).
+- Taiwan MOPS (F): [the Taiwan note](../deferred/2026-11-28-taiwan-s-segment-note-is-in-its-pdf-reports.md).
+- English PDFs (G): [the English-PDF note](../deferred/2026-11-26-english-annual-report-pdfs-are-the-last-segment-source.md).
+- Contract of `segment_parser.singleton`: [the drop note](../deferred/2026-11-26-drop-the-segment-parser-singleton.md).
+- **Added 2026-11-28:**
+  - [banks' total income](../deferred/2026-11-28-a-bank-s-segment-split-is-its-total-income.md)
+    (decided, not built);
+  - [Petrobras](../deferred/2026-11-28-petrobras-serves-countries-among-its-segments.md);
+  - [the segment spine nearing its bound](../deferred/2026-11-28-the-segment-spine-refresh-nears-its-bound.md);
+  - [DART's over-coverages](../deferred/2026-11-23-some-dart-splits-carry-a-wrong-reconciliation-target.md)
+    (17 left);
+  - [docs, skills and memory](../deferred/2026-11-28-phase-6c-closes-with-docs-skills-and-memory.md).
+
+## Remaining work (2026-11-28)
+
+| Order | Item | Note |
+|---|---|---|
+| 1 | Europe's first scheduled ticks (11-29 09:15 floor, 11-30 07:55 registry) and renders | lane note |
+| 2 | CNINFO floor: roll muffin-ingest#219 before 11-29 07:35, read the first tick | page-2 note (Phase 6) |
+| 3 | Japan: archives → read → signature queries → parity → enable; time the spine | Japan, spine notes |
+| 4 | Banks' total income (step 2b) | bank note |
+| 5 | Taiwan (step 8b), starting with its planning pass | Taiwan note |
+| 6 | Docs, skills, memory (step 9) | closing note |
+
+Putting banks before Taiwan is my call and can be swapped. Off that path, each item has its own
+note: Petrobras, DART's 17 over-coverages, China's footnote suffix and note gaps, CNINFO's reverse
+lag, Europe's reader misses, curation, the singleton drop, and English PDFs. One of them waits on
+the user: whether to re-read CNINFO's ~10,100 reports read into no rows.
+
+**Yield so far:** large equities (over $2 bn) with no revenue split for FY2023 or later:
+
+| Date | Large equities with no split | Cap |
+|---|---|---|
+| 2026-11-26 baseline | 2,979 | $53.9 T |
+| after China (11-27) | 2,846 | $46.0 T |
+| after Europe (11-29) | **2,501** of 5,815 | **$37.37 T** |
 
 ## Verification
 

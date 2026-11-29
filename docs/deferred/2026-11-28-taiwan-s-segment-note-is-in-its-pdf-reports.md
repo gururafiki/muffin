@@ -55,6 +55,20 @@ later.** The seven that do are reached through the SEC (TSMC's ADR, by the sibli
 **Decided 2026-11-28 by the user: build F after ESEF** (step 8b), once `esef` is enabled and its
 drain audited. Follow the spec's step-5 shape: control rows, lane, reader gate, tiny subset live.
 
+`esef` was enabled on 2026-11-28 and its drain audited the same night, so the precondition is met.
+**Order, set 2026-11-28 (my call; the user can swap it):**
+1. finish Japan ([its note](2026-11-28-japan-s-history-loads-then-edinet-is-enabled.md));
+2. build banks' total income ([its note](2026-11-28-a-bank-s-segment-split-is-its-total-income.md)),
+   which is decided and smaller;
+3. then Taiwan.
+
+Taiwan starts with its own planning pass through the nine stages (`dagster-ingestion-best-practices`):
+- the Traditional-Chinese vocabulary for `cn_pdf`;
+- the MOPS registry and report list (`t57sb01`: `step=1` lists a year, `step=9` returns the one-time
+  PDF link);
+- the XBRL revenue anchor;
+- fixtures captured from 2317, 2308 and 1301.
+
 ## Done when
 
 F is built, gated over held reports, and live on a tiny subset.
