@@ -2585,6 +2585,9 @@ Things here that are easy to get wrong, all measured 2026-08-10:
   a text block**. Extracting it is per-filer HTML scraping with Japanese labels, a different
   reliability class from parsing XBRL. Do not assume a jurisdiction publishes XBRL means it
   publishes DIMENSIONED XBRL — three of the four checked (ESEF, EDINET, and FMP's paid feed) do not.
+  **CORRECTED 2026-11-29: EDINET DOES TAG BUSINESS SEGMENTS.** Nintendo reports ONE segment, so its
+  instance could not show a segment axis; most filers tag the split on `jpcrp_cor:OperatingSegmentsAxis`
+  (see "Japan version 4, and the segments EDINET tags", below).
 - **DART IS SLOW FROM OUTSIDE KOREA AND THAT IS A DESIGN INPUT.** Its 3.6 MB `corpCode.xml` timed
   out twice at 240 s (2.6 MB received) and a 1.2 MB XBRL took **115 s**, against EDINET's 3.66 MB
   in 6.5 s and SEC's 10.92 MB in 0.37 s. A Korean backlog is therefore bounded by transfer time
@@ -6709,6 +6712,41 @@ Record: `docs/deferred/2026-11-28-taiwan-s-segment-note-is-in-its-pdf-reports.md
   one-time `/pdf/` link). It has a real text layer, and its tables add up to revenue.
 - **The node now reaches it at 94 KB/s**, against ~10 KB/s on 2026-11-26. One measurement says the
   route works today; it does not say it stays fast.
+
+### Japan version 4, and the segments EDINET tags (2026-11-29)
+
+muffin-ingest#221-#224, muffin-deployment#571-#574. Records:
+`docs/deferred/2026-11-28-japan-s-history-loads-then-edinet-is-enabled.md`,
+`docs/deferred/2026-11-29-edinet-tags-its-business-segments.md`.
+
+- **A TABLE UNDER NO HEADING OF ITS OWN TAKES THE KIND OF THE TABLE BEFORE IT, SO A BUSINESS TABLE
+  CAN LAND ON THE GEOGRAPHY AXIS.** Found by the signature queries over the version-3 read, not by
+  the gate: Nissan, Dainichiseika and Nagase served business lines as regions. Version 4 applies
+  Europe's rule (a geography table with not one place in any reading is refused) to Japan.
+  Re-kinding a table by its members stays Europe-only, because a Japanese company whose reportable
+  segments ARE regions keeps them on `報告セグメント`, as its filing labels them.
+- **"ZERO SEGMENT AXES" WAS MEASURED ON A SINGLE-SEGMENT COMPANY.** Nintendo reports one segment.
+  In a sample of 60 filers, 44 newest reports and 39 of the oldest held ones (2016) tag two or more
+  extension members on `jpcrp_cor:OperatingSegmentsAxis`, most with `RevenuesFromExternalCustomers`
+  per member. For four filers the tagged values equal the note reader's stored split member by
+  member, to the million yen. **Probe a capability on a company that HAS the thing**: the inverse
+  of probing an endpoint with symbols expected to fail.
+- **THE FILING TAGS ITS OWN SEGMENT TOTAL, ON A STANDARD CONTEXT, EVEN WHEN IT TAGS NO
+  CONSOLIDATED FIGURE TO MATCH.** `ReportableSegmentsMember` and
+  `TotalOfReportableSegmentsAndOthersMember` carry the total of the split. For Japan's
+  gross-profit banks that total is a filer extension: SMFG `ConsolidatedGrossProfit`, Resona
+  `GrossOperatingProfit`, SM Trust `SubstantialGrossBusinessProfit`, SBI Shinsei
+  `RevenueSegmentInformation`, Aozora `BusinessRevenue`. The bank note's "MUFG has no tagged
+  figure" had searched only consolidated contexts. A bank such as Musashino tags its segment
+  revenue (`RevenuesFromExternalCustomers`, 105,863 m) apart from its consolidated 経常収益
+  (105,684 m), and the reader, anchoring only on consolidated facts, places nothing for it.
+- **A BANK THAT REPORTS ONE SEGMENT SERVES NO SPLIT, CORRECTLY.** Japan Post Bank, Chiba and
+  Fukuoka FG print no business table. Of 70 regional banks, 43 already serve a split in 経常収益,
+  which reconciles to `OrdinaryIncomeBNK` and is stored as revenue under "follow the filing".
+- **A re-execution keeps its parent's tags, priority included**: the three CNINFO pass-12 runs the
+  15:59 roll killed came back at −2, behind the EDINET read at −1.
+- **`dagster_gql.py reexecute --runs` takes ONE comma-separated argument.** Three space-separated
+  ids fail with "unrecognized arguments".
 
 ## Running an OpenSandbox server locally
 

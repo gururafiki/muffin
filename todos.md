@@ -4781,6 +4781,15 @@ Decisions (the user, 2026-11-26):
       Santander's `GrossProfit` and MUFG's 業務粗利益 as a `total_income` segment metric, scoped to
       what the filing does not call revenue:
       [the bank note](docs/deferred/2026-11-28-a-bank-s-segment-split-is-its-total-income.md).
+  - [x] 2026-11-29: measured. MUFG and Mizuho serve SEC revenue splits, so EDINET's gross-profit
+        banks are SMFG, Sumitomo Mitsui Trust, Resona, SBI Shinsei and Aozora, and each TAGS its
+        total, on the segment-total context (the old "no tagged figure" had searched consolidated
+        contexts only). EDINET also tags most business splits on `OperatingSegmentsAxis`, equal to
+        what the note reader stored:
+        [the EDINET tags note](docs/deferred/2026-11-29-edinet-tags-its-business-segments.md).
+  - [ ] Gate segment-total anchors (option A) over every held EDINET report, then build them with
+        `total_income` (schema, both readers, UI label), Santander's SEC `GrossProfit` beside them;
+        and the tagged-against-stored guard (option B).
 - [x] 3. B, one split on every listing (deployment #551, ingest #208): N-PORT issuer fill; CNINFO
       HK list and the `FILERS` fix; sibling extension plus a copy of the filer's history; SEC
       fan-out through `security_filer`.

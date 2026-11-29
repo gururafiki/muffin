@@ -44,6 +44,30 @@ MUFG's FY2026 report (`S100YJQO`), read in the parity gate:
   anchor kind for EDINET, not a vocabulary row. Decide it when this step is planned: anchor on the
   table's own total for a bank's `粗利益` table only, or leave MUFG's business lines out.
 
+## Corrected 2026-11-29: the total IS tagged, on the segment-total context
+
+The search above looked only at consolidated contexts. On the segment-total contexts
+(`ReportableSegmentsMember`, `TotalOfReportableSegmentsAndOthersMember`) each gross-profit bank tags
+its total as a filer extension ([the EDINET tags note](2026-11-29-edinet-tags-its-business-segments.md)):
+
+| Bank | Line | Tagged as | FY2026 total |
+|---|---|---|---|
+| SMFG (8316.T) | 連結粗利益 | `ConsolidatedGrossProfit` | ¥4,844,693 m |
+| Sumitomo Mitsui Trust | 実質業務粗利益 | `SubstantialGrossBusinessProfit` | ¥960,250 m |
+| Resona (8308.T) | 業務粗利益 | `GrossOperatingProfit` | ¥816,627 m |
+| SBI Shinsei | 業務粗利益 | `RevenueSegmentInformation` | ¥334,661 m |
+| Aozora | 連結粗利益 / ビジネス収益 | `BusinessRevenue` | ¥105,434 m |
+
+So the open question goes away: the anchor is a figure the filing tags, as the decision asked.
+Scope, measured over all 144 financial EDINET filers' newest reports:
+- these five are the only gross-profit tables; no non-bank financial uses the label;
+- MUFG and Mizuho serve SEC revenue splits (decision 2), so EDINET never reads them;
+- 43 of 70 regional banks already serve a 経常収益 split, stored as revenue;
+- Japan Post Bank, Chiba and Fukuoka FG report one segment and correctly serve none.
+
+Aozora's table states both 連結粗利益 and ビジネス収益, and its tag is on ビジネス収益, the line its
+filing calls revenue. Under "follow the filing" that line is revenue; decide it from the gate.
+
 ## What to do
 
 1. Schema (muffin-deployment):
