@@ -4791,11 +4791,12 @@ Decisions (the user, 2026-11-26):
           `raw_edinet_filings` alone over the grid, priority -1, ~235 runs; expected ~28 GB and
           ~33 h. Then `edinet_segment` over the grid (no request); read the counters and disk.
           **2026-11-28 22:04:** 172 SUCCESS, 62 queued, 6 roll-killed and re-executed; raw 13 GB,
-          disk 65% (63 GB free).
+          disk 65% (63 GB free). Steps after it: [the Japan note](docs/deferred/2026-11-28-japan-s-history-loads-then-edinet-is-enabled.md).
     - [ ] 2026-11-28: the segment-spine refresh took 190 s of its 300 s bound (alert at 200 s);
           time it after Japan's read and decide raise-or-redesign with the user:
           [the spine note](docs/deferred/2026-11-28-the-segment-spine-refresh-nears-its-bound.md).
-    - [ ] Schedules and the due sensor RUNNING in code (ingest PR), `edinet` enabled with its
+    - [ ] ([Japan note](docs/deferred/2026-11-28-japan-s-history-loads-then-edinet-is-enabled.md), steps 6-8.)
+          Schedules and the due sensor RUNNING in code (ingest PR), `edinet` enabled with its
           coverage rows (deployment PR), parity against Sony/MUFG/Honda's 20-F splits, kind audit.
     - [x] **Decided (the user, 2026-11-27): each company serves only its NEWEST regulator.** A
           company that left a regulator kept serving that regulator's last split as another axis
