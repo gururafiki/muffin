@@ -2421,7 +2421,7 @@ returns **0 rows** against `exchange_listing`'s 148,782. The Markets search has 
                   that delisted), and how the edge's `writeCurrencyFor` keeps updating a listing's
                   currency once `market.listing` is a view (it updates by
                   `(security_id, provider_symbol)`, and a union view rejects that).
-                  **2026-11-29 audit:** [note](docs/deferred/2026-11-29-the-listing-swap-waits-on-two-decisions.md): both decisions are the user's.
+                  **2026-11-29 audit:** [note](docs/deferred/2026-11-29-the-listing-swap-waits-on-two-decisions.md): **deferred to Phase 8** (the user, 2026-11-29); re-measure the gate then.
             - [x] 2d — `symbol_security` refreshed by Dagster. **muffin-deployment#415 deployed
                   2026-10-04 17:21 and muffin-ingest#94 rolled 17:41**: `refresh_symbol_map()`
                   (EXECUTE to `ingest_rw` only), Track refreshes the map, `refresh_facets` no longer
@@ -4211,9 +4211,12 @@ Measured 2026-11-09: SEC segment runs fail 17% on `pending_segments` timeouts, a
             reads 0 of 5 of them: they state the split in older table forms. **Decided 2026-11-23
             (the user): build the older readers, gated, then walk page 2 once per filer.**
             **Walked 2026-11-23..27 (passes 7-11); 44 left to the floor.** Open, recorded in the note
-            2026-11-28: the 44, the reverse lag (11 misdated by a year, 35 neither, 218 unjudged),
-            and **the user's call** on re-reading the ~10,100 reports read into no rows (~130 gains
-            for ~30 GB).
+            2026-11-28: the 44, and the reverse lag (11 misdated by a year, 35 neither, 218 unjudged).
+            - [ ] **Decided 2026-11-29 (the user): re-read every report read into no rows, and find out
+                  why each reads none, so everything stated is parsed.** Measured the same day:
+                  **13,307 of 41,236** full reports, 1,745 of them filed 2021+. Sample, classify, fix
+                  under the gate, re-queue all, drain, re-measure:
+                  [why China's reports read into no rows](docs/deferred/2026-11-29-why-china-s-reports-read-into-no-rows.md).
             - [x] Classified 55 old reports: FY2010-2014 are mostly one combined
                   `分行业、产品` table (16 of 31) or a table per axis (8), and FY2006 and earlier
                   vary too much to read.
@@ -4672,7 +4675,7 @@ Decisions (the user):
 
 Spec: [docs/specs/2026-11-26-more-segment-sources.md](docs/specs/2026-11-26-more-segment-sources.md).
 
-**Remaining, in order (set 2026-11-28; banks before Taiwan is my call, swappable):**
+**Remaining, in order (set 2026-11-28; banks before Taiwan confirmed by the user 2026-11-29):**
 1. Europe's first scheduled ticks and renders, 11-29 and 11-30
    ([lane note](docs/deferred/2026-11-28-europe-s-lane-after-it-was-enabled.md)).
 2. Roll muffin-ingest#219 (the CNINFO floor) before 11-29 07:35, and read its first tick.
@@ -4688,7 +4691,8 @@ Not on that path, each with its note:
 - Petrobras;
 - DART's 17 over-coverages;
 - China's footnote suffix and the note-reader gaps;
-- CNINFO's reverse lag and the no-row re-read (**the user's call**);
+- CNINFO's reverse lag, and the no-row re-read (decided 2026-11-29: re-read all 13,307 and find out
+  why; [its note](docs/deferred/2026-11-29-why-china-s-reports-read-into-no-rows.md));
 - Europe's reader misses;
 - curation of the new namespaces;
 - the `segment_parser.singleton` drop;
@@ -4794,8 +4798,10 @@ Decisions (the user, 2026-11-26):
           ~33 h. Then `edinet_segment` over the grid (no request); read the counters and disk.
           **2026-11-28 22:04:** 172 SUCCESS, 62 queued, 6 roll-killed and re-executed; raw 13 GB,
           disk 65% (63 GB free). Steps after it: [the Japan note](docs/deferred/2026-11-28-japan-s-history-loads-then-edinet-is-enabled.md).
-    - [ ] 2026-11-28: the segment-spine refresh took 190 s of its 300 s bound (alert at 200 s);
-          time it after Japan's read and decide raise-or-redesign with the user:
+    - [ ] 2026-11-28: the segment-spine refresh took 190 s of its 300 s bound (alert at 200 s), and
+          timed out once on 11-23. **Decided 2026-11-29 (the user): raise it to 600 s now**
+          (muffin-deployment#568, deploys after the price night); redesign only if the 7-day peak
+          keeps climbing after Japan:
           [the spine note](docs/deferred/2026-11-28-the-segment-spine-refresh-nears-its-bound.md).
     - [ ] ([Japan note](docs/deferred/2026-11-28-japan-s-history-loads-then-edinet-is-enabled.md), steps 6-8.)
           Schedules and the due sensor RUNNING in code (ingest PR), `edinet` enabled with its

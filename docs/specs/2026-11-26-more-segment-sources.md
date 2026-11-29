@@ -439,10 +439,12 @@ Any finding that changes a decision goes back to the user before it is built.
 | 5 | Taiwan (step 8b), starting with its planning pass | Taiwan note |
 | 6 | Docs, skills, memory (step 9) | closing note |
 
-Putting banks before Taiwan is my call and can be swapped. Off that path, each item has its own
+Banks before Taiwan was confirmed by the user on 2026-11-29. Off that path, each item has its own
 note: Petrobras, DART's 17 over-coverages, China's footnote suffix and note gaps, CNINFO's reverse
-lag, Europe's reader misses, curation, the singleton drop, and English PDFs. One of them waits on
-the user: whether to re-read CNINFO's ~10,100 reports read into no rows.
+lag, Europe's reader misses, curation, the singleton drop, and English PDFs. Decided by the user on 2026-11-29: CNINFO's no-row reports are all re-read and each cause found
+([its note](../deferred/2026-11-29-why-china-s-reports-read-into-no-rows.md); 13,307 of 41,236, 1,745
+filed 2021+); the spine's bound goes to 600 s now (muffin-deployment#568); the listing swap waits
+for Phase 8.
 
 **Yield so far:** large equities (over $2 bn) with no revenue split for FY2023 or later:
 

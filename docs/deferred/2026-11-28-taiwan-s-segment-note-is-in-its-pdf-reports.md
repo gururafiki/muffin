@@ -56,7 +56,7 @@ later.** The seven that do are reached through the SEC (TSMC's ADR, by the sibli
 drain audited. Follow the spec's step-5 shape: control rows, lane, reader gate, tiny subset live.
 
 `esef` was enabled on 2026-11-28 and its drain audited the same night, so the precondition is met.
-**Order, set 2026-11-28 (my call; the user can swap it):**
+**Order, confirmed by the user 2026-11-29:**
 1. finish Japan ([its note](2026-11-28-japan-s-history-loads-then-edinet-is-enabled.md));
 2. build banks' total income ([its note](2026-11-28-a-bank-s-segment-split-is-its-total-income.md)),
    which is decided and smaller;

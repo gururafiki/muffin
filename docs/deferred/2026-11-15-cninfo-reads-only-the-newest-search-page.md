@@ -96,12 +96,13 @@ declares `cninfo_filers_floor` RUNNING. Its 2026-11-29 07:35 tick dry-ran at 49 
    (muffin-deployment#539, #543) dates by the cover, so a misdate here means a cover form it does
    not know.
 3. **Reports read into no rows were not re-queued** (6,955 before 2016, 3,150 after). The older-forms
-   gate gained 2 of 150 such reports, so re-reading ~10,100 would cost ~30 GB of PDF fetches for
-   ~130 gains. **The user's call:** re-read them, or close with that measurement.
+   gate gained 2 of 150 such reports. **Decided 2026-11-29 (the user): re-read all of them, and find
+   out why each reads no rows, so that everything a report states is parsed.** Planned in
+   [why China's reports read into no rows](2026-11-29-why-china-s-reports-read-into-no-rows.md).
 4. Retention pruned 6,245 read reports (7.5 GB) during pass 9, before `cninfo_retention` was
    stopped. Re-reading any of them fetches it again. This only matters for item 3.
 
 ## Done when
 
 The page-2 yield is measured and history is walked once (done 2026-11-27); the 44 are read by the
-floor; the reverse lag is explained or repaired; and the user has decided on the no-row re-read.
+floor; the reverse lag is explained or repaired; and the no-row re-read is done (its own note).

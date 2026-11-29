@@ -1,7 +1,7 @@
 # The listing swap waits on two decisions
 
-Created 2026-11-29 (the item dates from 2026-10-04, Phase 3 Stage 2c) · Status: **waiting on the
-user**
+Created 2026-11-29 (the item dates from 2026-10-04, Phase 3 Stage 2c) · Status: **deferred to Phase 8
+(the user, 2026-11-29)**
 
 ## Why
 
@@ -16,6 +16,12 @@ venue directory. Its gate, `listing_covers_legacy` (lost == 0), cannot pass on i
 2. **How does the edge's `writeCurrencyFor` keep a listing's currency once `market.listing` is a
    view?** It updates by `(security_id, provider_symbol)`, and a union view rejects that.
    Retirement of the edge (Phase 8) may remove the writer, which would settle this one.
+
+## Decided (the user, 2026-11-29)
+
+**Defer the swap to Phase 8.** `market.listing` stays a table until the edge's currency writer
+is retired. Then re-measure the gate on that day's directory, and only the rule for the 36 is left
+to decide, with fresh numbers.
 
 ## What to do
 

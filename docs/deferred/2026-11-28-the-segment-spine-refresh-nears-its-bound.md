@@ -1,7 +1,8 @@
 # The segment-spine refresh nears its bound
 
-Created 2026-11-28 · Found reading `market.cron_job_headroom()` · Status: **open: over the alert line
-already, one timeout on 11-23; decide before Japan's read lands**
+Created 2026-11-28 · Found reading `market.cron_job_headroom()` · Status: **decided 2026-11-29 (the user):
+raise the bound to 600 s now** (muffin-deployment#568); redesign only if the 7-day peak keeps
+climbing after Japan
 
 ## Why
 
@@ -43,6 +44,11 @@ So the spine is over its alert line now, before Japan's read lands.
      the new object.
 3. Whichever is chosen, keep the headroom alert. A number walking toward a hard limit needs an
    alert, or the limit has to go.
+
+## Decided (the user, 2026-11-29)
+
+Raise it to 600 s now, keep the alert (it moves to 400 s with the bound), and redesign only if
+the seven-day peak keeps climbing after Japan's read. Built as muffin-deployment#568.
 
 ## Done when
 
