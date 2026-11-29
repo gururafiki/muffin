@@ -148,6 +148,15 @@ plus the 213 sampled):
   treat a name starting `合计`/`小计` as a total, and skip the sub-column labels in the header
   block. Then gate again, and read every gained report's members.
 
+## The disk, measured in pass 12 (2026-11-29)
+
+Pass 12's first run fetched 87 reports in 301 MB (**3.5 MB a report**; the round robin takes each
+filer's newest first, so the average falls later). By the per-year sizes of the sampled PDFs (0.4,
+0.9, 2.3, 5.5 and 5.8 MB), the re-read fetches **~31 GB**. `/mnt/data` held 122 of 182 GB (71%)
+when it started, and the disk alert fires at 80% by its own formula, about 21 GB away. Deleting the
+gate sets (8.3 GB) after muffin-ingest#220 merges still leaves the re-read about 2 GB past the
+alert. A decision for the user: grow the volume, lower http-cache's 40 GB cap, or pause.
+
 ## The order of work (2026-11-29)
 
 1. **Re-queue all 13,288 no-row full PDF reports now**, with today's reader
