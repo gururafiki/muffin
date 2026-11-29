@@ -80,6 +80,41 @@ the population.** The reader has to find these tables by their header row (a nam
 revenue and cost labels, which `_older_header` already recognises), with the heading only naming
 the axis.
 
+**The header rows** (2026-11-29). `_older_header` already recognises a table's header by its labels:
+a name label (`分行业`, `分行业或分产品`, `地区`…) left of a revenue label and a cost label. Run over
+every page of the failing PDFs, whatever the heading says:
+- of the 89 "split stated, no table read", **26 hold such a header with figures under it**, and a
+  reader started by the header row rather than by a known heading line would reach them;
+- so do 9 of the 13 "table page found, no rows" and 9 of the 29 with no split keyword (their
+  labels are a bare `地区` or `产品`, which the keyword list missed);
+- the other 61 (2011-15: 28, 2021+: 11, before 2007: 10) hold a header the reader does not
+  recognise:
+  - revenue beside **profit**, not cost (`主营业务收入 | 主营业务利润`, common before 2011);
+  - name labels `行业名称`, `产品名称`, `所属行业`, `分类项目`, `主营业务项目` and a bare `项目`;
+  - this-year and last-year sub-columns (`本年数 | 上年数` under each label);
+  - `主营业务收入构成` as the composition heading;
+  - headings that describe the table (`报告期主营业务收入及主营业务利润的构成`,
+    `公司主营业务收入、主营业务利润按行业构成情况`).
+
+So the reader change is **a header-row trigger**: any line `_older_header` accepts opens a table
+when no known heading has, with the axis taken from the name label (`分行业` industry, `分产品` and
+`产品名称` product, `地区` geography) or from the nearest axis word above it, and skipped and counted
+when neither names one. It should also take the wider label set and a revenue-only reading beside a
+profit column. Each piece is gated separately, with the held golden set unchanged.
+
+**The smaller causes, read over every page** (2026-11-29):
+- **The table page found, no rows (13):** 7 of the 9 since 2016 are financials. Brokers print
+  `营业收入构成`/`营业总收入构成` by `项目` or `业务分类`, with no group label to name the axis, which
+  was left unread on purpose (Phase 6, `docs/data-coverage.md` § 3.3), and their region tables carry
+  revenue with no cost. A trust (陕西信托 FY2023) has one business at 100% of revenue and a region
+  split whose group labels are not drawn as text.
+- **No split keyword in the first 90 pages (29):** most state the split in a wording the keyword
+  list missed (`主营业务收入、主营业务利润按行业、产品、地区构成情况`, `⑴按产品分布构成情况 |
+  产品品种`). Three are 1-3 page announcements filed as reports. 紫金矿业 FY2022 (427 pages) states
+  its 11 reporting segments in the segment note on p396, past the 90-page scan.
+- **Segment-note keywords only (4):** two FY2007-10 utilities, each counted twice in the sample,
+  whose only split is the statements' note.
+
 **The covers** of the nine with no period:
 - two are not annual reports: a `补充公告` supplement filed under the annual-report category
   (600329 FY2008, 民丰农化 FY2001);
@@ -91,6 +126,27 @@ the axis.
 been read, which looked like a 50 GB backlog. It is not one: **9,739 are `.html` web editions**
 (2007-2014, 98-100% with a PDF filed within three days) and **7,723 are `.js` data files**; the
 lane queues only PDFs. 45 PDFs are unread, the page-2 note's 44 plus one, left to the floor.
+
+## The header-row trigger, first gate (2026-11-29)
+
+muffin-ingest branch `china-s-tables-are-found-by-their-header` (commit c836412): with `headerless`,
+an older header row opens its own table, its axis taken from its name label. It runs only as a
+second pass over pages with no older heading. Gated over 2,202 held PDFs (500 a year band from raw,
+plus the 213 sampled):
+- **0 changed, 0 lost**; 2,044 read exactly as before; **158 gained** (151 placing a split):
+  52 pre-2007, 36 2007-10, 8 2011-15, 1 2016-20, 28 2021+, 33 of the sample.
+- **25 of the 158 hold a suspect member**, most of them placed, so it does not ship as is:
+  - a statement or interest-income table after a region table read as regions (`总资产`,
+    `所得税`, `经营活动产生的现金流净额`, a bank's `买入返售金融资产利息收入`): 8 reports;
+  - a total fused with a note or a figure (`合计注：1.贵阳地区包括总行；`, `合计169`): 10;
+  - a sub-column label fused into the first member (`本年数广西`, `本期数虹桥机场`): 3;
+  - eliminations as members (`内部相互抵消`, `相互抵销`), possibly legitimate: 5;
+  - a broker's branch counts glued to its region names (`上海市27`), and a `1.主营业务 /
+    2.其他业务` revenue-type table read as industries.
+
+  Next: end a headerless table at a label row over the money columns (the next table's header),
+  treat a name starting `合计`/`小计` as a total, and skip the sub-column labels in the header
+  block. Then gate again, and read every gained report's members.
 
 ## The order of work (2026-11-29)
 
