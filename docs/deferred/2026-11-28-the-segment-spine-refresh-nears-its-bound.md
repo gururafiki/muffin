@@ -1,7 +1,7 @@
 # The segment-spine refresh nears its bound
 
-Created 2026-11-28 · Found reading `market.cron_job_headroom()` · Status: **open, measure after
-Japan's read**
+Created 2026-11-28 · Found reading `market.cron_job_headroom()` · Status: **open: over the alert line
+already, one timeout on 11-23; decide before Japan's read lands**
 
 ## Why
 
@@ -12,6 +12,15 @@ rows, and the refresh cost grows with the table. When the refresh times out, the
 `derive_segment_classification`, the coverage segment facets and the Business lines dashboard
 all read a stale snapshot (CLAUDE.md, 2026-10-03: ten days frozen). Each run still reports
 success.
+
+**Seven days to 2026-11-29 (`cron.job_run_details`):**
+- the spine **timed out once**, 11-23 21:16 (300.0 s), and ran over the 200 s alert line on 11-23
+  (242 s), 11-26 (209 s) and 11-27 (223 s, during the CNINFO and EDINET loads);
+- `muffin-coverage` failed 3 of 14 runs at 300 s, all on 11-22..24, before muffin-deployment#541's
+  autovacuum thresholds; since then under 200 s (94.8 s at most in the 24 hours to 11-28 23:15);
+- `muffin-universe` peaked at 256.5 s (11-24).
+
+So the spine is over its alert line now, before Japan's read lands.
 
 ## Context
 

@@ -1,6 +1,6 @@
 # Drop the `ingest` schema once nothing has touched it for 14 days
 
-Created 2026-10-04 · Do on or after 2026-10-18 · Status: waiting out the contract window.
+Created 2026-10-04 · Do on or after 2026-10-18 · Status: **overdue** (2026-11-29 audit: the schema still exists; check nothing reads it, then drop).
 
 ## Why
 

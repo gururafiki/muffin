@@ -57,3 +57,11 @@ is when a stale line starts costing provider budget.
 - A refresh with `US.arca` walked after `US.common` leaves the in-window stale lines marked.
 - Either a second source judges the lines past the window, or a check reports how many only Arca
   vouches for.
+
+## 2026-11-29 audit
+
+The 11-02 judgement the 11-01 check asked for was never read. Today 31 US lines seen only through
+Arca since 2026-10-30 (`venue_seen_at` null) are marked absent, and 27 are not. Before closing
+option 1, read the 27 one by one: each is either inside the capped US window, where a mark is
+expected, or beyond it, where this note expects about ten to stay listed for ever. Option 2 (a
+second source) stays the fix for the second kind.

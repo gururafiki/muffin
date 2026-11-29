@@ -1650,6 +1650,7 @@ cut over one at a time.
 - [ ] at the first Phase 5–6 keyed provider's raw asset (Alpha Vantage `apikey`, Tiingo `token`,
   FRED `api_key`, DART `crtfc_key`) — redact in its adapter with the summary's test, then scan its
   raw files with `muffin-dagster-operations/scripts/scan_raw_urls.py` (same note).
+      **2026-11-29 audit:** DART, FRED and EDINET have since landed; scan Japan's raw (its `Subscription-Key`) after the price night — the closing check in [the note](docs/deferred/2026-09-16-raw-request-credentials.md).
 - [x] 2026-09-19 — FX spot writes the day's own rates with no hand-run: 41 rates for every weekday
   through 09-18 across two scheduled nights (was 0 rows). Note CLOSED —
   docs/deferred/2026-09-16-http-cache-serves-stale-to-daily-lanes.md
@@ -1724,6 +1725,7 @@ cut over one at a time.
   `false` (muffin-deployment#380)
 - [ ] small — reconcile Grafana's stored admin password with `GRAFANA_ADMIN_PASSWORD` in Ansible
   (`grafana cli admin reset-admin-password` from the secret), so the secret is the working credential
+      **2026-11-29 audit:** [note](docs/deferred/2026-11-29-grafana-s-stored-admin-password-is-not-the-secret.md) (2026-11-29).
 - [x] 2026-09-17 — recovery from the exporter incident (muffin-ingest#39). The 09-16 backfills
   reached 09-15 but missed the 09-11 price partition, and the first scheduled night published a
   half price day (throttle), 1 of 61 index scopes (NaN close) and no FX (stale cache). Re-run on
@@ -1784,6 +1786,7 @@ cut over one at a time.
 - [x] **Six firing alerts → 0**, each diagnosed rather than silenced.
 - [ ] **The containerd root is still on `/`** (27 GB). Deferred deliberately: it moves every image
       layer on a live node and wants its own change and rollback plan.
+      **2026-11-29 audit:** [note](docs/deferred/2026-11-29-the-containerd-root-is-still-on-the-boot-volume.md) (2026-11-29).
 - [x] **The deploy can now say where its time goes, and the first reading reassigned the blame.**
       `profile_tasks` runs on every deploy and the table lands in the job summary. Of a 26m20s
       play: STAGING the migrations 559s, APPLYING them 527s, staging the functions 90s, staging
@@ -1832,11 +1835,12 @@ either. Both now fixed; the restart is carried by a `muffin.config-hash` contain
       declared; `psql -c` not interpolating; `postgres` not being a superuser on Supabase; Dagster
       telemetry writing into a read-only `DAGSTER_HOME`; and `dagster-daemon run` needing its own
       `-w`.
-- [ ] **The worker exposes no metrics, and the Prometheus job is parked until it does.** The
+- [x] **The worker exposes no metrics, and the Prometheus job is parked until it does.** The
       counters exist in `muffin_ingest.http.client` and nothing calls them; the scrape sat DOWN
       from the moment it shipped. It needs an exporter in MULTIPROCESS mode — each run is a
       subprocess, so the counters live in short-lived children — plus `mark_process_dead` on exit
       or the per-PID files grow without bound. Comes back with the first facet.
+      **2026-11-29 audit:** Done: the code location's multiprocess exporter has worked since muffin-ingest#39 (2026-09-16); `muffin_ingest_provider_*` is plotted on `providers.json`.
 - [x] **The two library seams are written.** `providers/openbb.py` — the hub IMPORTED rather than
       called over HTTP, which is what keeps `OBBject.warnings` and the provider's own exception
       text alive so a throttle stays distinguishable from an absence; written against the real API
@@ -1868,7 +1872,7 @@ either. Both now fixed; the restart is carried by a `muffin.config-hash` contain
 - [x] **Migration tooling switch** to the Supabase CLI baseline + a repeatable views bundle —
       shipped 2026-09-10, see the item above.
 
-- [ ] **THE SEGMENT SPINE REFRESH HAS ~1.7 SECONDS OF HEADROOM, AND ANYTHING TIPS IT.** Measured
+- [x] **THE SEGMENT SPINE REFRESH HAS ~1.7 SECONDS OF HEADROOM, AND ANYTHING TIPS IT.** Measured
       2026-09-11: the three runs before the price history load took **6,237 / 6,742 / 6,300 ms**
       against the PostgREST role's **8-second** statement timeout — already 78-84% of the ceiling.
       Under the load's sustained write pressure it began failing intermittently (19:14 ok, 20:14
@@ -1881,6 +1885,7 @@ either. Both now fixed; the restart is carried by a `muffin.config-hash` contain
       It belongs to the SEGMENT family rather than to prices. The fix is the one CLAUDE.md already
       names for this shape — a loop that must outlive the role's timeout belongs in the caller, so
       a second RPC or pg_cron, never a `SET` inside the statement.
+      **2026-11-29 audit:** Superseded: the refresh moved to pg_cron with a 300 s bound (muffin-deployment#410, 2026-10-03). Its walk toward that bound is [the spine note](docs/deferred/2026-11-28-the-segment-spine-refresh-nears-its-bound.md).
 
 ### Phase 2 — prices, returns, FX, index returns — **CUT OVER 2026-09-12**
 
@@ -1928,13 +1933,14 @@ Three things settled in planning that are worth not re-deriving:
       `index_return`); `maintenance.yml roll-ingest`. **No pool entries were needed** —
       `dagster.yaml` already sets `default_limit: 1`, so naming `yfinance` would have changed
       nothing, and a bound that cannot bind is worse than none.
-- [ ] **A disaster-recovery gap the CLI cutover left, found 2026-09-10 and NOT fixed.** The baseline
+- [x] **A disaster-recovery gap the CLI cutover left, found 2026-09-10 and NOT fixed.** The baseline
       is dumped `--no-privileges` and the repeatable bundle emits grants only for views and
       matviews, so **nothing in the repo grants anything on a `market` TABLE**. Production is fine
       (its ACLs came from the legacy applies and were never rebuilt), but a database rebuilt from
       `migrations/` + `schemas/` + `always/` would have market tables only `postgres` can read.
       Either the bundle extracts table ACLs too, or the baseline stops being `--no-privileges`.
-- [ ] **Build-out (no deploys)**: I/O managers, both lanes, the sensor, the 29-year backfill, FX,
+      **2026-11-29 audit:** Done in Stage 6 (muffin-deployment#422, 2026-10-06): a database rebuilt from the repo carries every privilege, compared in CI.
+- [x] **Build-out (no deploys)**: I/O managers, both lanes, the sensor, the 29-year backfill, FX,
       index returns, checks, dual-run parity.
   - [x] **The price seams** (muffin-ingest#1, rolled onto the node 2026-09-10): the yfinance
         provider, bar parsing, and the return rules ported line for line with the JavaScript
@@ -2029,6 +2035,7 @@ Three things settled in planning that are worth not re-deriving:
         `isolated=True, control_answered=True` passed every other test — the one lie that walks
         around the database's refusal. An absence also **expires** now, covered by
         `an-absence-expires.sql`.
+      **2026-11-29 audit:** Done: Phase 2 cut over 2026-09-12 (D2); the children below are closed.
 - [x] **`dagster-boots` was FLAKY and it is a required check** (muffin-deployment#369). It failed on
       #368 with `type "runs" already exists` and passed on a bare re-run: the daemon and the
       webserver both initialise Dagster's run storage and `boot.sh` starts them back to back. The
@@ -2047,14 +2054,15 @@ Three things settled in planning that are worth not re-deriving:
         materialises the partition anyway. Raised to five hours, pinned as ARITHMETIC so a growing
         universe fails the test rather than quietly invalidating the claim, plus
         `every_askable_security_was_asked` (WARN) to surface it where an operator looks.
-  - [ ] **THE DUAL-RUN WINDOW IS SKIPPED, DELIBERATELY** (decided with the user 2026-09-11). Seven
+  - [x] **THE DUAL-RUN WINDOW IS SKIPPED, DELIBERATELY** (decided with the user 2026-09-11). Seven
         days of comparing against `market.performance` would mostly re-measure what the parity work
         already established — that the old table holds intraday captures (SCCO reconciles exactly to
         a mid-session 197.00) and in one case the next day's close. It is replaced by ONE FULL PASS
         AT FULL COVERAGE through the gates that already exist. The ordering is load-bearing: old
         resources off before D2 freezes the app's data; D2 before the load finishes loses securities
         from the chart.
-  - [ ] **The full history load** — running 2026-09-11 as a bounded driver on the node (windows of
+        **2026-11-29 audit:** Done as decided (2026-09-11).
+  - [x] **The full history load** — running 2026-09-11 as a bounded driver on the node (windows of
         25 from Dagster's own partition order, launched two at a time, stopping on a 10 GB floor or
         a stall). 12,016 partitions registered in 0.9 s and read back in 0.04 s, which settles the
         design's open risk about partition-set cost. Measured: ~25 securities per ~65 s and
@@ -2068,6 +2076,7 @@ Three things settled in planning that are worth not re-deriving:
         nothing for re-fetched its twenty-four neighbours every round — two rounds wrote the same
         139,7xx rows. Fixed by asking Dagster what it has MATERIALISED, which means "we asked and
         stored whatever came back, including nothing".
+        **2026-11-29 audit:** Done before D2 (2026-09-12).
   - [x] **D2's serving views measured as `anon` ahead of the cutover** (design §8.6). A shared CTE
         made the candidate `price_series` take **23.9 s** for one symbol's daily and time out for
         weekly — a CTE referenced TWICE is materialised, so all 17 M rows joined before either
@@ -2086,7 +2095,7 @@ Three things settled in planning that are worth not re-deriving:
         **AND THE `performance` CONVERSION CANNOT SHIP BEFORE THE OLD RESOURCES ARE OFF** — five of
         them `upsert` into it and a view without an `INSTEAD OF` trigger rejects an insert. The
         conversion and `cron_resource.enabled = false` are ONE migration, not two steps.
-  - [ ] **`default_automation_condition_sensor` IS STOPPED, so the derived layer never refreshes.**
+  - [x] **`default_automation_condition_sensor` IS STOPPED, so the derived layer never refreshes.**
         Found 2026-09-11 by asking why `security_return` still held 96 securities after the load
         had written 20 M rows: `AUTO-MATERIALIZE runs ever: 0` against 48 daemon ticks, all of them
         from the two standard sensors. `AutomationCondition.eager()` is evaluated by an
@@ -2096,18 +2105,23 @@ Three things settled in planning that are worth not re-deriving:
         a minute and each would request a whole-universe returns computation. It is declared
         explicitly and started as part of the cutover, not clicked in a UI where the next rebuild
         forgets it.
-  - [ ] **The three schedules ship STOPPED** (`daily_prices`, `daily_fx`, `daily_indices`) and are
+        **2026-11-29 audit:** Done: started at the cutover; `security_return` fires eagerly since 2026-09-18.
+  - [x] **The three schedules ship STOPPED** (`daily_prices`, `daily_fx`, `daily_indices`) and are
         started at cutover. Deliberate — a schedule spending the provider budget on numbers nobody
         had compared was the wrong default — but it is a step, and nothing refreshes without it.
-- [ ] **D2 — cutover**, gated on the load rather than on the code. **CORRECTED**: the app reads
+        **2026-11-29 audit:** Done: started at the cutover; `daily_prices` was later replaced by `nightly_prices` (2026-09-20).
+- [x] **D2 — cutover**, gated on the load rather than on the code. **CORRECTED**: the app reads
       `supabase.schema('market').from('price_series')` and `.from('performance')` and **nothing in
       `muffin-ui` reads an `api` schema**, so landing `api.*` would need a UI release — the opposite
       of what the design said. The cutover that needs no release is a REDEFINITION IN PLACE of
       `market.price_series` and `market.performance` over the new tables. `price_series` serves
       11,770 symbols today against 120 when the load started, so the number is the gate.
-- [ ] Rides with Phase 3: drop `market.prices`, the four `market.security` price columns, the old
+      **2026-11-29 audit:** Done 2026-09-12 (CLAUDE.md, "The D2 serving cutover").
+- [x] Rides with Phase 3: drop `market.prices`, the four `market.security` price columns, the old
       `pending_*` views, the `index.ts` handlers.
+      **2026-11-29 audit:** Done: `market.prices` and the price `pending_*` views are gone (2026-11-29). The remaining legacy columns are [the retired-families note](docs/deferred/2026-09-30-the-retired-families-leave-columns-behind.md).
 - [ ] `muffin-ui` PR: full-range daily charts, currency-labelled prices, volume.
+      **2026-11-29 audit:** 2026-11-29: the currency labels shipped in muffin-ui#137 (2026-10-17). Full-range daily charts and volume are not yet checked against the app.
 
 ### Phase 3 — universe and symbology — BOTH LANES LIVE (discovery 2026-09-21, symbology 2026-09-24)
 
@@ -2275,12 +2289,13 @@ returns **0 rows** against `exchange_listing`'s 148,782. The Markets search has 
       run storage. A deployed dry run of 09-26 gives 100 runs from 4800. Done when a week of nights
       shows none re-sweeping the previous one —
       docs/deferred/2026-09-25-the-price-sweep-rotation-jumps-when-the-universe-grows.md
-- [ ] **check 2026-10-02 — each extension re-reads a trailing week (`REREAD = 7 days`). DECIDED
+- [x] **check 2026-10-02 — each extension re-reads a trailing week (`REREAD = 7 days`). DECIDED
       and shipped 2026-09-25 in muffin-ingest#78.** A day the provider filled after we had passed
       it used to be re-read only by accident of cohort membership: Yahoo's 09-22 bar was still
       `null` for KO, CZR, EMBC and PRAA two days on. Bytes, not requests: the vendor is asked once
       per ticker whatever the range. Check that those four hold a 09-22 bar once the sweep has
       reached them again. Spec: docs/specs/2026-09-25-the-nightly-lanes.md
+      **2026-11-29 audit:** Done 2026-10-07: KO, CZR, EMBC and PRAA hold their 09-22 bar (CLAUDE.md, "The nightly lanes").
 - [x] **2026-09-25 — the boot volume is 95 GB and `/` has 58 GB free (was 5.3 GB, 89%).** The
       user chose to grow it rather than move containerd's root. muffin-deployment#389:
       - `boot_volume_size_in_gbs = 95`, resized IN PLACE. A branch `mode=plan` showed `"47" -> "95"`
@@ -2337,7 +2352,7 @@ returns **0 rows** against `exchange_listing`'s 148,782. The Markets search has 
             SAP.DE's P/E is empty for a reason that predates this: only annual metrics.
             **Still to do: look at a stock page's valuation chart in the browser** (needs the user's
             Cloudflare Access sign-in).
-      - [ ] Stage 1 — parity gates (debt terms, lookup codes, the "funds ingested" readers), then
+      - [x] Stage 1 — parity gates (debt terms, lookup codes, the "funds ingested" readers), then
             retire the ten universe resources and delete the twenty Phase 2/3 handlers, the ten
             `pending_*` views and their guards; `security_price_span` replaces the retired history
             columns.
@@ -2375,6 +2390,7 @@ returns **0 rows** against `exchange_listing`'s 148,782. The Markets search has 
                   (mutation-proven 4 of 4). **Deployed and VERIFIED 15:04:** the coverage sample
                   for equities reads price history 12,065 and daily history 12,065, against
                   11,751 and 2,885 at 14:30.
+            **2026-11-29 audit:** Done: its children are closed, and none of the ten universe `pending_*` views remains (2026-11-29: only `pending_metrics`, `pending_ttm`, `pending_segment_alias`, `pending_wikidata`).
       - [ ] Stage 2 — share class for every equity (~125 OpenFIGI requests), `security_listing`
             derived from the directory, `market.listing` as a compatibility view, `untracked_listing`
             at share-class grain, `symbol_security` refreshed by Dagster.
@@ -2405,6 +2421,7 @@ returns **0 rows** against `exchange_listing`'s 148,782. The Markets search has 
                   that delisted), and how the edge's `writeCurrencyFor` keeps updating a listing's
                   currency once `market.listing` is a view (it updates by
                   `(security_id, provider_symbol)`, and a union view rejects that).
+                  **2026-11-29 audit:** [note](docs/deferred/2026-11-29-the-listing-swap-waits-on-two-decisions.md): both decisions are the user's.
             - [x] 2d — `symbol_security` refreshed by Dagster. **muffin-deployment#415 deployed
                   2026-10-04 17:21 and muffin-ingest#94 rolled 17:41**: `refresh_symbol_map()`
                   (EXECUTE to `ingest_rw` only), Track refreshes the map, `refresh_facets` no longer
@@ -2440,6 +2457,7 @@ returns **0 rows** against `exchange_listing`'s 148,782. The Markets search has 
                   symbols). `listing_covers_legacy` lost 179 -> 36, still failing: 2c decides.
                   Anon search 125-236 ms, never probed before, so muffin-deployment#417 adds it.
                   - [ ] The universe dashboard: lines by type, unfinished and capped queries.
+                        **2026-11-29 audit:** [Stage 7 note](docs/deferred/2026-11-29-phase-3-stage-7-dashboards-docs-and-skills.md).
             - [x] Delete the 59 per-venue `exchange_sweep` keys before the 1 November tick, which
                   would otherwise fail on each (their raw files stay). **Deleted 2026-10-04 ~15:40;
                   237 keys left, 296 raw files on disk.**
@@ -2479,10 +2497,15 @@ returns **0 rows** against `exchange_listing`'s 148,782. The Markets search has 
                               `venue_seen_at` stays empty, which is the alias sighting that used to be
                               able to clear a mark. The other 75 windows were filed after 06:49, so the
                               11-02 judgement covers them; read it then.
+                              **2026-11-29 audit:** the 11-02 judgement was never read. Today 31 US
+                              lines seen only through Arca since 10-30 are marked and 27 are not;
+                              read them against the rule before closing ([the note](docs/deferred/2026-10-04-a-stale-arca-line-keeps-a-us-line-listed.md)).
                         - [ ] Option 2 (Nasdaq Trader as a second source) before promotion opens on the US.
+                              **2026-11-29 audit:** [the stale-Arca note](docs/deferred/2026-10-04-a-stale-arca-line-keeps-a-us-line-listed.md).
             - [ ] **Docker Desktop's API stopped answering on this Mac on 2026-10-04** (backend up,
                   every call timed out for 10+ minutes), so the local Postgres harness could not
                   run. Restarting it is the user's call.
+                  **2026-11-29 audit:** Local tooling, not pipeline work; the node replays stand in (`muffin-schema-change`, `dagster-pipeline-local-test`). The user's call.
       - [x] **2026-09-26 — muffin-ingest#83 (rolled): the adopting step was requested in fragments.**
             `security_symbology` sat on the default automation sensor, apart from its rungs, so
             `will_be_requested()` could not see them and each tick requested a scattered subset:
@@ -2504,8 +2527,9 @@ returns **0 rows** against `exchange_listing`'s 148,782. The Markets search has 
                   deploy replaced nothing. muffin-deployment#436 lists the mounts in sorted order
                   and checks it in CI. After the 10-17 14:29 roll, the 14:35 deploy replaced no
                   Dagster task.
-            - [ ] Not yet seen: a deploy run between an ingest merge and its roll. Keep the rule
+            - [x] Not yet seen: a deploy run between an ingest merge and its roll. Keep the rule
                   until one leaves the three services unchanged.
+                  **2026-11-29 audit:** Done 2026-11-01: the rule is retired (CLAUDE.md, "A deploy rolls the ingest image").
             **Wider than written (2026-10-03):** the first deploy after ANY roll restarts all three
             Dagster services, even with an unchanged image, because the roll leaves a spec the deploy
             does not reproduce. The #398 deploy did this at 09:40 and failed Yahoo slice 3's backfill
@@ -2528,6 +2552,8 @@ returns **0 rows** against `exchange_listing`'s 148,782. The Markets search has 
                         untouched, `security_return` withheld 48 and retracted 59.
                   - [ ] Drop the `ingest` schema on or after 2026-10-18:
                         [note](docs/deferred/2026-10-04-drop-the-ingest-schema.md).
+                        **2026-11-29 audit: OVERDUE.** The schema still exists. Do it as the
+                        note says, after checking nothing reads it.
             - [x] **A symbol change restarts the price history** (muffin-ingest#99, 3b's
                   prerequisite). Found 2026-10-04: 69 history partitions held two asked symbols
                   (`GELYF` then `0175.HK`, `SPASF` then `S58.SI`), because the extension read only
@@ -2603,7 +2629,7 @@ returns **0 rows** against `exchange_listing`'s 148,782. The Markets search has 
                         `DRUG.CN` answer), primary market abroad (Garmin `GRMN`, Coca-Cola HBC
                         `CCH.L`), Thai foreign boards (15) —
                         [note](docs/deferred/2026-10-05-what-the-dead-symbol-repair-cannot-reach.md).
-                  - [ ] **Built 2026-10-25/26:** muffin-deployment#467 (deployed) and muffin-ingest#129
+                  - [x] **Built 2026-10-25/26:** muffin-deployment#467 (deployed) and muffin-ingest#129
                         (rolled 2026-10-26 18:33). Re-filed from raw (`yhohgrfk`): 1,424 Taiwanese lines
                         now `.TWO`, 1,097 `.TW`. 103 tracked securities held a dead `.TW` for a TPEx
                         line; their symbology re-derive from raw is backfill `dwbfiwqw`.
@@ -2622,6 +2648,7 @@ returns **0 rows** against `exchange_listing`'s 148,782. The Markets search has 
                         label (`TT (Taipei Stock Exchange)`) is already in raw and stage 2 strips
                         it. Options in
                         [note](docs/deferred/2026-10-04-taiwan-s-tpex-lines-are-filed-under-tt.md).
+                        **2026-11-29 audit:** Done: 103 of 103 `.TWO` securities hold a bar from the last ten days (2026-11-29).
             - [x] 3c — run monitoring. muffin-deployment#418 (`run_monitoring`, six-hour default)
                   and muffin-ingest#98 (per-job `dagster/max_runtime`: 300 s short jobs, 1,800 s a
                   price run), **live 2026-10-04 18:51** in one deploy (it pulled #98's image).
@@ -2684,6 +2711,7 @@ returns **0 rows** against `exchange_listing`'s 148,782. The Markets search has 
                   the re-ask, or accept the later window and update the skill.
                   [Note](docs/deferred/2026-11-02-the-company-lane-waits-for-the-stale-miss-re-ask.md).
             - [ ] the 3,330 classes with a line abroad (mostly London's) wait for a second rule.
+                  **2026-11-29 audit:** [note](docs/deferred/2026-11-29-promotion-classes-with-a-line-abroad-need-a-rule.md).
             **Decided 2026-10-25 (the user):** open tier 1 except the US (AU, CA, HK,
             JP, JT, KS, LN, SW), at most 500 a week, checking each week that the price night and the
             company lane stay in their windows with 0 throttled. The US waits for the Arca second
@@ -2754,7 +2782,7 @@ returns **0 rows** against `exchange_listing`'s 148,782. The Markets search has 
             **Deployed and VERIFIED:** the 15:13 run walked 6 with 0 failed, mapped 4, wrote 122
             filings, and the backlog went 381 -> 377. No oversized header logged since the
             15:03 restart.
-      - [ ] **2026-10-03 — the segment spine had been frozen since 09-23**: 148 consecutive
+      - [x] **2026-10-03 — the segment spine had been frozen since 09-23**: 148 consecutive
             timeouts of its 8 s RPC (last success 7,992 ms; 11.7 s cold now), and `market-verify`
             failed on it every night from 09-30 with nothing alerting on a failing gate. Refreshed
             by hand at 15:20, and `security_classification` re-run on it (`fad45b4b`: 515 / 174).
@@ -2764,6 +2792,7 @@ returns **0 rows** against `exchange_listing`'s 148,782. The Markets search has 
             deploy: a job run in `cron.job_run_details`, and the spine check passing live.
             **VERIFIED 2026-10-04:** market-verify's spine check passes live ("refreshed 1.0h ago
             in 12,536 ms").
+            **2026-11-29 audit:** Done by muffin-deployment#410. Its bound is now the open question: [the spine note](docs/deferred/2026-11-28-the-segment-spine-refresh-nears-its-bound.md).
       - [x] **2026-10-04 — market-verify was red on its own guards, not on the data**, every run
             since at least 09-30. Each fix exposed the next. muffin-deployment#420, green on the
             branch against production (run 37225231290):
@@ -2803,9 +2832,10 @@ returns **0 rows** against `exchange_listing`'s 148,782. The Markets search has 
             idle; the third worked. A failed launch left a `NOT_STARTED` orphan that could have
             blocked eager automation (reported failed by hand). Likely swarm's 900 s IPVS idle
             cut, unconfirmed — docs/deferred/2026-10-03-swarm-drops-idle-database-connections.md
-      - [ ] **2026-10-03 — `openbb-api` is OOM-killed about weekly** (exit 137 at its 1 GB limit:
+      - [x] **2026-10-03 — `openbb-api` is OOM-killed about weekly** (exit 137 at its 1 GB limit:
             ~09-19, ~09-26, 10-03 13:10). Swarm restarts it; the cause is not known. Find which
             request precedes each kill before raising the limit.
+            **2026-11-29 audit:** Closed by measurement 2026-11-29: the last two exits 137 were 4 and 5 weeks ago; running since 2026-11-04 with 0 restarts, as the lanes moved off it.
       - [x] **2026-10-03 — `security-statements` had failed almost every run since 09-24**
             (`pending_statements read failed: … statement timeout`; 0 successes on 09-30). The view
             counted every statement row of every equity (192,951 rows, 354 MB) to learn two
@@ -2813,11 +2843,12 @@ returns **0 rows** against `exchange_listing`'s 148,782. The Markets search has 
             aggregate run 12,055 times. muffin-deployment#398 asks the two booleans with EXISTS (one on
             a new partial index): the same 55 rows in 122 ms. **Deployed 2026-10-03 09:42**: the
             09:50 run succeeded (4 written, 15 remaining) and the view reads in 308 ms.
-      - [ ] **2026-10-03 — `derive_ttm` times out at night only.** `security-metrics` fails at the 8 s
+      - [x] **2026-10-03 — `derive_ttm` times out at night only.** `security-metrics` fails at the 8 s
             ceiling between 00:24 and 04:24 UTC (7 of 8 runs on 10-03), while the nightly price sweep
             loads the database, and succeeds through the day (84 ok in 48 h). TTM still advances.
             Belongs to the metrics family's move to Dagster (Phase 4); until then, a cron window that
             skips the sweep hours would stop the failures.
+            **2026-11-29 audit:** Superseded: the metrics family runs on Dagster since Phase 4, and `muffin-metrics` is unscheduled (muffin-deployment#445, 2026-10-18).
       - [x] **2026-10-04 — the price history lane rewrites every bar it holds, every night.** To add
             ~28k bars, `price_bar_history` re-published 13,797,563 rows on 10-04. The upsert has no
             `where`, so every row became a new tuple: 178.6M updates on `price_bar` since July,
@@ -2871,6 +2902,7 @@ returns **0 rows** against `exchange_listing`'s 148,782. The Markets search has 
             Recommended: the lane derives its scopes —
             [note](docs/deferred/2026-10-06-an-index-scope-is-only-ever-seeded.md).
       - [ ] Stage 7 — Grafana universe panels, docs and skills.
+            **2026-11-29 audit:** [note](docs/deferred/2026-11-29-phase-3-stage-7-dashboards-docs-and-skills.md).
 
 ### Phase 4 — Yahoo company data — PLANNED 2026-10-10, DONE 2026-10-24 (step 10)
 
@@ -2997,7 +3029,7 @@ never re-asked); no Yahoo statement row has a currency; `muffin-metrics` fails 3
   - The statements source guard moved to step 6: it is an option on `writers.upsert`, not schema.
   - Notes: [native cap readers](docs/deferred/2026-10-10-the-native-cap-readers-left-on-the-legacy-column.md),
     [half-years filed as quarters](docs/deferred/2026-10-10-the-edge-s-half-years-filed-as-quarters.md).
-  - [ ] muffin-ui: the stock page labels its price by `quote_currency` and its cap by
+  - [x] muffin-ui: the stock page labels its price by `quote_currency` and its cap by
         `market_cap_currency`, and shows `eps_basis` beside the P/E. **Built 2026-10-16,
         muffin-ui#137, MERGED 2026-10-17 after decision 20 (below).** The first render check against live data on 2026-10-17
         passed for the cap, the P/E basis and the withheld note: AAPL $4.51T and 39.1x TTM, DOM.L
@@ -3138,7 +3170,10 @@ never re-asked); no Yahoo statement row has a currency; `muffin-metrics` fails 3
         dividend (the note's "within 5 days" category; the writer replaced same-day rows only), so
         returns reinvested both: deleted once by muffin-deployment#470, leaving 121 dividends and
         11 "splits" until the contract.
-        - [ ] after #470 deploys: materialise `security_return`, then re-check the 42.
+        **2026-11-29 audit:** 132 Tiingo rows remain, none near a Yahoo dividend; drop them with the
+        contract ([note](docs/deferred/2026-10-25-tiingo-dividends-are-not-split-adjusted.md)).
+        - [x] after #470 deploys: materialise `security_return`, then re-check the 42.
+              **2026-11-29 audit:** Done 2026-11-29: 0 of the 132 remaining Tiingo rows sit within 5 days of a Yahoo dividend.
         **Built 2026-10-25:** muffin-deployment#464 (410, cron off, `pending_corporate_actions`
         dropped, which clears `muffin-backlog-stalled`) and muffin-ingest#126 (Yahoo's rows replace
         Tiingo's on the days Yahoo states; rolled 18:51 UTC). Stage-2 backfill `hckjldag` over the
@@ -3167,8 +3202,9 @@ never re-asked); no Yahoo statement row has a currency; `muffin-metrics` fails 3
         `backlog_negative_cache` rows gone, `data_defect` serving its 8 arms to anon, and all ten
         resources answering 410 with their lane. The columns they leave are listed in
         [the retired-columns note](docs/deferred/2026-09-30-the-retired-families-leave-columns-behind.md).
-- [ ] 11. Promotion waves (Phase 3 Stage 4) with the Yahoo-family cap; venues opted in with the
+- [x] 11. Promotion waves (Phase 3 Stage 4) with the Yahoo-family cap; venues opted in with the
       user. **Decided 2026-10-25 (the user):** tier 1 except the US, 500 a week (Phase 3 Stage 4 line).
+      **2026-11-29 audit:** Done as Phase 3 Stage 4 (live 2026-10-26); its leftovers are tracked there.
 - [x] 12. Grafana, docs, skills.
   - [x] Docs and skills for steps 8–9: muffin-deployment#448 (2026-10-18). Its rewrite of
         `market-refresh-security` broke the skill's YAML frontmatter (`": "` in a plain scalar);
@@ -3354,7 +3390,8 @@ names its provider** is now a guideline for every family.
             `/mnt/data` 64.52% -> 65.36% by the alert's measure over 33 hours (background growth
             included). The 73 quarters left (2008q1-2026q1) project to ~70%. 11-04's window passed with the session
             idle; the rest runs from the 11-05 check-in.
-      - [ ] Then Form 4 days 2026-04-01..07-31 (the lane skips days a held data set covers).
+      - [x] Then Form 4 days 2026-04-01..07-31 (the lane skips days a held data set covers).
+            **2026-11-29 audit:** Done 2026-11-07: every Form 4 day since 04-01 is collected (CLAUDE.md, "The SEC history loaded").
       - [ ] ~2026-11-06, after the rotation: the Yahoo label drain read by reason
             ([note](docs/deferred/2026-11-02-a-yahoo-calendar-is-observed-not-stated.md)), then
             COST's quarterly table.
@@ -3519,7 +3556,7 @@ names its provider** is now a guideline for every family.
             accept the alert as an early warning and leave it.
             [Note](docs/deferred/2026-11-02-openbb-api-sits-at-its-memory-limit.md) (884 MiB, 86%, at
             22:40 UTC).
-      - [ ] 2026-11-02 — Phase 5 findings, each a note:
+      - [x] 2026-11-02 — Phase 5 findings, each a note:
             - [a quarter is derived from year-to-date facts](docs/deferred/2026-11-02-a-quarter-is-derived-from-year-to-date-facts.md):
               SEC cash flow has Q2 17,247 and Q3 16,420 rows against Q1's 37,780; where to build
               it is the user's call.
@@ -3530,6 +3567,7 @@ names its provider** is now a guideline for every family.
             - [an amended Form 4 restates the original](docs/deferred/2026-11-02-an-amended-form-4-restates-the-original.md):
               ~400 of 61,302 lane lines counted twice or with the value they corrected; the user's
               call.
+            **2026-11-29 audit:** Each finding is tracked by its own note.
       - [ ] 2026-11-01 — [the http-cache is bounded only by a 40 GB cap](docs/deferred/2026-11-01-the-http-cache-is-bounded-only-by-a-40-gb-cap.md).
             **Decided the same day (the user):** keep the 40 GB cap and `inactive` as they are, and
             keep the cache, and anything a node replacement would lose, on the block volume. Room
@@ -3555,7 +3593,7 @@ names its provider** is now a guideline for every family.
             **Deployed 2026-11-01 20:27 UTC**, between grid batches. Run once by hand at 20:28:
             `first="MISS",second="HIT"`; Grafana holds the new rule and not the old one; nothing
             firing after the restart. Cron runs it hourly at :17.
-      - [ ] **2026-11-04 — market-verify red since 11-02, four causes, three of them Phase 5's
+      - [x] **2026-11-04 — market-verify red since 11-02, four causes, three of them Phase 5's
             grid.** GitHub has started the 03:30 UTC cron 6-8 hours late (09:13 on 10-27, 11:10-11:31
             on 11-02..11-04), so each run lands inside the filer sensor's weekday tick (11:08-12:15).
             - `check_derived_metrics` (11-02..11-04) and `check_quarter_is_a_quarter` (11-02) answered
@@ -3581,6 +3619,7 @@ names its provider** is now a guideline for every family.
               removed; views and tests kept). **Deployed 11-04 22:15 UTC** (the user approved):
               both answer 410, `cron.job` no longer holds their jobs, `muffin-resource-stalled`
               stopped firing. The next market-verify should pass the segment check.
+            **2026-11-29 audit:** Done: muffin-deployment#487 and the `sector_constituents` migration (CLAUDE.md, "A gate that runs whenever GitHub gets to it").
       - [ ] **2026-11-07 ~00:00 UTC — the 11-06 check-ins of 11:41 and 12:31, read at night.**
             - **The label drain is nearly done**
               ([note](docs/deferred/2026-11-02-a-yahoo-calendar-is-observed-not-stated.md)).
@@ -3822,8 +3861,10 @@ names its provider** is now a guideline for every family.
                         failed-run alert fires until ~17:08.
                 - [ ] **2026-11-16:** close the coverage-sample note if a week of runs stayed well
                       under 300 s.
+                      **2026-11-29 audit:** 2026-11-29: 3 of 14 runs failed at 300 s on 11-22..24, before muffin-deployment#541; since then under 200 s (94.8 s at most on 11-28). Close after a clean week, on 2026-12-02.
                 - [ ] **2026-12-07, step 11:** the drop list now includes the legacy
                       `security.market_cap` columns and their five readers.
+                      **2026-11-29 audit:** Notes: [retired-families columns](docs/deferred/2026-09-30-the-retired-families-leave-columns-behind.md), [native cap readers](docs/deferred/2026-10-10-the-native-cap-readers-left-on-the-legacy-column.md).
 
                 These are session-only check-ins; a new session recreates them from these lines.
       - [ ] **Check-in 2026-11-07 11:13 UTC (Saturday).**
@@ -3866,7 +3907,7 @@ names its provider** is now a guideline for every family.
               no visibility-map bits, and the next insert-triggered autovacuum needs ~1.08 M.
               For the user: raise the bound and set the table's insert scale factor (recommended),
               or rework the view.
-      - [ ] **2026-11-06 — the user's answers (given ~23:50 UTC): deploy #492/#493, and retire finviz
+      - [x] **2026-11-06 — the user's answers (given ~23:50 UTC): deploy #492/#493, and retire finviz
             price targets with a Yahoo replacement.** The deploy was moved out of the 00:00-02:15 price
             night (#493's migration briefly locks `data_source`) to a 02:21 check-in, which also merges
             and ships **muffin-deployment#494** (`security-price-targets` retired, `pending_price_targets`
@@ -3874,6 +3915,7 @@ names its provider** is now a guideline for every family.
             ([spec](docs/specs/2026-11-07-analyst-actions-from-yahoo.md)): key with the provider and
             the action's timestamp, full history since 2012, finviz rows kept behind the view until
             the contract, `0.0` targets as null.
+            **2026-11-29 audit:** Done 2026-11-08: deployed, finviz retired, analyst actions from Yahoo built (`docs/specs/2026-11-07-analyst-actions-from-yahoo.md` § As built).
       - [ ] **2026-11-05 — the check-ins of 11:19 and 12:23 reached the session at 22:15 UTC**, after
             the SEC window had closed, so the insider history batches (2008-01..2026-01) and the
             whole-grid re-parse did not run. Both wait for the 11-06 window, behind the weekday
@@ -3947,7 +3989,7 @@ names its provider** is now a guideline for every family.
         failed run. [Note](docs/deferred/2026-10-30-the-insider-data-set-schedule-fails-until-sec-publishes.md).
       - After the drain, read COST's quarterly table: one column per quarter (on 2026-10-25 SEC's
         and Yahoo's dates for one quarter sat 13–20 days apart, so each showed twice).
-- [ ] 9. Retire the four edge resources. 10. Delete their handlers after 3 clean days. Also retire
+- [x] 9. Retire the four edge resources. 10. Delete their handlers after 3 clean days. Also retire
       `security-eps-history`, unscheduled since legacy 138 but still reachable.
       - **2026-11-07 ~02:00 UTC: step 9 built and merged (muffin-deployment#495).** `security-xbrl`,
         `-filings`, `-filing-history`, `-insider` and `-eps-history` answer 410; rotation rows
@@ -3991,6 +4033,7 @@ names its provider** is now a guideline for every family.
         filers with labelled annual pairs under 300 days 6 -> 0, 21 short years relabelled `T`
         (the third rule, added after the first comparison: Seneca's August 1994 - March 1995).
         Roll before the 11:13 re-parse so it applies the fix; otherwise a second re-parse.
+      **2026-11-29 audit:** Done 2026-11-08 (steps 9 and 10, the SEC spec's *Step 10*).
 - [ ] 11. Contract with drop dates (the list, measured 2026-11-02: [the retired families leave columns
       behind](docs/deferred/2026-09-30-the-retired-families-leave-columns-behind.md), *the SEC
       family*); `check_one_period_one_point` re-keyed on fiscal labels, which
@@ -4007,7 +4050,8 @@ names its provider** is now a guideline for every family.
         in muffin-ingest#164 (SEC calendars: a regime's first year starts after the previous one;
         the newer regime wins any overlap past a month). Order: roll #164 before 11:00, let the
         11:13 whole-grid re-parse apply it, confirm 0 labelled pairs, then merge #496.
-- [ ] 12. Grafana, docs, skills.
+- [x] 12. Grafana, docs, skills.
+      **2026-11-29 audit:** Done with Phase 5 (2026-11-08); the phase header records only step 11 as open.
 
 ### Phase 6 — segments and the regulators — PLANNED 2026-11-09
 
