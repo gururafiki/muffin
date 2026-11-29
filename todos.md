@@ -4247,9 +4247,9 @@ Measured 2026-11-09: SEC segment runs fail 17% on `pending_segments` timeouts, a
                         ESEF floors; the queued 14 were moved to −1 by hand. Every 07:35 tick does
                         this until the re-queue drains
                         ([note](docs/deferred/2026-11-29-why-china-s-reports-read-into-no-rows.md)).
-                  - [ ] **Disk, the user's call (asked 2026-11-29 05:10):** the re-read needs ~31 GB
-                        and the 80% alert was ~21 GB away (grow the volume by 50 GB, recommended;
-                        or lower http-cache's cap; or pause). Gate sets deleted 05:20: 115 of 182 GB.
+                  - [x] **Disk: grown 185 -> 235 GB** (the user's decision 2026-11-29; paid, about
+                        $2.10 a month), muffin-deployment#572, deployed 11:35 UTC in place: the
+                        filesystem reads 231 GB, 56% used, 99 GB free.
                   - [ ] After the drain: the census over every held no-row PDF, the header-row
                         reader for the older forms, gated, then a second re-queue (no fetch).
             - [x] Classified 55 old reports: FY2010-2014 are mostly one combined

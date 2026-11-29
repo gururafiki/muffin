@@ -156,6 +156,8 @@ filer's newest first, so the average falls later). By the per-year sizes of the 
 when it started, and the disk alert fires at 80% by its own formula, about 21 GB away. Deleting the
 gate sets (8.3 GB) after muffin-ingest#220 merges still leaves the re-read about 2 GB past the
 alert. A decision for the user: grow the volume, lower http-cache's 40 GB cap, or pause.
+**Decided 2026-11-29: grown 185 -> 235 GB** (muffin-deployment#572, in place, 11:35 UTC): 56% used,
+99 GB free, so the re-read fits with room to spare.
 
 ### The floor drains the re-queue too, at priority 0 (2026-11-29 09:37)
 
