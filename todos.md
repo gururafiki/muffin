@@ -4817,7 +4817,8 @@ Decisions (the user, 2026-11-26):
           `raw_edinet_filings` alone over the grid, priority -1, ~235 runs; expected ~28 GB and
           ~33 h. Then `edinet_segment` over the grid (no request); read the counters and disk.
           **2026-11-28 22:04:** 172 SUCCESS, 62 queued, 6 roll-killed and re-executed; raw 13 GB,
-          disk 65% (63 GB free). Steps after it: [the Japan note](docs/deferred/2026-11-28-japan-s-history-loads-then-edinet-is-enabled.md).
+          disk 65% (63 GB free). **Complete 2026-11-29 ~04:50:** 2,349 of 2,349 partitions; the
+          `edinet_segment` read is backfill `rqnemqlt` (04:55, priority −1). Steps after it: [the Japan note](docs/deferred/2026-11-28-japan-s-history-loads-then-edinet-is-enabled.md).
     - [x] 2026-11-28: the segment-spine refresh took 190 s of its 300 s bound (alert at 200 s), and
           timed out once on 11-23. **Decided 2026-11-29 (the user): raise it to 600 s now**
           (muffin-deployment#568, **deployed 2026-11-29 02:45 UTC**: `cron.job` runs it under

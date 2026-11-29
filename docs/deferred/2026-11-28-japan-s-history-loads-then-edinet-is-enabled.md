@@ -22,6 +22,10 @@ of its 473 large equities ($5.74 T, measured 2026-11-29).
   (the newest, `8bf9223a`, ended at 23:06 on 11-28 with no message: a deploy or roll). So step 1
   counts the materialised `raw_edinet_filings` partitions against the grid rather than trusting
   which failures were re-executed.
+- **Archives complete 2026-11-29 ~04:50 UTC:** `ntiipgwg` ended COMPLETED_SUCCESS (235 runs, 8
+  killed and re-executed), and `raw_edinet_filings` holds **2,349 of 2,349** grid partitions.
+  **Step 2 launched 04:55 UTC: `edinet_segment` backfill `rqnemqlt`** over the grid, priority −1,
+  max runtime 1800 (CNINFO pass 12's queued runs moved to −2 so it goes first).
 - `new_edinet_filers` and the registry are running; `edinet_daily`, `edinet_code_list` and
   `edinet_reports_due` are not, and `market.disclosure_source.enabled` is false for `edinet`.
 - Europe's version 4 and 5 defects passed every gate, and were found only by reading served
