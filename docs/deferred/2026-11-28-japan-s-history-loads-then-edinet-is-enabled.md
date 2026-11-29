@@ -57,9 +57,21 @@ of its 473 large equities ($5.74 T, measured 2026-11-29).
   Tokushu Tokai), and 「合計額」 (Nippon Beet) and 「報告セグメント合計」 (Coca-Cola Bottlers Japan)
   were not total spellings. Zenrin's year-paired reconciliation table fused 「前連結会計年度」 into a
   member name (「その他前連結会計年度」).
-- **The fix is version 3**: muffin-ingest branch `edinet-reader-v3` (footnote lists, first table
-  keeps a split) and muffin-deployment branch `edinet-rules-v3` (the headings, the two totals, the
-  version). Gate over all 2,349 held filers launched 05:37 UTC (`/tmp/claude-gate`).
+- **Version 3 is live (2026-11-29 10:29 UTC)**: muffin-ingest#221 (footnote lists; the first table
+  keeps a split; a fiscal-year column is no member; a figure of zero anchors nothing; a line of nil
+  members states no split), rolled 10:15, and muffin-deployment#571 (the headings `事業の種類別`,
+  `事業別`, `および`; totals `合計額`, `報告セグメント合計`; parser version 3), deployed 10:29.
+  - **The gate over every held report** (21,286, production's reader and rules against v3): no
+    split that reconciled is lost; over-covered revenue splits 413 (in 341 reports) → 4, the four
+    identical in both readings (an older dating or anchor; Tocalo FY2025's segment table dated a
+    year early, E34238's target of ¥9 m); revenue splits 48,427 → 48,642, with 296 new reconciling
+    splits and 409 that reconcile now and did not. Tokio Marine's 損害保険/生命保険 table and Japan
+    Lifeline's products moved to the product axis, which settles the Tokio Marine issue below.
+  - **Each heading alternative is load-bearing**, measured over the 1,134 reports the rules touch:
+    `事業別` 7 (Kubota), `事業の種類別` 2 (SUBARU, Ricoh), `および` 60 (Daicel, Nichiban). Sony's
+    `ビジネスセグメント`/`セグメント別` and a `製品・サービス` form changed none and were left out.
+  - **Read at version 3: backfill `bemqbadx`** over `grid:edinet_filer`, stage 2 only, priority −1,
+    launched 10:29 UTC.
 - `new_edinet_filers` and the registry are running; `edinet_daily`, `edinet_code_list` and
   `edinet_reports_due` are not, and `market.disclosure_source.enabled` is false for `edinet`.
 - Europe's version 4 and 5 defects passed every gate, and were found only by reading served
@@ -87,8 +99,10 @@ of its 473 large equities ($5.74 T, measured 2026-11-29).
 8. Measure the yield again (large equities with no FY2023+ split), Japan's row first.
 
 Known issues to carry into the read:
-- Tokio Marine's four business lines sit on the revenue split's axis with depreciation only,
-  so two member sets share one axis.
+- ~~Tokio Marine's four business lines sit on the revenue split's axis with depreciation only~~:
+  settled at version 3; its 損害保険/生命保険 revenue table is read on the product axis.
+- Older IFRS and US GAAP reports file the notes as one block (`no_note`, 1.6% of reports), and
+  Sony's row-wise segment tables place nothing. Both are history only; recorded, not built.
 - MUFG's split is 業務粗利益, a bank's total income, never revenue
   ([the bank note](2026-11-28-a-bank-s-segment-split-is-its-total-income.md)).
 - Amendments (docType 130) are not read. Measure how many restate the segment note before
