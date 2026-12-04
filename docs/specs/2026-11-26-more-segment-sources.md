@@ -452,7 +452,12 @@ for Phase 8.
 |---|---|---|
 | 2026-11-26 baseline | 2,979 | $53.9 T |
 | after China (11-27) | 2,846 | $46.0 T |
-| after Europe (11-29) | **2,501** of 5,815 | **$37.37 T** |
+| after Europe (11-29) | 2,501 of 5,815 | $37.37 T |
+| after Japan, version 5 (12-04) | **2,185** of 5,935 | **$36.35 T** |
+
+The universe grew by promotion between readings, which is why the denominator moves. After Japan
+the largest gaps are the US (218, $5.1 T), China (79), Switzerland (92) and Germany (98, neither
+indexed by filings.xbrl.org), Saudi Arabia (52) and Taiwan (150, step 8b).
 
 ## Verification
 

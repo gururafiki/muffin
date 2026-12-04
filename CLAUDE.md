@@ -6748,6 +6748,38 @@ muffin-ingest#221-#224, muffin-deployment#571-#574. Records:
 - **`dagster_gql.py reexecute --runs` takes ONE comma-separated argument.** Three space-separated
   ids fail with "unrecognized arguments".
 
+### Banks' total income, and two queues that stopped by design (2026-12-04)
+
+muffin-deployment#576, muffin-ui#146. Records: the bank note, and the two notes of 2026-12-04.
+
+- **A HISTORY IS A WEEKLY EVENT ONCE THE UNIVERSE GROWS BY PROMOTION.** `edinet_reports_due` skips
+  any queue over 1,000 reports with nothing recent, because the first ten-year load was an
+  operator's backfill. The 11-30 registry mapped 297 new Japanese filers (almost all promotions),
+  their 2,060 reports were filed that day, and the sensor skipped every tick for four days. DART
+  did not stall, because its floor treats a filer never collected as due on every day.
+- **A CHECK THAT RUNS ONLY WHEN ITS ASSET MATERIALISES CANNOT SEE ITS ASSET STOP.**
+  `every_edinet_report_was_read` last evaluated on 11-30, when the queue was still under its 7-day
+  threshold, because nothing materialised `edinet_segment` after that. It was also still a WARN,
+  whose docstring promised an ERROR once the first history was read (it was read on 11-29). Read
+  the checks' last-evaluation times in a check-in, not only their results.
+- **A DOCUMENT THE SOURCE HAS LOST IS A PERMANENT HEAD-OF-LINE BLOCK IF A 5xx STOPS THE RUN.**
+  CNINFO's static host answers two 2002-03 PDFs with its own 504 after ~31 s, on every visit, and
+  the lane stops its run on any 5xx (correct for an incident). The floor reached the same PDF daily
+  and left 59 reports behind it unasked. Before concluding the proxy failed, ask the origin directly
+  from the node; here the origin itself said 504.
+- **A NEGATIVE LINE CAN BE WHAT MAKES A SPLIT ADD UP.** SMFG's head office (−¥213 bn) brings its
+  five lines exactly to the filed total. The breakdown tested the positive lines alone, so every
+  share was of ¥5.06 T: retail read 30.8% against the filing's 32.1%. Fixed for total income only,
+  because a revenue split must agree with the Sankey, which cannot draw a negative stream. 289
+  revenue splits share the shape (Visa, Toyota, Petrobras) and have their own note.
+- **THE LIVE RENDER FOUND TWO DEFECTS THE FEATURE DID NOT CAUSE.** SMFG's page drew an empty "Where
+  the money goes" card (a bank has no gross profit, so the flow had one node and no links), and its
+  revenue row read −¥2.30 T (the edge's openbb `sec` statements, dropped at Phase 5 step 11).
+  Neither showed in any check.
+- **THE SCRATCHPAD DOES NOT SURVIVE A REBOOT.** Five days between sessions cleared it, taking the
+  EDINET gate harness and its analysis scripts. A harness worth running again belongs in a skill's
+  `scripts/`, as `gate_reader.sh` and `mat_counters` do.
+
 ## Running an OpenSandbox server locally
 
 - **`docker run -d -p 8080:8080 -v /var/run/docker.sock:/var/run/docker.sock opensandbox/server:latest`.**

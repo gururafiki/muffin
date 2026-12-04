@@ -1,6 +1,6 @@
 # A bank's segment split is its total income
 
-Created 2026-11-28 · Decided 2026-11-27 (the user) in Phase 6c step 2 · Status: **decided, not
+Created 2026-11-28 · Decided 2026-11-27 (the user) in Phase 6c step 2 · Status: **built for Japan 2026-12-04; SEC (Santander) left. Was: decided, not
 built**
 
 ## Why
@@ -86,6 +86,29 @@ filing calls revenue. Under "follow the filing" that line is revenue; decide it 
    history is mostly not in raw).
 5. Measure: Santander and MUFG serve total-income splits; no split of the 146 banks changes; the
    yield moves.
+
+## Built for Japan, 2026-12-04
+
+- **Schema:** muffin-deployment#576, deployed 22:04 UTC. `total_income` (category `segment`), the
+  EDINET label rule for 業務粗利益 / 連結粗利益 / 実質業務粗利益, the serving column and its share,
+  classification reading it like revenue where no revenue split exists, EDINET version 6. The
+  library half shipped with version 5 (muffin-ingest#225: `LEARNS_FROM` includes `total_income`).
+- **Read:** the four held banks first (`niydfzse`), then the whole grid at stage 2 (`cptkfitl`).
+  Each total matches the filing's own figure: SMFG ¥4,844,693 m, Resona ¥816,627 m, Sumitomo Mitsui
+  Trust ¥960,250 m. Aozora states both 業務収益 (revenue) and 業務粗利益, so it serves revenue, as
+  decided. SBI Shinsei has no EDINET filer row here.
+- **UI:** muffin-ui#146, merged. A split's measure is revenue where any line states it, otherwise
+  total income, and a total-income split is never checked against reported revenue. Its shares
+  reconcile on the signed sum, because SMFG's head-office line (−¥213 bn) is what makes the lines
+  add up to the filed total (retail 32.1%, as served). Rendered against live data: SMFG, Resona,
+  and Apple unchanged. The same PR stops drawing an empty "Where the money goes" card for a filer
+  with no gross profit (every bank).
+- **Found, not caused by this:** SMFG's annual revenue reads −¥2.30 T and −¥1.83 T for FY2025 and
+  FY2024. That is openbb's SEC `total_revenue` in the edge's `sec` statements, which outrank
+  Yahoo. Those rows go in Phase 5 step 11 (2026-12-07); re-read SMFG's revenue after the drop.
+
+Left for this note: Santander's SEC `GrossProfit` (steps 1, 2 and 4 above, for SEC), and the
+measure in step 5.
 
 ## Done when
 

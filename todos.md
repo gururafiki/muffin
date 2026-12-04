@@ -3864,11 +3864,15 @@ names its provider** is now a guideline for every family.
                         after it in the same command. One run was killed (`94c5427d`, filers
                         0000045012..0000061986), re-executed as `9dd0dbef` with its range; the
                         failed-run alert fires until ~17:08.
-                - [ ] **2026-11-16:** close the coverage-sample note if a week of runs stayed well
+                - [x] **2026-11-16:** close the coverage-sample note if a week of runs stayed well
                       under 300 s.
                       **2026-11-29 audit:** 2026-11-29: 3 of 14 runs failed at 300 s on 11-22..24, before muffin-deployment#541; since then under 200 s (94.8 s at most on 11-28). Close after a clean week, on 2026-12-02.
+                      **Closed 2026-12-04:** 20 runs since 11-25, none failed, at most 196.1 s
+                      (65% of 300), mean 84.1 s. The note was already closed on 11-20.
                 - [ ] **2026-12-07, step 11:** the drop list now includes the legacy
-                      `security.market_cap` columns and their five readers.
+                      `security.market_cap` columns and their five readers. After the drop,
+                      re-read SMFG's (8316) annual revenue: its edge `sec` rows read −¥2.30 T and
+                      −¥1.83 T (openbb's SEC `total_revenue`) and outrank Yahoo (found 2026-12-04).
                       **2026-11-29 audit:** Notes: [retired-families columns](docs/deferred/2026-09-30-the-retired-families-leave-columns-behind.md), [native cap readers](docs/deferred/2026-10-10-the-native-cap-readers-left-on-the-legacy-column.md).
 
                 These are session-only check-ins; a new session recreates them from these lines.
@@ -4791,9 +4795,21 @@ Decisions (the user, 2026-11-26):
         contexts only). EDINET also tags most business splits on `OperatingSegmentsAxis`, equal to
         what the note reader stored:
         [the EDINET tags note](docs/deferred/2026-11-29-edinet-tags-its-business-segments.md).
-  - [ ] Gate segment-total anchors (option A) over every held EDINET report, then build them with
-        `total_income` (schema, both readers, UI label), Santander's SEC `GrossProfit` beside them;
-        and the tagged-against-stored guard (option B)
+  - [x] Gate segment-total anchors (option A) over every held EDINET report and build them
+        (version 5, muffin-ingest#225, muffin-deployment#575).
+  - [x] 2026-12-04: `total_income` schema (muffin-deployment#576, deployed 22:04 UTC, EDINET version
+        6): the metric, the label rule, the serving column and its share, classification reading it
+        like revenue where no revenue split exists. 143 tests, 7 of 7 mutations. Anon latency all
+        under budget (business lines 161 ms). Version-6 re-read `cptkfitl` (whole grid, stage 2,
+        priority -1), the four held banks first (`niydfzse`; SBI Shinsei has no EDINET filer row).
+  - [x] UI: muffin-ui#146, merged 2026-12-04 (a split's measure: revenue, else total income;
+        shares of the filed total on the signed sum, never of revenue; no empty flow card).
+        Rendered from the branch against live data: SMFG, Resona, Apple unchanged. Confirm the
+        deployed bundle
+        ([bank note](docs/deferred/2026-11-28-a-bank-s-segment-split-is-its-total-income.md)).
+  - [ ] Santander's SEC `GrossProfit` as `total_income`, scoped to banks
+        ([bank note](docs/deferred/2026-11-28-a-bank-s-segment-split-is-its-total-income.md)).
+  - [ ] The tagged-against-stored guard (option B)
         ([note](docs/deferred/2026-11-29-edinet-tags-its-business-segments.md)).
 - [x] 3. B, one split on every listing (deployment #551, ingest #208): N-PORT issuer fill; CNINFO
       HK list and the `FILERS` fix; sibling extension plus a copy of the filer's history; SEC
@@ -4868,9 +4884,20 @@ Decisions (the user, 2026-11-26):
             against the filing's own segment tags, none from agreeing to disagreeing, 921 improved,
             one real error (J-Oil Mills FY2026). Rolled 17:36 (with #224), deployed 17:46;
             `hevktsnm` (version 4) cancelled as superseded.
-      - [ ] The version-5 read `dnrfpybs` (17:46 UTC): sum its counters, re-run the signature
-            queries, time the spine, render Kubota and Nissan, measure the yield
-            ([note](docs/deferred/2026-11-28-japan-s-history-loads-then-edinet-is-enabled.md)).
+      - [x] 2026-12-04: the version-5 read `dnrfpybs` (235 runs): 18,132 reports, 18,033 read, 99
+            not held, 467,968 lines placed, 13,383 rows changed, 519 retracted. Signatures over the
+            served splits: 0 over their target; 69 business+product pairs (filings restating their
+            segments as products) and 11 business+geography pairs (regional segments), all honest;
+            3 geography splits naming places the vocabulary lacks (MODEC's ガイアナ/セネガル/
+            ブラジル, Fujitsu's EMEIA). Spine refresh peaks at 130 s of 600. **Yield after Japan:
+            2,185 of 5,935 large equities ($36.35 T); Japan 80 of 478.**
+      - [ ] Render Kubota and Nissan against live data, with the bank render of step 2b
+            ([Japan note](docs/deferred/2026-11-28-japan-s-history-loads-then-edinet-is-enabled.md)).
+      - [ ] 2026-12-04: **a new filer's history waits for an operator.** The 11-30 registry mapped
+            297 filers (almost all promotions); their 2,060 reports were filed and the due sensor
+            skips any history over 1,000 reports. The check runs only when `edinet_segment`
+            materialises and is still a WARN. Recovered by hand (`jiknfeii`, 23 chunks); decision
+            asked: [note](docs/deferred/2026-12-04-a-new-filer-s-history-waits-for-an-operator.md).
     - [x] **Decided (the user, 2026-11-27): each company serves only its NEWEST regulator.** A
           company that left a regulator kept serving that regulator's last split as another axis
           (Advantest's 2014 SEC split beside its 2026 EDINET one). `security_segment_current`
@@ -4883,6 +4910,10 @@ Decisions (the user, 2026-11-26):
             49,894 -> 49,872 rows, the 22 removed exactly 338.HK, 600688.SS and 6857.T; AAPL 6.5
             vs 6.4 ms; a whole read 46 s. Six mutations caught.
       - [x] Deployed with #556 and #557 (the guard reads each security's regulator alone).
+- [ ] 2026-12-04: **a PDF CNINFO no longer serves stops its run.** Two 2002-03 PDFs answer the
+      origin's own 504 on every visit, and a 5xx stops the run, so 59 old reports behind them are
+      never read and `every_cninfo_report_was_read` is red. Decision asked:
+      [note](docs/deferred/2026-12-04-a-pdf-cninfo-no-longer-serves-stops-its-run.md).
 - [ ] 6. E: the China note stage for banks and state firms; re-fetch for the 88.
   - [x] 2026-11-27: built and gated over the 88 large companies' FY2025 reports. 25 place a revenue
         split, all exact (14 from the note: ICBC, Bank of China, CMB, CITIC, Minsheng, Everbright,

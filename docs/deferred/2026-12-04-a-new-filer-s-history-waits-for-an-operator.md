@@ -1,0 +1,52 @@
+# A new filer's history waits for an operator
+
+Created 2026-12-04 · Found during the Phase 6c step 5 check-in · Status: **measured; decision asked**
+
+## Why
+
+On Monday 2026-11-30 the weekly EDINET registry (`edinet_code_list`, 08:35 UTC) mapped **297 new
+filers**, and their ten-year histories were filed into `security_filing` that day: **2,060 annual
+reports over 221 filers**. Only 7 of the 297 securities are fund holdings, so they almost certainly
+came from the weekly promotion waves (unconfirmed: the probe-to-listing join matched none of them).
+
+`edinet_reports_due` ran two waves (14:30 and 16:00), then skipped every tick until 12-04:
+
+> {reports} reports are due, more than 1000, and none was filed in the last 14 days: a history is a
+> paced backfill
+
+That rule (`MAX_DUE_PER_TICK`) was written for the first ten-year load, which was an operator's
+backfill. Promotion makes a new filer's history a **weekly** event, so each Monday strands the
+histories of that week's Japanese promotions until someone launches a backfill.
+
+Nothing reported it:
+- `every_edinet_report_was_read` runs only when `edinet_segment` materialises, and nothing
+  materialised it after 11-30. Its last evaluation (11-30 16:00) passed, because the reports were
+  under 7 days old.
+- It is a WARN on purpose while the first history drained, and its docstring says it becomes an
+  ERROR once that history is read, which happened on 2026-11-29 (EDINET version 5). The change was
+  never made.
+
+DART does not have this problem: a filer never collected is due on every floor day, and its 171 new
+filers' 1,162 reports (filed 12-01) drain at ~400 a day.
+
+Recovered by hand on 2026-12-04: backfill `jiknfeii`, the 23 aligned grid chunks holding the 221
+filers (new filers are appended to the end of the grid, so the chunks are nearly contiguous).
+
+## Options
+
+- **A. The sensor drains a history in bounded waves (recommended).** Above `MAX_DUE_PER_TICK`, a
+  tick requests the recent reports' chunks and up to N history chunks (N ~ 5, about 50 filers and
+  450 reports, under an hour on the `edinet` pool). It waits for the wave to finish, as it already
+  does. A weekly promotion's history then drains on its own within a day, and a parser-version bump
+  (18,000+ reports) drains in about two days with no operator. The check runs daily (in the
+  `edinet_days` job too) and becomes an ERROR.
+- **B. Keep the operator backfill, and make it visible.** The check runs daily and becomes an
+  ERROR, so the alert fires a week after each Monday, and someone launches the backfill each time.
+  This is a weekly chore by design.
+- **C. A Monday schedule after the registry** that backfills the chunks holding new filers. This
+  works for promotions, but a version bump still needs a hand.
+
+## Done when
+
+A Japanese filer mapped by the registry has its history read without an operator, and a stalled
+EDINET queue turns the check red within a week.
