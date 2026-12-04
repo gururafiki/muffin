@@ -4891,13 +4891,18 @@ Decisions (the user, 2026-11-26):
             3 geography splits naming places the vocabulary lacks (MODEC's ガイアナ/セネガル/
             ブラジル, Fujitsu's EMEIA). Spine refresh peaks at 130 s of 600. **Yield after Japan:
             2,185 of 5,935 large equities ($36.35 T); Japan 80 of 478.**
-      - [ ] Render Kubota and Nissan against live data, with the bank render of step 2b
-            ([Japan note](docs/deferred/2026-11-28-japan-s-history-loads-then-edinet-is-enabled.md)).
+      - [x] 2026-12-04: rendered against live data. Kubota: segments 機械 87.1%, 水・環境 12.4%,
+            その他 0.5%, each with a margin, streaming into revenue of ¥3.02 T. Nissan: geography
+            only (North America 55.6% …); **no business split is stored for FY2026**, so the note
+            reader misses its 自動車 / 販売金融 table. Listed for the tagged-against-stored guard
+            ([tags note](docs/deferred/2026-11-29-edinet-tags-its-business-segments.md)).
       - [ ] 2026-12-04: **a new filer's history waits for an operator.** The 11-30 registry mapped
             297 filers (almost all promotions); their 2,060 reports were filed and the due sensor
             skips any history over 1,000 reports. The check runs only when `edinet_segment`
-            materialises and is still a WARN. Recovered by hand (`jiknfeii`, 23 chunks); decision
-            asked: [note](docs/deferred/2026-12-04-a-new-filer-s-history-waits-for-an-operator.md).
+            materialises and is still a WARN. Recovered by hand (`jiknfeii`, 23 chunks). **Decided
+            (the user, 2026-12-04): the sensor drains a history in bounded waves, and the check runs
+            daily as an ERROR.** Built in muffin-ingest#226, rolled 23:04 UTC; still to see: the
+            first wave at -1, the 16:10 check, and Monday 12-07's new filers draining. Note: [note](docs/deferred/2026-12-04-a-new-filer-s-history-waits-for-an-operator.md).
     - [x] **Decided (the user, 2026-11-27): each company serves only its NEWEST regulator.** A
           company that left a regulator kept serving that regulator's last split as another axis
           (Advantest's 2014 SEC split beside its 2026 EDINET one). `security_segment_current`
@@ -4912,7 +4917,11 @@ Decisions (the user, 2026-11-26):
       - [x] Deployed with #556 and #557 (the guard reads each security's regulator alone).
 - [ ] 2026-12-04: **a PDF CNINFO no longer serves stops its run.** Two 2002-03 PDFs answer the
       origin's own 504 on every visit, and a 5xx stops the run, so 59 old reports behind them are
-      never read and `every_cninfo_report_was_read` is red. Decision asked:
+      never read and `every_cninfo_report_was_read` is red. **Decided (the user, 2026-12-04): skip
+      a document's 5xx and continue, stop after 3 in a row, mark a document dead after 5xx on 3
+      separate days.** Built in muffin-ingest#227, rolled 23:04 UTC. Live: the chunks behind the
+      two PDFs read 27 + 30 reports, leaving only the two PDFs (day 1 of 3, marked by ~12-14).
+      Note:
       [note](docs/deferred/2026-12-04-a-pdf-cninfo-no-longer-serves-stops-its-run.md).
 - [ ] 6. E: the China note stage for banks and state firms; re-fetch for the 88.
   - [x] 2026-11-27: built and gated over the 88 large companies' FY2025 reports. 25 place a revenue

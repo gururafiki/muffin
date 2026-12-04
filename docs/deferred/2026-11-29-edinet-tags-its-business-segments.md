@@ -71,7 +71,9 @@ their children; a split anchored on `ReportableSegmentsMember` leaves out the ot
 2. The bank step: the `total_income` label row, the serving views, the UI
    ([the bank note](2026-11-28-a-bank-s-segment-split-is-its-total-income.md)).
 3. Build B as a market-verify check (or an asset check on `edinet_segment`), sampled per filer, with
-   the exclusions above. Its first read lists the 1,209 report-years the tags dispute.
+   the exclusions above. Its first read lists the 1,209 report-years the tags dispute. A known case
+   for it: Nissan (7201) stores no business split for FY2026, only its regions, although it reports
+   自動車 and 販売金融 (found rendering its page, 2026-12-04).
 
 ## Done when
 

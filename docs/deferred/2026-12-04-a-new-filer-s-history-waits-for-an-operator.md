@@ -1,6 +1,6 @@
 # A new filer's history waits for an operator
 
-Created 2026-12-04 · Found during the Phase 6c step 5 check-in · Status: **measured; decision asked**
+Created 2026-12-04 · Found during the Phase 6c step 5 check-in · Status: **decided 2026-12-04 (the user): A; built and rolled (muffin-ingest#226, 23:04 UTC). Close when a Monday's histories drain by themselves and the 16:10 check has run**
 
 ## Why
 
@@ -45,6 +45,20 @@ filers (new filers are appended to the end of the grid, so the chunks are nearly
   This is a weekly chore by design.
 - **C. A Monday schedule after the registry** that backfills the chunks holding new filers. This
   works for promotions, but a version bump still needs a hand.
+
+## Built (2026-12-04)
+
+muffin-ingest#226, rolled 23:04 UTC.
+- `plan_wave`: above the cap, the recent chunks plus 5 history chunks a wave, the history at
+  priority -1.
+- The check is an ERROR for a report never read past 7 days, a WARN for one behind the parser.
+- It runs daily from `edinet_read_check` at 16:10 UTC.
+
+Six mutations each fail a test. First dry run after the roll: the sensor waits for the old
+sensor's wave, as designed. Still to see:
+- the first history wave at -1 (version 6 left every held report behind the parser);
+- the first 16:10 check;
+- the Monday 12-07 registry's new filers draining by themselves.
 
 ## Done when
 

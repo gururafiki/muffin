@@ -1,6 +1,6 @@
 # A PDF CNINFO no longer serves stops its run
 
-Created 2026-12-04 · Found during the Phase 6c check-in · Status: **measured; decision asked**
+Created 2026-12-04 · Found during the Phase 6c check-in · Status: **decided 2026-12-04 (the user): A; built and rolled (muffin-ingest#227, 23:04 UTC); the two PDFs await their third day**
 
 ## Why
 
@@ -39,6 +39,25 @@ and the origin gives up at 31 s.
 - **C. Treat the static host's 504 as an absence at once.** This is simplest, but a CNINFO incident
   would then mark every report it touched as read with nothing in it, which is the edge defect this
   provider module was written against.
+
+## Built (2026-12-04)
+
+muffin-ingest#227, rolled 23:04 UTC.
+- A report's 5xx is kept as that day's `report_error` row (accession `<url>@<day>`, body and
+  status whole), and the run goes on.
+- Three server errors in a row still stop the run, as does any 403 or 429.
+- Stage 2 stamps a report that answered 5xx on 3 separate days as `unreachable`, retracting
+  nothing.
+
+Live the same evening, at priority 0 before the price night:
+- `zmkkzxbk` ran the two chunks holding the PDFs: `report_server_error` 2, `report_answered`
+  27, `report_unasked` 0; stage 2 read 27 (59 rows), the 2 PDFs `not_held`, day 1 of 3.
+- `pmbamoth` ran the three neighbouring chunks (148, 166, 167): 30 reports read, 88 rows, no
+  server error.
+
+After both, only the two dead PDFs are unread. Each chunk holds ten filers with their own floor
+days, so it is visited about one day in three (the logs show 12-01, 12-03 and 12-04). Expect both
+PDFs marked `unreachable` by about 12-14, and the check green from then.
 
 ## Done when
 
