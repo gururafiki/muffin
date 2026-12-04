@@ -4807,6 +4807,10 @@ Decisions (the user, 2026-11-26):
         Rendered from the branch against live data: SMFG, Resona, Apple unchanged. Confirm the
         deployed bundle
         ([bank note](docs/deferred/2026-11-28-a-bank-s-segment-split-is-its-total-income.md)).
+  - [ ] 2026-12-04, decided by the user: **draw the eliminations** for the 289 revenue splits that
+        add up only with a negative line (Sankey gross node, then a negative step to revenue;
+        shares of the filed total)
+        ([note](docs/deferred/2026-12-04-a-negative-line-withholds-a-revenue-split-s-shares.md)).
   - [ ] Santander's SEC `GrossProfit` as `total_income`, scoped to banks
         ([bank note](docs/deferred/2026-11-28-a-bank-s-segment-split-is-its-total-income.md)).
   - [ ] The tagged-against-stored guard (option B)

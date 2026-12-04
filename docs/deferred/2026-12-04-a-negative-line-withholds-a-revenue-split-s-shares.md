@@ -1,7 +1,6 @@
 # A negative line withholds a revenue split's shares
 
-Created 2026-12-04 · Found while building the bank UI (muffin-ui#146) · Status: **measured; not
-scheduled**
+Created 2026-12-04 · Found while building the bank UI (muffin-ui#146) · Status: **decided 2026-12-04 (the user): (a), draw the eliminations; not built**
 
 ## Why
 
@@ -33,6 +32,14 @@ Decide how a revenue split with a reconciling negative line is drawn in both pla
   eliminations.
 - **(b)** Keep withholding the shares, and say in the caption that a negative line makes the split
   add up.
+
+## Decided (the user, 2026-12-04)
+
+**(a)**: the Sankey draws the positive lines into their gross total, then an explicit negative
+step (the eliminations) down to revenue, and the breakdown takes shares of the filed total,
+matching `revenue_share_pct`. The rule for passing the signed sum to `shareBasis` widens from
+total income to any split whose lines reconcile to the filed total only with the negative line,
+so the two sections still agree.
 
 ## Done when
 
