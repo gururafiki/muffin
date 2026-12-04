@@ -151,6 +151,27 @@ select a.attname,
 For a table, use `pg_depend` on the table's oid for views, and grep `muffin-ui/src` and
 `muffin-ingest` for its name.
 
+**Re-measured 2026-12-04, for the 12-07 drop** (read-only):
+- `security_statement` `sec` rows **44,542**; `security_metric` `sec` rows **42,792**; insider rows
+  with no accession **71,497**; unlabelled `sec-xbrl` metrics **52,385**.
+- The `pending_*` views are gone (step 10). Still present: the 11 columns
+  (`security.market_cap`, `market_cap_at`, `xbrl_fetched_at`, `xbrl_missing_at`, `filings_fetched_at`,
+  `filing_history_fetched_at`, `insider_fetched_at`, `statement_currency_missing_at`,
+  `eps_history_fetched_at`, `corporate_actions_missing_at`, `currency.history_missing_at`);
+  `clear_symbol_caches`, its trigger and `symbol_cache_classification`; five disabled `cron_resource`
+  rows (`security-xbrl`, `-filings`, `-filing-history`, `-insider`, `-corporate-actions`). No pg_cron job.
+- Readers of `security.market_cap`: `security_current`, `security_market_cap_usd`,
+  `sector_constituents`. No function names it.
+- **Periods only the `sec` rows hold (decision 12): 255 over 48 securities**, 6 of them FY2023+
+  (one security with no listing). **BlackRock holds 42 of them, 2008-2021**, which looks like a
+  predecessor-CIK history (unconfirmed) and is a follow-up: read the old CIK's company facts in the
+  SEC filer lane, as the segment lane does for Supernus and Navient. The rest are one to three
+  periods each (NVX, SDRL, WALD, NE, VAL, EXE …).
+- **Market caps only the legacy column holds: 12 equities**, all small (Waskita Karya, 082640.KS,
+  BIRET …, the largest about $0.35 bn). They show no cap after the drop unless the company lane
+  reaches them.
+- They also fix SMFG's annual revenue, which the `sec` rows hold at −¥2.30 T and −¥1.83 T.
+
 ## What to do
 
 1. Stage 1d first, so `coverage_current` and `security_facet_status` read `security_price_span`.
