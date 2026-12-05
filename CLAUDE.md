@@ -6829,6 +6829,23 @@ muffin-deployment#577, muffin-ingest#228 and #229. Note:
   Disney"). **The predecessor's own deregistration names it by CIK**: SEC's full-text search
   (`forms=15-12B,15-12G,25-NSE,25`, a date window) lists Google Inc. (1288776) filing on the day
   of Alphabet's 8-K12B, and Exxon Mobil Corp (34088) the day after.
+- **THE PREDECESSOR IS VERIFIED BY ITS FIGURES, AND ONLY VALUES BEFORE THE SUCCESSION COUNT.**
+  Comparing two CIKs' company facts on (concept, unit, start, end): wrong candidates (an acquiree,
+  a merger partner, an exchange) agree on at most 7% of shared values, genuine ones on 32 to 100%.
+  Counting later periods too mistook predecessors that kept filing as subsidiaries (Apache under
+  APA 0.60, Dow under DowDuPont 0.39; before the succession 0.99 and 0.88). The same rule decides
+  which facts the chain reads: only those the predecessor FILED before the succession, or a
+  subsidiary's later restatement would be read as the company's history (muffin-ingest#231, whose
+  test plants one).
+- **A FIXTURE ASSEMBLED FOR ONE PURPOSE CAN POISON ANOTHER.** The SEC filer tests' AAPL submissions
+  list an older page whose body is Greif's, chosen once for its shape. Read as a predecessor's
+  history it put Greif's October year into Apple's calendar as a year-end change, and the merge
+  looked broken. Before reusing a fixture for a new question, check what else it carries.
+- **A READ-ONLY DRIVE NEEDS THE SCHEMA LIVE, SO THE SCHEMA SHIPS FIRST.** The succession lane
+  reads `market.sec_predecessor`, so the drive could only run after muffin-deployment#579 deployed.
+  It then reproduced the offline measurement exactly (Alphabet 720/804, Disney 1,159/1,179,
+  ExxonMobil 230/230, Norbord rejected). `market.label_fiscal_periods` is a SELECT that writes,
+  which a read-only connection refuses, so the harness skips it like a write.
 - **I CALLED 1,597 MISSING YEARS A CALENDAR DEFECT BEFORE CLASSIFYING THEM.** 1,217 of them precede
   the filer's first annual statement, mostly 2009-2011, years company facts cannot supply. Classify
   a gap by position before naming its cause.
