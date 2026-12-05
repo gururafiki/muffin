@@ -3299,7 +3299,7 @@ never re-asked); no Yahoo statement row has a currency; `muffin-metrics` fails 3
       **Read run counters once per run:** a run's metadata is copied onto every partition's event, so
       summing materializations multiplies them by the run's width.
 
-### Phase 5 — the SEC family — PLANNED 2026-10-24, DONE 2026-11-08 except step 11 (drops on 2026-12-07)
+### Phase 5 — the SEC family — PLANNED 2026-10-24, DONE 2026-11-08 except step 11 (postponed 2026-12-05 until the lanes reproduce the data)
 
 Spec: [docs/specs/2026-10-24-sec-family.md](docs/specs/2026-10-24-sec-family.md). Twelve decisions
 taken 2026-10-20..24. Five edge resources move (`security-statements`' SEC half, `-xbrl`,
@@ -3869,7 +3869,15 @@ names its provider** is now a guideline for every family.
                       **2026-11-29 audit:** 2026-11-29: 3 of 14 runs failed at 300 s on 11-22..24, before muffin-deployment#541; since then under 200 s (94.8 s at most on 11-28). Close after a clean week, on 2026-12-02.
                       **Closed 2026-12-04:** 20 runs since 11-25, none failed, at most 196.1 s
                       (65% of 300), mean 84.1 s. The note was already closed on 11-20.
-                - [ ] **2026-12-07, step 11:** the drop list now includes the legacy
+                - [ ] **Step 11 POSTPONED (the user, 2026-12-05): nothing the edge wrote is
+                      dropped until a Dagster lane reproduces it.** Measured that day: 271
+                      statement periods only the frozen `sec` rows hold (51 companies; ExxonMobil,
+                      BlackRock, Disney and Alphabet under earlier CIKs, SoFi's year before its first
+                      10-K, EOG's calendar a day off), 38,103 unlabelled `sec-xbrl` metrics, 560 of
+                      71,497 legacy insider rows unreproduced, 12 market caps. The frozen `sec`
+                      source now ranks below every live one (muffin-deployment#577). Note:
+                      [what the edge held](docs/deferred/2026-12-05-what-the-edge-held-that-the-dagster-lanes-do-not.md).
+                - [ ] ~~**2026-12-07, step 11:**~~ (postponed, above) the drop list now includes the legacy
                       `security.market_cap` columns and their five readers. After the drop,
                       re-read SMFG's (8316) annual revenue: its edge `sec` rows read −¥2.30 T and
                       −¥1.83 T (openbb's SEC `total_revenue`) and outrank Yahoo (found 2026-12-04).

@@ -1,0 +1,104 @@
+# What the edge held that the Dagster lanes do not
+
+Created 2026-12-05 · Found preparing Phase 5 step 11 · Status: **open; step 11 postponed until the lanes reproduce this data (the user, 2026-12-05)**
+
+## Why
+
+Phase 5's step 11 was going to delete the edge's frozen SEC rows on 2026-12-07 (decision 12 of
+`docs/specs/2026-10-24-sec-family.md`: "deleted at contract once company facts cover their
+periods"). The coverage condition was not met, and the drop was still scheduled.
+
+The user, 2026-12-05: *"I expected that you don't drop data during rewrite of ingestion to
+Dagster"* and *"let's maybe work on adding ingestion of these missing rows before proceeding?
+Edge functions integration was written less than half a year ago."*
+
+So nothing the edge wrote is dropped until a Dagster lane reproduces it, and the gaps are lane
+defects to fix.
+
+The same day the user ranked the frozen `sec` source below every live source
+(muffin-deployment#577). A frozen row then serves only a period no live
+source states.
+
+## What the lanes do not reproduce (measured 2026-12-05, read-only)
+
+### 1. Statement periods only the frozen `sec` rows hold: 271 keys, 51 companies
+
+| Cause | Keys | Companies | Examples |
+|---|---|---|---|
+| a. The live lane holds the year at a date 1-10 days away | 16 | 4 | TSN, TAP, J, JCI (openbb dated a 52/53-week year at the month end) |
+| b. The live lane holds nothing for the company | 39 | 1 | XOM |
+| c. Before the live lane's first period | 103 | 10 | BLK, DIS, GOOG; FTS.TO, IONQ, NAUT, RKLB, SLND, SRZN, VICI |
+| d. Inside the span, year not on the fiscal calendar | 59 | 22 | SOFI, BBY, TTWO, LIN, VTRS, VAL, SDRL, EXE … |
+| e. On the calendar, never filed | 54 | 17 | EOG, TER, RACE, CIEN, ACM, HST, MAA, NE, TRU, VRT … |
+
+Row a is reproduced already. The rest point to three lane defects.
+
+**A company that re-registered under a new CIK loses its history.** Confirmed from SEC's company
+facts:
+
+| Company | Current CIK | Its annual facts | Old CIK | Its annual facts |
+|---|---|---|---|---|
+| ExxonMobil | 2115436 (holding company, first filing an 8-K12B on 2026-07-01) | none | 34088 | 2007-2025 |
+| BlackRock | 2012383 | 2022-2025 | 1364742 ("BlackRock Finance, Inc.") | 2007-2023 |
+| Disney | 1744489 | 2017-2025 | 1001039 | 2007-2018 |
+| Alphabet | 1652044 | 2013-2025 | 1288776 ("Google Inc.") | 2007-2014 |
+
+ExxonMobil is the sharpest case: the live lane holds no SEC statement for it at all, current years
+included, because its new registrant has not filed a 10-K yet. Noble, Valaris, Seadrill, Linde,
+Viatris and Johnson Controls also re-registered and are probably the same (not yet checked).
+
+**A year missing from the fiscal calendar is refused.** SoFi's calendar holds FY2019 and FY2021 but
+not FY2020, the year before its first own 10-K, so the FY2020 comparatives in that 10-K are
+refused as off the calendar.
+
+**A calendar date a day or two from the filing's own period end loses the whole year.** EOG's
+calendar ends FY2011 on 2011-12-30, while its facts end on 2011-12-31; the lane files nothing for
+that year. Teradyne, Ferrari, Ciena and AECOM show the same.
+
+Beyond the frozen rows: **1,597 of 44,942 fiscal years (3.6%) on SEC filers' calendars, 596
+companies, have no annual income statement in the live lane** (fiscal years 2009-06 to four months
+ago, ±10 days). The frozen rows only reveal the gaps where openbb happened to have data.
+
+### 2. Unlabelled `sec-xbrl` metrics with no statement behind them: 38,103, 2,403 companies
+
+Written by the edge's `security-xbrl` straight from company facts. No statement of any kind exists
+at their date.
+
+| Where | Metrics |
+|---|---|
+| Company with no live SEC rows at all | 147 |
+| All before the live lane's first period | 2,840 |
+| All inside the live lane's span | 14,428 |
+| Straddling the first period | 20,688 |
+
+- 29,697 are quarterly and 8,406 annual. Their dates run 1967-2023, most 2008-2021.
+- A labelled metric for the same company, metric and period type within 10 days: 1,149 annual and
+  1,730 quarterly. With the same value: 637 and 1,074. Those are reproduced.
+- Many of the rest are instants at dates that are not period ends. Synaptics' goodwill is stated
+  at 2023-06-25, the day after its fiscal year end (2023-06-24), for example. The lane refuses
+  such facts by design, so whether they are data worth keeping needs a classification first.
+
+### 3. Legacy insider trades with no accession: 71,497
+
+**70,937 (99.2%) are reproduced** by the live lanes: a row with the same security, transaction day
+and shares. 68,044 match the owner's name too. 560 are not; 72 sit in securities the live lanes hold
+nothing for. Filing dates 2025-06-25 to 2026-11-03, the window both live lanes cover.
+
+### 4. Market caps only the legacy column holds: 12 equities
+
+All small (Waskita Karya, 082640.KS, BIRET …, the largest about $0.35 bn).
+
+## What to do
+
+1. Decide how the SEC lane learns a company's earlier CIKs, then read company facts for each and
+   prefer the current CIK where both state a period.
+2. Fix the fiscal calendar: admit a filing's comparative years before its first own annual report,
+   and match a period end within a few days rather than exactly.
+3. Classify the 38,103 orphan metrics (stray instants versus real periods) and the 560 insider
+   rows, and decide each.
+4. Re-measure every family; step 11 drops only what is shown reproduced, with the user's yes.
+
+## Done when
+
+Every family above is either reproduced by a Dagster lane (shown by a query) or kept by the user's
+decision, and step 11's drop list names only rows a lane reproduces.

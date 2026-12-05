@@ -177,6 +177,9 @@ For a table, use `pg_depend` on the table's oid for views, and grep `muffin-ui/s
   reaches them.
 - They also fix SMFG's annual revenue, which the `sec` rows hold at −¥2.30 T and −¥1.83 T.
 
+**Postponed 2026-12-05 (the user): nothing the edge wrote is dropped until a Dagster lane
+reproduces it.** See [what the edge held](2026-12-05-what-the-edge-held-that-the-dagster-lanes-do-not.md).
+
 ## What to do
 
 1. Stage 1d first, so `coverage_current` and `security_facet_status` read `security_price_span`.
