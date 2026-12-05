@@ -6798,9 +6798,21 @@ muffin-deployment#577, muffin-ingest#228 and #229. Note:
   document holds the newest thousand filings; the older pages are rewritten as filings leave it.
   Stage 1 held "an older page never changes", so filings between a stale page and the main document
   were in neither, and every re-parse retracted their quarters (Arista Q1 2022, Paylocity Q1 FY2020,
-  measured gone). 1,732 of 3,802 filers held a page SEC now lists differently. Found by a gate whose
-  baseline and branch had read raw an hour apart, which is the other lesson: **a gate over raw that
-  production is still writing must run both sides at the same moment**, or it measures the writes.
+  measured gone). 1,016 of the 1,806 filers with older pages still held a stale one after the first
+  ~350 were refreshed. Found by a gate whose baseline and branch had read raw an hour apart, which is
+  the other lesson: **a gate over raw that production is still writing must run both sides at the
+  same moment**, or it measures the writes.
+- **A LISTING'S FIELD IS NOT A PROPERTY OF WHAT IT LISTS UNTIL MEASURED ON A FRESH PAIR, AND THE
+  FIRST FIX ASSUMED IT WAS.** #228 judged a page current by SEC's `filingCount` and `filingTo`. On
+  384 pages fetched seconds after their listing, `filingTo` equalled the page's newest filing date
+  on only 227 (AMD: listed to 2018-02-21, newest filing 2018-02-20), while `filingFrom` equalled its
+  earliest on all 384. So every page read stale the moment it was fetched, and stage 2's new guard
+  held back 53 of the first 100 filers the re-read reached. The fix (muffin-ingest#230) compares the
+  count and the earliest date, and was checked against an independent test over all 1,806 filers
+  (distinct accessions against what SEC lists): no disagreement. The count alone misses 62 pages
+  holding the listed count over a shifted range. **Before comparing a stored object with a listing
+  of it, compare a freshly fetched pair field by field**: one query, and it would have caught this
+  before the roll.
 - **SEC'S `reportDate` CAN BE A DAY OFF THE FIGURES** (EOG's 2011 10-K: 12-30 against facts ending
   12-31, a Saturday), and the lane matched facts to the calendar by exact end. Keep SEC's date
   wherever any filing states a figure on it: moving to the report's own majority re-dated Tyson's

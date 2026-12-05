@@ -132,12 +132,18 @@ metrics and the 560 insider rows are classified on what is left.
   a filer's older submissions pages as filings leave the main document's newest thousand; stage 1
   never asked again for a page it held. Filings between the stale page and the main document were in
   neither, so a re-parse built a calendar without their 10-Qs and retracted those quarters: Arista's
-  Q1 2022 and Paylocity's Q1 FY2020, gone by 2026-12-05. **1,732 of 3,802 grid filers held a page
-  that disagreed with SEC's listing.** Stage 1 now asks a page again when SEC lists it differently;
-  stage 2 reads no calendar and retracts nothing for a filer whose pages do not match.
-- Both rolled 16:16 UTC. Backfill `vqoafpuu` (75 runs over `grid:sec_filer`, priority -1) re-asks
-  the 1,732 filers' main documents and stale pages, not company facts, and re-reads every filer
-  (`reparse=true`), restoring the retracted quarters from raw.
+  Q1 2022 and Paylocity's Q1 FY2020, gone by 2026-12-05. Stage 1 now asks a page again when SEC
+  lists it differently; stage 2 reads no calendar and retracts nothing for a filer whose pages do
+  not match.
+- **#228 compared the wrong field, and #230 fixed it the same afternoon.** It judged a page by its
+  count and SEC's `filingTo`, which is not the page's newest filing date: on 384 pages fetched
+  seconds after their listing, `filingTo` matched on 227 and `filingFrom` matched the earliest date
+  on all 384. So a freshly fetched page read as stale, and stage 2 held back 53 of the first 100
+  filers the re-read reached (nothing retracted, nothing restored). Backfill `vqoafpuu` was
+  cancelled at 16:32. The rule is now the count and the earliest date. Over all 1,806 grid filers
+  with older pages it agrees with an accession count (do the filer's distinct accessions add up to
+  what SEC lists?) on every filer: **1,016 held a stale page** after the first ~350 filers had been
+  refreshed. The 1,732 first written here was counted by `filingTo` and was wrong.
 
 ## Done when
 

@@ -3882,9 +3882,10 @@ names its provider** is now a guideline for every family.
                       the year before a filer's first 10-K, then every filer is re-read from raw.
                       Calendar first.
                       **2026-12-05, built:** the calendar fix (muffin-ingest#229) and a stale
-                      submissions page that was deleting quarters in production (#228: 1,732 filers;
-                      Arista Q1 2022 gone). Rolled 16:16; backfill `vqoafpuu` refreshes the pages and
-                      re-reads every filer. Next: earlier CIKs (ExxonMobil holds no live SEC row),
+                      submissions page that was deleting quarters in production (#228; Arista Q1
+                      2022 gone). Rolled 16:16. #228 read SEC's `filingTo`, which is not a page's
+                      newest date, so its backfill held back half the filers; cancelled 16:32 and
+                      fixed by #230 (count and earliest date; 1,016 filers held a stale page). Next: earlier CIKs (ExxonMobil holds no live SEC row),
                       then classify the orphan metrics and the 560 insider rows.
                 - [ ] ~~**2026-12-07, step 11:**~~ (postponed, above) the drop list now includes the legacy
                       `security.market_cap` columns and their five readers. After the drop,
