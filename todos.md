@@ -3889,7 +3889,10 @@ names its provider** is now a guideline for every family.
                       **Earlier CIKs, measured and decided (the user, 2026-12-05):** the predecessor
                       is named by its own deregistration and verified by figures (at least 20 shared
                       values before the succession, at least 30% equal; the most agreeing wins).
-                      53 of 91 successors since 2010 verify. Building it.
+                      53 of 91 successors since 2010 verify. **Built** (muffin-deployment#579,
+                      muffin-ingest#231): a read-only drive on production adopted Google for
+                      Alphabet, TWDC for Disney and Exxon Mobil Corp for ExxonMobil, rejected
+                      Norbord, and read Exxon's 2006-2025 and Disney's 2007-2019 into their history.
                 - [ ] **Later:** 25 successors the deregistration search cannot name. Note:
                       [successors the search cannot name](docs/deferred/2026-12-05-successors-the-deregistration-search-cannot-name.md). Next: earlier CIKs (ExxonMobil holds no live SEC row),
                       then classify the orphan metrics and the 560 insider rows.

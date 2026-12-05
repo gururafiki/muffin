@@ -202,6 +202,28 @@ candidate wait for a second source
   takes only periods ending before the succession that the successor does not state itself, with
   `source_code` `sec-xbrl`.
 
+## Earlier CIKs, built 2026-12-05
+
+muffin-deployment#579 (`market.sec_predecessor`, deployed 18:30) and muffin-ingest#231.
+
+- `raw_sec_succession` and `sec_predecessor` run in the filer job after `sec_filing`. A successor
+  is a filer whose `security_filing` holds an 8-K12B or 8-K12G3 filed under its own CIK before any
+  annual report under it. A non-successor asks nothing.
+- An adopted predecessor joins the CIK grid and is fetched like a filer. Its partition parses its
+  head, and the head's parse reads the predecessor's filings, labels, spans and facts filed before
+  the succession.
+- **Read-only drive on production before the merge** (the branch's assets, every write
+  intercepted):
+  - West Fraser/Norbord 3 of 102, rejected;
+  - Alphabet/Google 720 of 804, adopted;
+  - Disney/TWDC Enterprises 18 1,159 of 1,179, adopted, and 21st Century Fox 0 of 41;
+  - ExxonMobil/Exxon Mobil Corp 230 of 230, adopted.
+- **What the chains reproduce.** ExxonMobil gains annual statements for every year 2006 to 2025,
+  459 of the predecessor's filings, and revenue equal to the frozen edge `sec` rows' operating
+  revenue in 2009 to 2014, 2016, 2017 and 2018 to 2020. The 2015 figure differs (239.9 bn against
+  259.5 bn), a different revenue line chosen. Disney gains 2007 to 2019 and 342 filings, its revenue
+  equal to the edge's in every year.
+
 ## Done when
 
 Every family above is either reproduced by a Dagster lane (shown by a query) or kept by the user's
