@@ -1,6 +1,6 @@
 # What the edge held that the Dagster lanes do not
 
-Created 2026-12-05 · Found preparing Phase 5 step 11 · Status: **open; step 11 postponed until the lanes reproduce this data (the user, 2026-12-05)**
+Created 2026-12-05 · Found preparing Phase 5 step 11 · Status: **open; step 11 postponed until the lanes reproduce this data (the user, 2026-12-05). Calendar fix and stale-page fix built and rolled; earlier CIKs next**
 
 ## Why
 
@@ -55,9 +55,12 @@ refused as off the calendar.
 calendar ends FY2011 on 2011-12-30, while its facts end on 2011-12-31; the lane files nothing for
 that year. Teradyne, Ferrari, Ciena and AECOM show the same.
 
-Beyond the frozen rows: **1,597 of 44,942 fiscal years (3.6%) on SEC filers' calendars, 596
-companies, have no annual income statement in the live lane** (fiscal years 2009-06 to four months
-ago, ±10 days). The frozen rows only reveal the gaps where openbb happened to have data.
+Beyond the frozen rows, 1,597 of 44,942 fiscal years on SEC filers' calendars (596 companies) have
+no annual income statement in the live lane (fiscal years 2009-06 to four months ago, ±10 days).
+**Correction, measured the same day: the calendar defect is a small part of that.** Over every
+filer's raw, 1,217 of the 1,482 gap years the gate counts sit BEFORE the filer's first annual
+statement (268 in 2009, 182 in 2010, 151 in 2011). Those look like years before the company filed
+XBRL, which company facts cannot supply (unconfirmed). The calendar fix closes about a hundred.
 
 ### 2. Unlabelled `sec-xbrl` metrics with no statement behind them: 38,103, 2,403 companies
 
@@ -114,6 +117,27 @@ metrics and the 560 insider rows are classified on what is left.
 3. Classify the 38,103 orphan metrics (stray instants versus real periods) and the 560 insider
    rows, and decide each.
 4. Re-measure every family; step 11 drops only what is shown reproduced, with the user's yes.
+
+## Built 2026-12-05
+
+- **The calendar** (muffin-ingest#229). A period ends on SEC's `reportDate` wherever any filing
+  states a figure ending on it; otherwise where most of the report's own facts end, within 7 days. A
+  report with no facts of its own takes the end its later reports state (Ferrari 2016). A filer's
+  first report, when it is a transition, becomes the full year its later reports state (SoFi's
+  FY2020). Gated over all 3,802 filers' raw against the image's library: 137 filers change, +292
+  annual and +718 quarterly statement keys; 106 periods re-dated to the figures' end, 85 SPAC years.
+  A first version moved periods to the majority of the report's own facts and re-dated Tyson's 2010
+  (really 2010-10-02); replaced before review.
+- **A stale older submissions page deleted quarters in production** (muffin-ingest#228). SEC rewrites
+  a filer's older submissions pages as filings leave the main document's newest thousand; stage 1
+  never asked again for a page it held. Filings between the stale page and the main document were in
+  neither, so a re-parse built a calendar without their 10-Qs and retracted those quarters: Arista's
+  Q1 2022 and Paylocity's Q1 FY2020, gone by 2026-12-05. **1,732 of 3,802 grid filers held a page
+  that disagreed with SEC's listing.** Stage 1 now asks a page again when SEC lists it differently;
+  stage 2 reads no calendar and retracts nothing for a filer whose pages do not match.
+- Both rolled 16:16 UTC. Backfill `vqoafpuu` (75 runs over `grid:sec_filer`, priority -1) re-asks
+  the 1,732 filers' main documents and stale pages, not company facts, and re-reads every filer
+  (`reparse=true`), restoring the retracted quarters from raw.
 
 ## Done when
 

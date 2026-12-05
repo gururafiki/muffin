@@ -6780,6 +6780,42 @@ muffin-deployment#576, muffin-ui#146. Records: the bank note, and the two notes 
   EDINET gate harness and its analysis scripts. A harness worth running again belongs in a skill's
   `scripts/`, as `gate_reader.sh` and `mat_counters` do.
 
+### What the edge held, and a stale page that deleted quarters (2026-12-05)
+
+muffin-deployment#577, muffin-ingest#228 and #229. Note:
+`docs/deferred/2026-12-05-what-the-edge-held-that-the-dagster-lanes-do-not.md`.
+
+- **A CONTRACT'S COVERAGE CONDITION MUST BLOCK THE DROP, NOT BE LISTED BESIDE IT.** Phase 5's
+  decision 12 deleted the edge's frozen `sec` rows "once company facts cover their periods". On
+  12-04 they did not (255 periods; BlackRock 2008-2021), and the 12-07 drop stayed scheduled. The
+  user's rule since: nothing the edge wrote goes until a Dagster lane is shown to reproduce it.
+- **A FROZEN SOURCE KEEPS ITS OLD RANK, AND A RANK CHANGE DOES NOT MOVE A DERIVED METRIC.** `sec`
+  sat at 250 above Yahoo, so SMFG served openbb's −¥2.30 T "revenue". Lowering it changes
+  `security_statement_current` at once, but `derive_security_metrics` keeps an existing metric
+  unless the new row ranks at least as high, and nothing re-derives a statement that lost its key:
+  the losers must be re-queued. Measured rolled back: 11,348 values in 1,127 companies move.
+- **SEC REWRITES A FILER'S OLDER SUBMISSIONS PAGES, AND A STALE ONE DELETED QUARTERS.** The main
+  document holds the newest thousand filings; the older pages are rewritten as filings leave it.
+  Stage 1 held "an older page never changes", so filings between a stale page and the main document
+  were in neither, and every re-parse retracted their quarters (Arista Q1 2022, Paylocity Q1 FY2020,
+  measured gone). 1,732 of 3,802 filers held a page SEC now lists differently. Found by a gate whose
+  baseline and branch had read raw an hour apart, which is the other lesson: **a gate over raw that
+  production is still writing must run both sides at the same moment**, or it measures the writes.
+- **SEC'S `reportDate` CAN BE A DAY OFF THE FIGURES** (EOG's 2011 10-K: 12-30 against facts ending
+  12-31, a Saturday), and the lane matched facts to the calendar by exact end. Keep SEC's date
+  wherever any filing states a figure on it: moving to the report's own majority re-dated Tyson's
+  2010, which really ended 10-02 while its own 10-K tags 09-30.
+- **A SPAC'S CIK BEGINS WITH THE SHELL'S STUB YEAR**, held as a transition, so the operating
+  company's full year before its first 10-K (SoFi, IonQ, Rocket Lab: FY2020) was refused.
+- **A RE-REGISTERED COMPANY LOSES EVERYTHING UNDER ITS OLD CIK.** ExxonMobil's new holding company
+  (CIK 2115436, first filing an 8-K12B on 2026-07-01) has no company facts, so the live lane holds
+  no SEC statement for Exxon at all; the old CIK 34088 holds 2007-2025. 252 of 3,802 filers have
+  filed an 8-K12B. Its text names the predecessor in prose, not by CIK; SEC's name searches find it
+  among several candidates.
+- **I CALLED 1,597 MISSING YEARS A CALENDAR DEFECT BEFORE CLASSIFYING THEM.** 1,217 of them precede
+  the filer's first annual statement, mostly 2009-2011, years company facts cannot supply. Classify
+  a gap by position before naming its cause.
+
 ## Running an OpenSandbox server locally
 
 - **`docker run -d -p 8080:8080 -v /var/run/docker.sock:/var/run/docker.sock opensandbox/server:latest`.**
