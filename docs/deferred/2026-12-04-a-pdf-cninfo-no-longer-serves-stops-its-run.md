@@ -59,6 +59,12 @@ After both, only the two dead PDFs are unread. Each chunk holds ten filers with 
 days, so it is visited about one day in three (the logs show 12-01, 12-03 and 12-04). Expect both
 PDFs marked `unreachable` by about 12-14, and the check green from then.
 
+## Seen 2026-12-05
+
+The 07:35 floor (56 runs, 1,400 filers) asked both PDFs again: `report_server_error` 2 (day 2 of 3),
+`report_unasked` 0, `cninfo_segment` `not_held` 2. The check at 07:36 reads `never_read` 2,
+`behind_the_parser` 0: only the two PDFs.
+
 ## Done when
 
 No document blocks its chunk, the 59 reports are read, and the check passes or names only reports

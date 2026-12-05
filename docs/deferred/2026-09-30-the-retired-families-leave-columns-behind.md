@@ -167,6 +167,11 @@ For a table, use `pg_depend` on the table's oid for views, and grep `muffin-ui/s
   predecessor-CIK history (unconfirmed) and is a follow-up: read the old CIK's company facts in the
   SEC filer lane, as the segment lane does for Supernus and Navient. The rest are one to three
   periods each (NVX, SDRL, WALD, NE, VAL, EXE …).
+- **Confirmed 2026-12-05:** SEC's company facts for the old CIK 1364742 ("BLACKROCK FINANCE,
+  INC.") hold 10-K years 2007-2023; the new CIK 2012383 ("BlackRock, Inc.") holds 2022-2025. So
+  BlackRock's history is free at SEC, and only our lane does not read it. Several of the other 47
+  are companies that reorganised or emerged from restructuring under a new CIK (Noble, Valaris,
+  Seadrill), which suggests the same cause (not yet checked).
 - **Market caps only the legacy column holds: 12 equities**, all small (Waskita Karya, 082640.KS,
   BIRET …, the largest about $0.35 bn). They show no cap after the drop unless the company lane
   reaches them.

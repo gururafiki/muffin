@@ -60,6 +60,17 @@ sensor's wave, as designed. Still to see:
 - the first 16:10 check;
 - the Monday 12-07 registry's new filers draining by themselves.
 
+## Seen 2026-12-05
+
+- All 23,937 EDINET annual reports read at version 6: 0 never read, 0 behind the parser.
+- The first wave (23:29): 3 recent chunks at priority 0 (started within 6 minutes) and 5 history
+  chunks at -1. Those queued behind `jiknfeii` and `cptkfitl`, which share -1 and were created
+  earlier, and ran 07:58-08:00. The sensor waited on them all night and then found nothing due.
+- A history wave at -1 therefore holds the next wave, recent reports included, for as long as the
+  -1 queue is busy. Overnight that was 8.5 hours, behind the hand backfills.
+
+Still to see: the first 16:10 check, and Monday 12-07's new filers.
+
 ## Done when
 
 A Japanese filer mapped by the registry has its history read without an operator, and a stalled

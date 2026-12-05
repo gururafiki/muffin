@@ -4907,6 +4907,13 @@ Decisions (the user, 2026-11-26):
             (the user, 2026-12-04): the sensor drains a history in bounded waves, and the check runs
             daily as an ERROR.** Built in muffin-ingest#226, rolled 23:04 UTC; still to see: the
             first wave at -1, the 16:10 check, and Monday 12-07's new filers draining. Note: [note](docs/deferred/2026-12-04-a-new-filer-s-history-waits-for-an-operator.md).
+            **Check-in 2026-12-05 09:20 UTC:** all 23,937 EDINET annual reports are read at version 6
+            (0 never read, 0 behind). `jiknfeii` (15 more runs, 23:36-05:34) and `cptkfitl` (265,
+            05:34-07:58) drained overnight at -1. The new sensor's first wave (23:29) was 3 recent
+            chunks at 0, started within 6 minutes, and 5 history chunks at -1, which queued behind
+            those backfills (same priority, created earlier) and ran 07:58-08:00. The sensor waited
+            on them all night, as designed, then reported "no report is due" at 08:xx. Still to
+            see: the 16:10 check and Monday 12-07's filers.
     - [x] **Decided (the user, 2026-11-27): each company serves only its NEWEST regulator.** A
           company that left a regulator kept serving that regulator's last split as another axis
           (Advantest's 2014 SEC split beside its 2026 EDINET one). `security_segment_current`
@@ -4925,6 +4932,11 @@ Decisions (the user, 2026-11-26):
       a document's 5xx and continue, stop after 3 in a row, mark a document dead after 5xx on 3
       separate days.** Built in muffin-ingest#227, rolled 23:04 UTC. Live: the chunks behind the
       two PDFs read 27 + 30 reports, leaving only the two PDFs (day 1 of 3, marked by ~12-14).
+      **Check-in 2026-12-05:** the 07:35 floor (56 runs, 1,400 filers): `report_server_error` 2 (the
+      two PDFs, day 2), `report_unasked` 0; `cninfo_segment` `not_held` 2. The check (07:36, WARN)
+      reads `never_read` 2, `behind_the_parser` 0. DART: 1,110 annual reports never read (1,162 on
+      12-04); the floor reads ~370-390 a day and leaves 60-320 `archive_unasked`, so the check's
+      7-day mark (~12-08) may still find some.
       Note:
       [note](docs/deferred/2026-12-04-a-pdf-cninfo-no-longer-serves-stops-its-run.md).
 - [ ] 6. E: the China note stage for banks and state firms; re-fetch for the 88.
