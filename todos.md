@@ -3877,6 +3877,10 @@ names its provider** is now a guideline for every family.
                       71,497 legacy insider rows unreproduced, 12 market caps. The frozen `sec`
                       source now ranks below every live one (muffin-deployment#577). Note:
                       [what the edge held](docs/deferred/2026-12-05-what-the-edge-held-that-the-dagster-lanes-do-not.md).
+                      **Decided (the user, 2026-12-05):** earlier CIKs are detected from the 8-K12B
+                      and verified by figures; the fiscal calendar matches within 7 days and admits
+                      the year before a filer's first 10-K, then every filer is re-read from raw.
+                      Calendar first.
                 - [ ] ~~**2026-12-07, step 11:**~~ (postponed, above) the drop list now includes the legacy
                       `security.market_cap` columns and their five readers. After the drop,
                       re-read SMFG's (8316) annual revenue: its edge `sec` rows read −¥2.30 T and

@@ -88,6 +88,23 @@ nothing for. Filing dates 2025-06-25 to 2026-11-03, the window both live lanes c
 
 All small (Waskita Karya, 082640.KS, BIRET …, the largest about $0.35 bn).
 
+## Decided (the user, 2026-12-05)
+
+1. **Earlier CIKs: detect, then verify by figures.** Every filer whose submissions hold an 8-K12B
+   or 8-K12G3 is a candidate successor (252 of 3,802 grid filers on 2026-12-05, read from raw with
+   no SEC request; 17 filed in 2026). Candidate predecessors come from SEC's name search (and from
+   a predecessor's Commission File Number where the 8-K12B states it, as ExxonMobil's does:
+   001-02256). A candidate is adopted only when its company facts end where the successor's begin
+   and the overlapping years carry the same figures. Adopted links are rows in a control table; the
+   lane reads every CIK in a company's chain and prefers the current one where both state a period.
+2. **The fiscal calendar: both fixes, then re-read every filer from raw.** A fact matches a calendar
+   period within 7 days rather than by exact date, and the year before a filer's first own 10-K joins
+   the calendar when that 10-K states it as a full-year comparative. Then every SEC filer is re-parsed
+   from raw (no SEC request) and the 1,597 missing years are re-measured.
+
+Order: the calendar first (no new requests, the larger yield), then earlier CIKs, then the orphan
+metrics and the 560 insider rows are classified on what is left.
+
 ## What to do
 
 1. Decide how the SEC lane learns a company's earlier CIKs, then read company facts for each and
