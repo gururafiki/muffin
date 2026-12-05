@@ -145,6 +145,57 @@ metrics and the 560 insider rows are classified on what is left.
   what SEC lists?) on every filer: **1,016 held a stale page** after the first ~350 filers had been
   refreshed. The 1,732 first written here was counted by `filingTo` and was wrong.
 
+## Earlier CIKs: measured 2026-12-05, design awaiting the user
+
+**Who.** 252 of the 3,802 grid filers have filed an 8-K12B or 8-K12G3, the successor-issuer forms.
+132 of those had no annual report under their CIK before it, so their earlier history sits under
+another CIK. 91 of the 132 succeeded since 2010, which is when XBRL begins; for the other 41 there
+is nothing to recover. The 91 include Alphabet, Disney, BlackRock, Broadcom, Medtronic, Eaton,
+Cigna, ICE, UBS, Marvell, APA and ExxonMobil.
+
+**Where the predecessor is named.** Not in our own rows: `security_filing` names another CIK for 2
+of the 132, Navient and Real Brokerage, which were recovered from the HTML index by #194. Not in the
+8-K12B either: all 91 are filed by the successor alone, and 82 name the predecessor only by a
+defined term ("successor issuer to Old Disney"). **The predecessor's own deregistration names it by
+CIK**: SEC's full-text search (`forms=15-12B,15-12G,15-15D,25-NSE,25`, from 5 days before the
+8-K12B to 35 after, 130-260 hits) lists Google Inc. (1288776) filing on the day of Alphabet's 8-K12B,
+and Exxon Mobil Corp (34088) the day after. A hit is a candidate when its name, with suffixes
+dropped, appears in the 8-K12B's text, or its ticker matches the successor's: 66 of the 91 have one.
+
+**Verification by figures** compares the successor's company facts with the candidate's, keyed on
+(concept, unit, start, end), counting only values that end before the 8-K12B. Counting all periods
+mistook predecessors that kept filing as subsidiaries: APA and Apache read 0.60 and Dow 0.39; before
+the succession they read 0.99 and 0.88.
+
+| Agreement before the succession | Candidates |
+|---|---|
+| Wrong (an acquiree, a party to the merger, an exchange, a bank) | 0.00 to 0.07 |
+| Genuine, typical | 0.81 to 1.00: Disney 1,159/1,179, BlackRock 619/632, Medtronic 578/603, ExxonMobil 230/230 |
+| Genuine, lower | 0.32 to 0.74: Cyberonics for LivaNova 0.32 (a changed fiscal year), Pinnacle 0.40, Lionsgate 0.53, Colony for DigitalBridge 0.73, Liberty Global 0.74 |
+
+With at least 20 shared values and at least 30% equal, 53 of the 91 have a verified predecessor
+(13 have candidates and none passes; 25 have no candidate: UBS, AB InBev, Bunge, HF Sinclair, Apollo,
+Six Flags, Ferrari, TIM, Pembina, Weatherford and 15 smaller). Two have two verified: Broadcom (Broadcom
+Ltd 0.93 and its co-registrant Broadcom Cayman L.P. 0.96) and DigitalBridge (Colony Capital 0.73 and
+NorthStar Asset Management 0.44, a three-way merger). Years gained, counting any predecessor fact
+before the succession in a year the successor states nothing: ExxonMobil 18, Paramount 16 (for
+Paramount Skydance), BlackRock 15, AngloGold 14, Expro 14, NorthWestern 13, Navient 13, Disney 9.
+
+**The design proposed:**
+
+- `market.sec_predecessor (successor_cik, predecessor_cik, succession_date, k12b_accession, shared,
+  agreeing, verified, checked_at)`, written by the lane, so a rejected candidate and its numbers
+  stay visible.
+- A succession asset over `grid:sec_filer`. Stage 1 fetches, for a filer whose submissions show the
+  form before its first annual report, the 8-K12B document, the deregistration search and each
+  candidate's company facts. Stage 2 verifies and writes the table.
+- A verified predecessor joins `grid:sec_filer`. Its own stage 2 maps to no security and writes
+  nothing, and its own 8-K12B is found the same way, so a chain (Broadcom Inc ← Broadcom Ltd ←
+  Avago) is followed.
+- The successor's stage 2 reads each verified predecessor's raw company facts and submissions. It
+  takes only periods ending before the succession that the successor does not state itself, with
+  `source_code` `sec-xbrl`.
+
 ## Done when
 
 Every family above is either reproduced by a Dagster lane (shown by a query) or kept by the user's

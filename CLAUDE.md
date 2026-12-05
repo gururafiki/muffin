@@ -6820,10 +6820,15 @@ muffin-deployment#577, muffin-ingest#228 and #229. Note:
 - **A SPAC'S CIK BEGINS WITH THE SHELL'S STUB YEAR**, held as a transition, so the operating
   company's full year before its first 10-K (SoFi, IonQ, Rocket Lab: FY2020) was refused.
 - **A RE-REGISTERED COMPANY LOSES EVERYTHING UNDER ITS OLD CIK.** ExxonMobil's new holding company
-  (CIK 2115436, first filing an 8-K12B on 2026-07-01) has no company facts, so the live lane holds
-  no SEC statement for Exxon at all; the old CIK 34088 holds 2007-2025. 252 of 3,802 filers have
-  filed an 8-K12B. Its text names the predecessor in prose, not by CIK; SEC's name searches find it
-  among several candidates.
+  (CIK 2115436, first filing an 8-K12B on 2026-07-01) has filed one 10-Q and no annual report, so
+  the lane builds it no calendar and holds no SEC statement for Exxon at all; the old CIK 34088
+  holds 2006 to 2026-Q1. (Corrected 2026-12-05: I first wrote it had no company facts. It has 510,
+  and 230 of them overlap the old CIK's, all equal.) 252 of 3,802 filers have filed an 8-K12B,
+  and 132 of those had no annual report under their CIK before it. **The 8-K12B is filed by the
+  successor alone and names the predecessor only by a defined term** ("successor issuer to Old
+  Disney"). **The predecessor's own deregistration names it by CIK**: SEC's full-text search
+  (`forms=15-12B,15-12G,25-NSE,25`, a date window) lists Google Inc. (1288776) filing on the day
+  of Alphabet's 8-K12B, and Exxon Mobil Corp (34088) the day after.
 - **I CALLED 1,597 MISSING YEARS A CALENDAR DEFECT BEFORE CLASSIFYING THEM.** 1,217 of them precede
   the filer's first annual statement, mostly 2009-2011, years company facts cannot supply. Classify
   a gap by position before naming its cause.
