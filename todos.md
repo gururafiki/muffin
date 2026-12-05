@@ -3885,7 +3885,13 @@ names its provider** is now a guideline for every family.
                       submissions page that was deleting quarters in production (#228; Arista Q1
                       2022 gone). Rolled 16:16. #228 read SEC's `filingTo`, which is not a page's
                       newest date, so its backfill held back half the filers; cancelled 16:32 and
-                      fixed by #230 (count and earliest date; 1,016 filers held a stale page). Next: earlier CIKs (ExxonMobil holds no live SEC row),
+                      fixed by #230 (count and earliest date; 1,016 filers held a stale page).
+                      **Earlier CIKs, measured and decided (the user, 2026-12-05):** the predecessor
+                      is named by its own deregistration and verified by figures (at least 20 shared
+                      values before the succession, at least 30% equal; the most agreeing wins).
+                      53 of 91 successors since 2010 verify. Building it.
+                - [ ] **Later:** 25 successors the deregistration search cannot name. Note:
+                      [successors the search cannot name](docs/deferred/2026-12-05-successors-the-deregistration-search-cannot-name.md). Next: earlier CIKs (ExxonMobil holds no live SEC row),
                       then classify the orphan metrics and the 560 insider rows.
                 - [ ] ~~**2026-12-07, step 11:**~~ (postponed, above) the drop list now includes the legacy
                       `security.market_cap` columns and their five readers. After the drop,

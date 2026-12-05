@@ -145,7 +145,7 @@ metrics and the 560 insider rows are classified on what is left.
   what SEC lists?) on every filer: **1,016 held a stale page** after the first ~350 filers had been
   refreshed. The 1,732 first written here was counted by `filingTo` and was wrong.
 
-## Earlier CIKs: measured 2026-12-05, design awaiting the user
+## Earlier CIKs: measured and decided 2026-12-05
 
 **Who.** 252 of the 3,802 grid filers have filed an 8-K12B or 8-K12G3, the successor-issuer forms.
 132 of those had no annual report under their CIK before it, so their earlier history sits under
@@ -181,7 +181,13 @@ NorthStar Asset Management 0.44, a three-way merger). Years gained, counting any
 before the succession in a year the successor states nothing: ExxonMobil 18, Paramount 16 (for
 Paramount Skydance), BlackRock 15, AngloGold 14, Expro 14, NorthWestern 13, Navient 13, Disney 9.
 
-**The design proposed:**
+**Decided (the user, 2026-12-05):** verified means at least 20 shared values before the
+succession and at least 30% of them equal; where two candidates verify, the one with more equal
+values is the predecessor and the other stays in the table, verified and unused; the 25 with no
+candidate wait for a second source
+([note](2026-12-05-successors-the-deregistration-search-cannot-name.md)).
+
+**The design:**
 
 - `market.sec_predecessor (successor_cik, predecessor_cik, succession_date, k12b_accession, shared,
   agreeing, verified, checked_at)`, written by the lane, so a rejected candidate and its numbers
