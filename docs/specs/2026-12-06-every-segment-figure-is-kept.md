@@ -188,3 +188,59 @@ ranking only the unplaced rows, without the three-year bound, unranked, dropping
 ranking without `qualifiers`, the company count including qualified-only companies, and the old
 key. The first replay failed on the fixture itself (two rows sharing a key the accession is not
 part of), and every mutation then read "caught" for that reason; the clean run is read first.
+
+## As built — step 2 (2026-12-06)
+
+**muffin-ingest#237, rolled 19:59 UTC.** Every dimensioned figure of a segment metric is kept,
+with its other dimensions in `qualifiers`, at partition 0. The split itself is placed as before,
+apart from the one-kind preference.
+
+**The gate caught the first one-kind rule.** It was run over every instance raw holds (44,837
+SEC, 11,430 DART, 10 NSE), with the running library against the branch.
+- **The first rule changed 42 documents, 35 of them by replacing an EXACT mixture.** Grainger's
+  reportable segments (U.S., Canada and Other businesses, the first two resolving to countries)
+  became "U.S. and Canada" and Other. Hyster-Yale's regional segments became its business lines.
+  ConocoPhillips' became a half-percent accident (Lower 48 without Alaska).
+- **The rule as shipped:**
+  - it replaces a mixed split only when the mixture misses its total;
+  - only with a one-kind subset that states the total to a hundredth of a percent;
+  - business lines first, since they are what the axis is for and what other metrics follow
+    (Zebra's two segments carry its operating income, its four regions revenue alone).
+- **Re-gated, 4 documents move, each read by eye:**
+  - Plexus FY2019: the old split counted "Americas" twice; now its three regions, exact.
+  - Zebra Q3 2018: a mixture 0.46% off becomes its two segments, exact.
+  - Zebra's FY2014 report (2012–13): a mixture becomes its four regions, exact.
+  - NXP's FY2012 report (2010–12): one inexact mixture becomes a partial country split, in years
+    later filings restate.
+
+**muffin-deployment#581, deployed 20:14 UTC.**
+- The 14 axis rows and SEC's bank GrossProfit row.
+- `security_segment_other` per fiscal year: annual figures, and instants dated on one of the
+  company's annual period ends, within 35 months. Rendered against production, Chevron's 10-Q
+  assets had made one year four blocks, and Apple showed a fourth year.
+- SEC's parser to 21.
+- With and without the 14 rows: 91 documents move, all the 14 filers', placing 3,310 more rows and
+  losing none. Wipro's two operating-income lines keep their values and reconcile to the
+  reported-basis total.
+- Replay: 147/147 tests and 7/7 mutations. Three existing tests had assumed a SEC version, the
+  metric's only referrer, and a revenue-only fallback list.
+- `security_segment_other` reads 55 ms as anon.
+
+**What the gate counted.** The held SEC documents store 1,745,057 rows where they stored 1,095,814.
+DART's store 478,173 where they stored 34,378: Korean reports state each segment metric for the
+consolidated group and for the parent alone, on `ConsolidatedAndSeparateFinancialStatementsAxis`,
+and both are kept.
+
+## As built — step 3, under way (2026-12-06)
+
+- **The first sensor wave after the bump held `sql` at priority 0**: 58 runs at 20:30, tying with
+  `nightly_prices` in creation order. They were re-tagged −1 by hand, and muffin-ingest#240
+  (rolled 20:46) makes every above-the-bound wave carry `FLOOR_LANE`.
+- **The raw re-read** is backfill `qvxhjpev`: 3,853 filers, `budget_bytes=0`, priority −1.
+- **Decided the same evening (the user):**
+  - DART's and NSE's histories are fetched again too: muffin-deployment#582, both parsers to 21.
+    Raw held only 14 of NSE's 6,504 instances.
+  - SEC's instance lane takes CNINFO's 5xx rule: muffin-ingest#241. Each of the first three runs
+    had stopped at its first 504, and Flowserve's `index.json` draws SEC's own 504 every time.
+- The drain is followed in
+  [every SEC filing is read again](../deferred/2026-12-06-every-sec-filing-is-read-again.md).
