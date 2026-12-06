@@ -65,6 +65,14 @@ The 07:35 floor (56 runs, 1,400 filers) asked both PDFs again: `report_server_er
 `report_unasked` 0, `cninfo_segment` `not_held` 2. The check at 07:36 reads `never_read` 2,
 `behind_the_parser` 0: only the two PDFs.
 
+## Seen 2026-12-06
+
+The 07:35 floor (50 runs, 1,227 filers) asked `12389161.PDF` (2003-08-29) a third time:
+`report_server_error` 1, and stage 2 stamped it `unreachable` at 08:01 (parser version 20, no rows).
+`544636.PDF` (2002-02-26) was not asked, because its chunk was not due; it stands at day 2 of 3. The
+check at 08:10 reads `never_read` 1, `behind_the_parser` 0. It turns green when that chunk is next
+visited.
+
 ## Done when
 
 No document blocks its chunk, the 59 reports are read, and the check passes or names only reports

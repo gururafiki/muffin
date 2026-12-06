@@ -4970,6 +4970,12 @@ Decisions (the user, 2026-11-26):
       reads `never_read` 2, `behind_the_parser` 0. DART: 1,110 annual reports never read (1,162 on
       12-04); the floor reads ~370-390 a day and leaves 60-320 `archive_unasked`, so the check's
       7-day mark (~12-08) may still find some.
+      **Check-in 2026-12-06:** the 07:35 floor (50 runs, 1,227 filers) asked `12389161.PDF` (2003)
+      a third day: `report_server_error` 1, stage 2 `unreachable` 1, stamped 08:01. The check
+      (08:10, WARN) reads `never_read` 1, `behind_the_parser` 0: only `544636.PDF` (2002), on day 2
+      of 3, whose chunk was not due today. Expect it marked at its chunk's next visit and the check
+      green. DART: 802 annual reports never read, all written 12-01, so the 7-day mark falls on
+      12-08; the floor stamps 350-400 a day (12-02..12-05), so they should drain before it.
       Note:
       [note](docs/deferred/2026-12-04-a-pdf-cninfo-no-longer-serves-stops-its-run.md).
 - [ ] 6. E: the China note stage for banks and state firms; re-fetch for the 88.
