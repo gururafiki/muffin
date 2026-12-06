@@ -260,6 +260,20 @@ holds no 10-Q before the synthetic succession, so the chained calendar never tur
 Giving the predecessor two 10-Qs makes the shipped code lose three quarter rows. That is the case
 the loss check reported, and the fixture never built it.
 
+### Live, 2026-12-06
+
+muffin-ingest#233 rolled at 08:36. Backfill `dzddtgqc` re-parsed the 51 predecessor keys at stage
+2, in 2 runs that succeeded by 10:17:
+- `chain_rows` 4,663, of which `chain_row_held_by_successor` 809 and `chain_row_off_calendar` 20
+  (Biglari's, as measured);
+- `statement_changed` 373;
+- `statement_retracted` 57. These are the rows the bad parse added that #233 does not produce
+  (5,574 against 5,517), not a loss.
+
+Then, read-only against production: every statement each of the 52 successors produces with no
+chain is held, 5,764 of 5,764. So nothing the successor states alone is missing, and that covers
+the 57 lost on 12-05.
+
 ## Done when
 
 Every family above is either reproduced by a Dagster lane (shown by a query) or kept by the user's

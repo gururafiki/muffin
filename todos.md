@@ -3896,9 +3896,15 @@ names its provider** is now a guideline for every family.
                       **2026-12-05 23:36, the first live parse of the 52 chains retracted 57
                       statements in six successors** (one calendar from both companies' reports).
                       Fixed in muffin-ingest#233: the successor is built alone and the chain only
-                      adds; 0 lost, 5,517 gained over all 52, measured read-only. **Roll it after
-                      the price night (not 00:00-02:30), then re-parse the 52 heads and re-check
-                      that none of the 57 is missing.**
+                      adds; 0 lost, 5,517 gained over all 52, measured read-only.
+                      **2026-12-06, live:** rolled 08:36 (one DART run killed, re-executed); backfill
+                      `dzddtgqc` re-parsed the 51 predecessor keys at stage 2 (2 runs, SUCCESS by
+                      10:17): `chain_rows` 4,663, `chain_row_held_by_successor` 809,
+                      `chain_row_off_calendar` 20 (Biglari, as measured), `statement_changed` 373,
+                      `statement_retracted` 57 (the bad parse's 5,574 additions less #233's 5,517).
+                      Checked against production afterwards: each of the 52 successors' own
+                      statements, parsed with no chain, is held (5,764 of 5,764, 0 missing), so none
+                      of the 57 lost on 12-05 is still gone.
                 - [ ] **Later:** 25 successors the deregistration search cannot name. Note:
                       [successors the search cannot name](docs/deferred/2026-12-05-successors-the-deregistration-search-cannot-name.md). Next: earlier CIKs (ExxonMobil holds no live SEC row),
                       then classify the orphan metrics and the 560 insider rows.
