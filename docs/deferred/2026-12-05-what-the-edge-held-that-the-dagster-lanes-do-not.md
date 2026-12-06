@@ -224,6 +224,42 @@ muffin-deployment#579 (`market.sec_predecessor`, deployed 18:30) and muffin-inge
   259.5 bn), a different revenue line chosen. Disney gains 2007 to 2019 and 342 filings, its revenue
   equal to the edge's in every year.
 
+### The first live parse took 57 statements away, and the fix (muffin-ingest#233)
+
+The backfill of the 52 adopted chains (`imnhizsb`, 2026-12-05 23:36 UTC) gained 5,574 statements
+and **retracted 57 in six successors**. That breaks the rule this note exists for, so the cause was
+found before anything else was decided:
+- **Nutrien, Biglari, Sohu, Finance of America, Noble, Paramount Skydance** were affected. One
+  calendar was built from both companies' reports, and the predecessor's reports changed the
+  successor's own years.
+- **Sohu's** predecessor filed 10-Qs, so its 20-F years lost the quarters and halves computed for a
+  filer with no 10-Q.
+- **Paramount Skydance's** first report, a stub, stopped being its first and became a transition,
+  which hosts no quarter.
+
+The fix builds the successor's calendar and statements alone, exactly as before it had a
+predecessor. The chain only adds:
+- the predecessor's whole years before the successor's first period;
+- its quarters in the successor's years before the succession, where the successor's calendar has
+  none of that label (Alphabet's first 10-Q was Q3 2015, so Google's Q1/Q2 2015 had no period);
+- its rows only where the merged calendar can label them, and no own row of the same statement and
+  type lies within 20 days.
+
+Measured over production's raw, read-only, all 52 chains:
+- **0 lost**;
+- 5,517 gained, every one with a period to label it;
+- no calendar key or canonical-label conflict.
+
+**20 rows are not added, all Biglari's.** Its own calendar holds a 2014 calendar year and no 2015,
+so the predecessor's 2014–2015 periods have nowhere to sit. The chain parse had written them, so
+the re-parse retracts them.
+
+**A CHAIN MUST ONLY ADD, AND THE TEST HAS TO MAKE THE TWO CALENDARS DISAGREE.** The project test
+that covers the merge (#231's) passed with the defect in place, because the trimmed AAPL fixture
+holds no 10-Q before the synthetic succession, so the chained calendar never turned quarterly.
+Giving the predecessor two 10-Qs makes the shipped code lose three quarter rows. That is the case
+the loss check reported, and the fixture never built it.
+
 ## Done when
 
 Every family above is either reproduced by a Dagster lane (shown by a query) or kept by the user's

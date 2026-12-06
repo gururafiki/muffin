@@ -6849,6 +6849,21 @@ muffin-deployment#577, muffin-ingest#228 and #229. Note:
 - **I CALLED 1,597 MISSING YEARS A CALENDAR DEFECT BEFORE CLASSIFYING THEM.** 1,217 of them precede
   the filer's first annual statement, mostly 2009-2011, years company facts cannot supply. Classify
   a gap by position before naming its cause.
+- **A HISTORY ADDED TO A COMPANY MUST ONLY ADD. MERGING ITS INPUTS TOOK 57 STATEMENTS AWAY.**
+  #231 built one calendar from a successor's and its predecessor's reports, and the first live parse
+  retracted 57 statements in six successors:
+  - Sohu's predecessor filed 10-Qs, which made its 20-F years quarterly, so their computed halves
+    went;
+  - Paramount Skydance's first report stopped being its first and became a transition.
+
+  muffin-ingest#233 builds the successor alone and adds the predecessor's whole years before it,
+  its quarters where the successor has none, and its rows only where a period labels them:
+  0 lost, 5,517 gained over all 52 chains. Two rules:
+  - **Measure a history merge as with-versus-without per company, keyed on the row, before it goes
+    live.** The count of rows gained says nothing about rows lost.
+  - **The project test passed with the defect in place**: the trimmed AAPL fixture holds no 10-Q
+    before the synthetic succession, so the two calendars never disagreed. The fixture has to build
+    the case the loss check names.
 
 ## Running an OpenSandbox server locally
 

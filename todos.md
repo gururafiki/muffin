@@ -3893,6 +3893,12 @@ names its provider** is now a guideline for every family.
                       muffin-ingest#231): a read-only drive on production adopted Google for
                       Alphabet, TWDC for Disney and Exxon Mobil Corp for ExxonMobil, rejected
                       Norbord, and read Exxon's 2006-2025 and Disney's 2007-2019 into their history.
+                      **2026-12-05 23:36, the first live parse of the 52 chains retracted 57
+                      statements in six successors** (one calendar from both companies' reports).
+                      Fixed in muffin-ingest#233: the successor is built alone and the chain only
+                      adds; 0 lost, 5,517 gained over all 52, measured read-only. **Roll it after
+                      the price night (not 00:00-02:30), then re-parse the 52 heads and re-check
+                      that none of the 57 is missing.**
                 - [ ] **Later:** 25 successors the deregistration search cannot name. Note:
                       [successors the search cannot name](docs/deferred/2026-12-05-successors-the-deregistration-search-cannot-name.md). Next: earlier CIKs (ExxonMobil holds no live SEC row),
                       then classify the orphan metrics and the 560 insider rows.
