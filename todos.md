@@ -4857,7 +4857,7 @@ Decisions (the user, 2026-11-26):
   - [x] The tagged-against-stored guard (option B)
         ([note](docs/deferred/2026-11-29-edinet-tags-its-business-segments.md)).
         **2026-12-06, built and live:** muffin-ingest#234 (rolled 10:42) and #235 (partition 1
-        only). `tagged_business_splits_agree` covers a seventh of the filers a day in
+        only, rolled 10:53). `tagged_business_splits_agree` covers a seventh of the filers a day in
         `edinet_read_check`, fails above 10% disputed, and names each report. Baseline over every
         newest report: 82 of 1,660 disputed (4.9%). Live: 247 compared, 12 disputed, 34 s, passed.
   - [ ] 2026-12-06: **the reports the guard disputes**: 44 serve nothing for the tagged year, 26
