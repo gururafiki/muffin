@@ -57,10 +57,10 @@ Expand only; today's meaning is kept for every existing reader.
 
 - `security_segment.qualifiers text not null default ''`: the figure's dimensions beyond its axis
   and parent, as sorted `axis=member` pairs joined by `;`. `''` is today's row.
-- The primary key gains `qualifiers` as its last column. The new unique index is built
-  `concurrently` in its own migration, then the constraint is swapped with
-  `add constraint … primary key using index` (a catalogue change once every column is NOT NULL,
-  as `security_statement`'s provider key was on 2026-10-25).
+- The primary key gains `qualifiers` as its last column. The new unique index is built in its own
+  migration (a SHARE lock: writes wait, reads do not; 15.4 s measured), then the constraint is
+  swapped with `add constraint … primary key using index` (a catalogue change once every column is
+  NOT NULL, as `security_statement`'s provider key was on 2026-10-25).
 - **Every served reader filters `qualifiers = ''`**:
   - `security_segment_latest`, `_current`, `_detail` and `_spine`;
   - `derive_segment_classification`, coverage, the reconcile guard, and the Grafana segment panels.
@@ -148,3 +148,43 @@ basis), Toyota (intersegment), TE (end markets) and Apple (a company with few su
 4. UI: the table, rendered against live data.
 5. Notes readers next: EDINET, ESEF and CNINFO's unplaced tables.
 6. Docs, skills, memory.
+
+## As built — step 1 (2026-12-06)
+
+**The key swap needed the live writer to change first.** `on conflict (seven columns)` matches no
+index once the key has eight, so the writer then running would have failed on every segment write
+between the deploy and the next roll. muffin-ingest#236 makes `writers.upsert` accept
+`constraint=` and the segment writer name `security_segment_pkey`, which matches before and after.
+Rolled 13:12 UTC, before the deploy. Order: #236 roll → schema deploy → library roll → axis rows.
+
+**muffin-deployment, three files:**
+- `…130000`: the column (0.38 s), the check `security_segment_qualified_is_never_placed`
+  (`qualifiers = '' or (partition_id = 0 and reconciled_to is null)`, `not valid`), and
+  `segment_total_concept.sic_from`/`sic_to`. The check makes every reader of `partition_id = 1`,
+  and of `reconciled_to`, free of qualified rows by construction, so only the readers of every
+  partition need a filter.
+- `…130100`: the eight-column unique index (15.4 s under SHARE), the check validated (4.0 s), and
+  `analyze` of the new column. Without statistics the planner estimates `qualifiers = ''` at 0.5%
+  of rows rather than 100%, which is how a filter once flipped `price_series`' plan.
+- `…130200`: the swap; `security_segment_latest` filtered INSIDE its ranking (every served view
+  reads it); `sample_universe`'s company count and the Grafana panel "Companies with a business-line
+  breakdown" keep their meaning; the new `security_segment_other`.
+
+**`security_segment_other`** ranks the filing over every row of the period, placed or not, and
+only then drops the placed ones. Ranking only the unplaced rows would surface an older filing's
+unplaced member for a period a newer filing restated, beside the split that replaced it. It also
+shows the alternative splits at partition 2+ (44,175 rows), which no page serves. Measured on
+production with a stand-in column, rolled back: 1–12 ms per security through
+`security_segment_lookup_idx`; Apple 8 rows, Toyota 7, Santander 12, TE 12 before any back-fill.
+
+**The 14 axis rows and the scoped GrossProfit row wait for the library.** The live library reads
+`segment_axis` whole and `segment_total_concept` without the SIC scope, so shipping the rows first
+would apply them unscoped and ungated. They ship after the library rolls, once the gate has read
+them.
+
+**Guard:** `tests/a-qualified-segment-figure-is-kept-and-never-served.sql`. Ten mutations, each
+caught for its own reason: latest unfiltered, filtered after ranking, the check dropped, `_other`
+ranking only the unplaced rows, without the three-year bound, unranked, dropping partition 2+,
+ranking without `qualifiers`, the company count including qualified-only companies, and the old
+key. The first replay failed on the fixture itself (two rows sharing a key the accession is not
+part of), and every mutation then read "caught" for that reason; the clean run is read first.

@@ -4866,6 +4866,10 @@ Decisions (the user, 2026-11-26):
         show them in a collapsed table under Business lines, XBRL lanes first.
         [Spec](docs/specs/2026-12-06-every-segment-figure-is-kept.md).
         [Note](docs/deferred/2026-12-06-filer-defined-segment-axes.md).
+        **2026-12-06, step 1:** muffin-ingest#236 rolled 13:12 (the writer names its key
+        constraint, so the key swap cannot break it); the schema change (column, eight-column key,
+        served views filtered, `security_segment_other`) is in a muffin-deployment PR. Next: the
+        library, then the 14 axis rows and the scoped GrossProfit row.
   - [x] The tagged-against-stored guard (option B)
         ([note](docs/deferred/2026-11-29-edinet-tags-its-business-segments.md)).
         **2026-12-06, built and live:** muffin-ingest#234 (rolled 10:42) and #235 (partition 1
