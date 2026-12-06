@@ -4861,7 +4861,10 @@ Decisions (the user, 2026-11-26):
         SAP, Pearson, Braskem, BAT, Wipro, Hexcel, BD, TE, HII, Wheaton, Energy Fuels, Osisko,
         BeOne) on the reported basis; and nothing is dropped: every figure that may be relevant is
         stored and shown, even when it does not add up** (the six external/intersegment filers and
-        Santander's countries included). Storage and display being designed next.
+        Santander's countries included). **Decided the same day:** widen `security_segment`
+        with the figure's other dimensions, keep every dimensioned figure of a segment metric,
+        show them in a collapsed table under Business lines, XBRL lanes first.
+        [Spec](docs/specs/2026-12-06-every-segment-figure-is-kept.md).
         [Note](docs/deferred/2026-12-06-filer-defined-segment-axes.md).
   - [x] The tagged-against-stored guard (option B)
         ([note](docs/deferred/2026-11-29-edinet-tags-its-business-segments.md)).
