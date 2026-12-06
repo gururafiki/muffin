@@ -4854,6 +4854,13 @@ Decisions (the user, 2026-11-26):
         user, 2026-12-06): 893 pages had segments and flow from different years.
   - [ ] Santander's SEC `GrossProfit` as `total_income`, scoped to banks
         ([bank note](docs/deferred/2026-11-28-a-bank-s-segment-split-is-its-total-income.md)).
+        **2026-12-06, measured:** no other SEC bank gains a split from GrossProfit, and Santander
+        needs its own axis row and a partition preference. The user asked whether it generalises;
+        it does, as a family: 60 filers (66 axes) are blocked by a filer-defined axis. **Decided
+        (the user, 2026-12-06): curate the family axis by axis.** Proposal awaiting review:
+        adopt 14 (Santander, SAP, Pearson, Braskem, BAT, Wipro, Hexcel, BD, TE, HII, Wheaton,
+        Energy Fuels, Osisko, BeOne), leave the six external/intersegment axes blocked, skip 47.
+        [Note](docs/deferred/2026-12-06-filer-defined-segment-axes.md).
   - [x] The tagged-against-stored guard (option B)
         ([note](docs/deferred/2026-11-29-edinet-tags-its-business-segments.md)).
         **2026-12-06, built and live:** muffin-ingest#234 (rolled 10:42) and #235 (partition 1
