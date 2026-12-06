@@ -84,6 +84,13 @@ Every report production held on 2026-11-28 (2,366 since FY2022), by what its not
     company read `Hyresintäkter 2 890 2 597 - - …`, where a space is both the thousands separator
     and the cell break, so the figures are ambiguous;
   - `div` layouts with no positions (Smiths Group, a Norwegian group).
+  - **`div` layouts whose positions are CSS classes**, the pdf2htmlEX form (`<div class="t_4 m0_4
+    h4_4 …">`), where the stylesheet giving each class its position is not inside the text block.
+    Found 2026-12-06: **Lagercrantz's FY2026 report** (year to 2026-03-31) is filed this way. So
+    are its FY2023 and FY2024 reports, and the reader places nothing from any of them. Its page
+    therefore serves FY2025's five divisions beside financials for FY2026. The block alone cannot
+    say where a cell sits; it would need the report's stylesheet, which the xBRL-JSON does not
+    carry.
 - A first count read this as 876 positioned blocks. That counted every block with no `<table>`,
   not every positioned one.
 

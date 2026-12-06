@@ -1,7 +1,7 @@
 # Europe's lane after it was enabled
 
 Created 2026-11-28 · Planned in [the Phase 6c spec](../specs/2026-11-26-more-segment-sources.md),
-step 7 · Status: **open** (first scheduled tick on 2026-11-29)
+step 7 · Status: **closed 2026-12-06**
 
 ## Why
 
@@ -39,6 +39,28 @@ run yet. A lane is proven by its first scheduled runs, not by its backfills.
    segments only.
 4. Delete or demote Halma's 2022 zero split if a later read does not retract it.
 5. Re-measure the yield after Japan is read, and record both rows.
+
+## Checked 2026-12-06
+
+1. **The floor fetches only what is new.** It has run every day since 11-29: 24-30 runs a day,
+   all SUCCESS. On 11-29 every one of its 600 filers' lists was fresh, and nothing was fetched. On
+   11-30 it fetched 5 lists and their 64 reports; all 5 were filers never listed before, added by
+   that morning's registry. It has fetched nothing since. **Do not sum a run's counters over its
+   materializations**: Dagster attaches a run's metadata to every partition it materialized, so a
+   first sum read 19 lists fetched on 11-30 where raw holds 5.
+2. **The registry's first run** (11-30 07:55): 984 securities, 910 mapped to 863 filers, 74 the
+   SEC's, 7 rows changed, 0 released.
+3. **Rendered against live data** (local export of muffin-ui `c4efe3e`, `/supabase` proxied):
+   - Lagercrantz shows its five divisions for FY2025 as segments only, with no geography.
+   - Novo Nordisk is served its SEC 20-F split, not ESEF's, because the registry skips SEC
+     filers. It shows its two segments with margins and its regions on a second tab.
+   - The only console errors are the harness's unproxied `/api/threads/search`.
+   - **Lagercrantz's FY2026 report places nothing.** Its note is a `div` layout positioned by CSS
+     classes, so the page pairs FY2025's divisions with FY2026 financials. This is recorded in
+     [the reader note](2026-11-28-what-europe-s-segment-note-reader-cannot-read-yet.md).
+4. **Halma's 2022 zero split is gone.** Halma holds no ESEF segment row before 2023.
+5. **The yield after Japan** was recorded on 2026-12-04 in `todos.md`: 2,185 of 5,935 large
+   equities ($36.35 T) with no FY2023+ split.
 
 ## Done when
 

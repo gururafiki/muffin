@@ -5068,9 +5068,12 @@ Decisions (the user, 2026-11-26):
         countries) and its registry and floor schedules declared RUNNING (muffin-ingest#216, rolled
         23:06; one EDINET run killed and re-executed). The floor's first tick, 09:15 UTC on 11-29,
         dry-ran at 24 runs; every list was fetched on 11-28, so it should ask the index nothing.
-  - [ ] Check the first floor tick (11-29 09:15) asked nothing new, and render a Danish and a
+  - [x] Check the first floor tick (11-29 09:15) asked nothing new, and render a Danish and a
         Swedish stock page against live data (Novo Nordisk, Lagercrantz):
         [the lane note](docs/deferred/2026-11-28-europe-s-lane-after-it-was-enabled.md).
+        **Closed 2026-12-06:** the floor fetched only the registry's 5 new filers (11-30) and
+        nothing since; both pages render. Lagercrantz's FY2026 note is a class-positioned `div`
+        layout the reader cannot place, recorded in the reader note.
   - [x] 2026-11-29: **yield after Europe.** Large equities (over $2 bn) with no FY2023+ revenue
         split: 2,846 ($46.0 T, after China) -> **2,501 ($37.37 T)** of 5,815. The ten ESEF countries:
         226 of 609 ($3.68 T); Japan 462 of 473 ($5.74 T) until its read.
