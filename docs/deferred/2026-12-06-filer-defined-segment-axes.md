@@ -1,7 +1,7 @@
 # Filer-defined segment axes
 
-Created 2026-12-06 · Found while measuring Santander for the bank note · Status: **proposal, for
-the user's review** (decided 2026-12-06: curate the family axis by axis, Santander included)
+Created 2026-12-06 · Found while measuring Santander for the bank note · Status: **decided 2026-12-06, not built** (curate the family axis by axis; all 14 adopted, reported
+basis; keep and show everything else)
 
 ## Why
 
@@ -84,6 +84,18 @@ business lines alone reconcile exactly. The narrow fix is a preference inside `a
 When a subset whose members are all of one kind also reconciles, prefer it over a larger mixed
 one. The kinds are `country:` and resolved geography on one side, the rest on the other. Gate it
 over every held SEC instance: a split changes only where such a subset exists.
+
+## Decided (the user, 2026-12-06)
+
+- **All 14 rows** are adopted, each re-measured in the gate.
+- **The reported basis** wherever a filer tags several: SAP actual currency, BAT reported, Hexcel by
+  customer location. Santander has only its underlying basis.
+- **Nothing is dropped.** On the straddle and on external versus intersegment revenue, the user
+  answered that every row which may carry relevant information is kept and displayed, even when it
+  does not add up and even when the reader cannot work out what it is. So the six external and
+  intersegment filers are not left blocked: both figures are stored and shown. Santander's countries
+  are shown beside its business lines, not lost to the split. How that is stored and shown is
+  being decided next, sized by a measurement of what the reader drops today.
 
 ## What to do
 

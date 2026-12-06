@@ -4857,9 +4857,11 @@ Decisions (the user, 2026-11-26):
         **2026-12-06, measured:** no other SEC bank gains a split from GrossProfit, and Santander
         needs its own axis row and a partition preference. The user asked whether it generalises;
         it does, as a family: 60 filers (66 axes) are blocked by a filer-defined axis. **Decided
-        (the user, 2026-12-06): curate the family axis by axis.** Proposal awaiting review:
-        adopt 14 (Santander, SAP, Pearson, Braskem, BAT, Wipro, Hexcel, BD, TE, HII, Wheaton,
-        Energy Fuels, Osisko, BeOne), leave the six external/intersegment axes blocked, skip 47.
+        (the user, 2026-12-06): curate the family axis by axis; all 14 rows adopted (Santander,
+        SAP, Pearson, Braskem, BAT, Wipro, Hexcel, BD, TE, HII, Wheaton, Energy Fuels, Osisko,
+        BeOne) on the reported basis; and nothing is dropped: every figure that may be relevant is
+        stored and shown, even when it does not add up** (the six external/intersegment filers and
+        Santander's countries included). Storage and display being designed next.
         [Note](docs/deferred/2026-12-06-filer-defined-segment-axes.md).
   - [x] The tagged-against-stored guard (option B)
         ([note](docs/deferred/2026-11-29-edinet-tags-its-business-segments.md)).
