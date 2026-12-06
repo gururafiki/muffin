@@ -107,9 +107,12 @@ Expand only; today's meaning is kept for every existing reader.
 
 ## Back-fill
 
-A filing gains its qualified figures only when it is read again from raw. **Open: how far back
-(asked 2026-12-06).** Re-reading what raw holds costs no request. The edge-read SEC history
-(~190,000 filings) needs a re-fetch.
+A filing gains its qualified figures only when it is read again from raw. **Decided (the user,
+2026-12-06): raw now, history paced.**
+- First, re-read everything raw holds: SEC, DART and NSE, with no request.
+- Then re-fetch the rest of SEC's history (~190,000 filings, ~380,000 requests, ~25 GB of raw)
+  as a low-priority backfill on the `sec` pool that yields to the daily waves. That is about two
+  weeks at a paced rate, with a deferred note to follow the drain.
 
 ## UI (muffin-ui)
 
