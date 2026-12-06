@@ -1,6 +1,6 @@
 # A negative line withholds a revenue split's shares
 
-Created 2026-12-04 · Found while building the bank UI (muffin-ui#146) · Status: **decided 2026-12-04 (the user): (a), draw the eliminations; not built**
+Created 2026-12-04 · Found while building the bank UI (muffin-ui#146) · Status: **built 2026-12-06 (muffin-ui#147, live 08:02 UTC)**
 
 ## Why
 
@@ -40,6 +40,32 @@ step (the eliminations) down to revenue, and the breakdown takes shares of the f
 matching `revenue_share_pct`. The rule for passing the signed sum to `shareBasis` widens from
 total income to any split whose lines reconcile to the filed total only with the negative line,
 so the two sections still agree.
+
+## Built (2026-12-06)
+
+muffin-ui#147, merged 07:52 and live at 08:02 (the deployed bundle carries the new node names).
+
+Measured first, over the 290 served revenue splits that reconcile only with a negative line:
+| Net of the negative lines, against the company's revenue | Splits |
+|---|---|
+| Equals revenue | 197 |
+| Above revenue | 28 |
+| Below revenue | 35 |
+| No revenue to compare | 19 |
+| Positive lines alone within revenue | 11 |
+
+- **`streamsInto`** gains a third case for those splits. The positive lines flow into a gross
+  node. The gross node splits into the filed negative lines (drawn as deductions) and revenue.
+  A net above revenue adds a derived "Other differences" node; a net below revenue adds the
+  existing "Not disclosed" node. Every node balances.
+- **`shareBasis`** takes the signed sum for every measure, not only total income. The caption
+  says the shares are of the total the lines reach once the negative lines are subtracted. It
+  quotes the filed total, so it matches the Sankey.
+- **A split is drawn in its own year** (the user, 2026-12-06). Rendering Enel showed FY2024
+  segments drawn into FY2025 revenue. Over every page, 893 split/flow pairs differ in year:
+  777 with the segments older, 116 newer. When the flow holds statements for the split's year,
+  it is drawn for that year. Otherwise the newest flow is drawn without the segment column, and
+  the breakdown takes revenue only from a matched year.
 
 ## Done when
 

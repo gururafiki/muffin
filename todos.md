@@ -4846,14 +4846,24 @@ Decisions (the user, 2026-11-26):
         Rendered from the branch against live data: SMFG, Resona, Apple unchanged. Confirm the
         deployed bundle
         ([bank note](docs/deferred/2026-11-28-a-bank-s-segment-split-is-its-total-income.md)).
-  - [ ] 2026-12-04, decided by the user: **draw the eliminations** for the 289 revenue splits that
+  - [x] 2026-12-04, decided by the user: **draw the eliminations** for the 289 revenue splits that
         add up only with a negative line (Sankey gross node, then a negative step to revenue;
         shares of the filed total)
         ([note](docs/deferred/2026-12-04-a-negative-line-withholds-a-revenue-split-s-shares.md)).
+        **Built 2026-12-06:** muffin-ui#147, live 08:02. The split is drawn in its own year (the
+        user, 2026-12-06): 893 pages had segments and flow from different years.
   - [ ] Santander's SEC `GrossProfit` as `total_income`, scoped to banks
         ([bank note](docs/deferred/2026-11-28-a-bank-s-segment-split-is-its-total-income.md)).
-  - [ ] The tagged-against-stored guard (option B)
+  - [x] The tagged-against-stored guard (option B)
         ([note](docs/deferred/2026-11-29-edinet-tags-its-business-segments.md)).
+        **2026-12-06, built and live:** muffin-ingest#234 (rolled 10:42) and #235 (partition 1
+        only). `tagged_business_splits_agree` covers a seventh of the filers a day in
+        `edinet_read_check`, fails above 10% disputed, and names each report. Baseline over every
+        newest report: 82 of 1,660 disputed (4.9%). Live: 247 compared, 12 disputed, 34 s, passed.
+  - [ ] 2026-12-06: **the reports the guard disputes**: 44 serve nothing for the tagged year, 26
+        serve only the prior year (Daiwa House FY2026: its table is `no_anchor`), 12 serve another
+        split. Classify, fix the reader, gate, bump EDINET's parser version.
+        [Note](docs/deferred/2026-12-06-reports-the-tagged-split-check-disputes.md).
 - [x] 3. B, one split on every listing (deployment #551, ingest #208): N-PORT issuer fill; CNINFO
       HK list and the `FILERS` fix; sibling extension plus a copy of the filer's history; SEC
       fan-out through `security_filer`.

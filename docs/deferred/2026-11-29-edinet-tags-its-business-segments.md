@@ -1,7 +1,7 @@
 # EDINET tags its business segments
 
 Created 2026-11-29 · Found during Phase 6c step 5 (Japan), while planning step 2b (banks) ·
-Status: **measured; A and B go into step 2b, C is not recommended**
+Status: **A built 2026-11-29; B built 2026-12-06; C not recommended**
 
 ## Why
 
@@ -70,10 +70,27 @@ their children; a split anchored on `ReportableSegmentsMember` leaves out the ot
 1. ~~Gate A over every held report.~~ Done, above.
 2. The bank step: the `total_income` label row, the serving views, the UI
    ([the bank note](2026-11-28-a-bank-s-segment-split-is-its-total-income.md)).
-3. Build B as a market-verify check (or an asset check on `edinet_segment`), sampled per filer, with
+3. ~~Build B as a market-verify check (or an asset check on `edinet_segment`), sampled per filer, with
    the exclusions above. Its first read lists the 1,209 report-years the tags dispute. A known case
    for it: Nissan (7201) stores no business split for FY2026, only its regions, although it reports
-   自動車 and 販売金融 (found rendering its page, 2026-12-04).
+   自動車 and 販売金融 (found rendering its page, 2026-12-04).~~ Built 2026-12-06, above.
+
+## B, built (2026-12-06)
+
+muffin-ingest#234, with #235 reading partition 1 only.
+- `tagged_business_split` reads the newest annual `RevenuesFromExternalCustomers` split on
+  `OperatingSegmentsAxis`. `ReportableSegmentsMember`, `TotalOfReportableSegmentsAndOthersMember`
+  and `ReconcilingItemsMember` are excluded by name: they were the only standard members tagged
+  beside a split in 440 newest reports.
+- `compare_business_split` matches stored and tagged lines one for one, within one 百万円 unit.
+- The check `tagged_business_splits_agree` covers a seventh of the filers a day, in the daily
+  `edinet_read_check` job. It fails as an ERROR above 10% disputed and names every disputed
+  report.
+
+Baseline over every filer's newest report: 1,660 tag a split, 82 are disputed (4.9%). Live on
+2026-12-06 at 10:45: 364 filers, 247 compared, 12 disputed, passed, 34 s. What it names:
+[reports the tagged-split check disputes](2026-12-06-reports-the-tagged-split-check-disputes.md).
+Nissan (7201) was not in that day's slice; its week comes round within seven days.
 
 ## Done when
 
