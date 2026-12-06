@@ -110,6 +110,38 @@ filing calls revenue. Under "follow the filing" that line is revenue; decide it 
 Left for this note: Santander's SEC `GrossProfit` (steps 1, 2 and 4 above, for SEC), and the
 measure in step 5.
 
+## Measured for SEC, 2026-12-06: only Santander, and it needs more than a concept
+
+Offered `GrossProfit` as a `total_income` fallback (the production reader otherwise unchanged)
+over every held instance of the 453 SEC filers with a bank SIC (6000-6299) and 150 non-bank
+controls, 9,390 filings in all:
+- **No bank filing gains a split.** In 6000-6099 (depository institutions), none. In 6100-6299,
+  none either. Some 6199 filers are not banks at all (Soluna Holdings mines cryptocurrency,
+  Forward Industries is a design firm) and tag a real gross profit by segment; they already serve
+  revenue splits, so the fallback never reaches them. Of the controls, one REIT (Hudson Pacific,
+  SIC 6500) would gain a GrossProfit split. A bank scope must therefore be 6000-6099, not
+  6000-6299.
+- **Santander gains nothing either.** Its 69 segment `GrossProfit` facts all carry its own
+  qualifier `san:SegmentItemsAxis = san:UnderlyingProfitItemsMember`, an axis the vocabulary does
+  not know, so every one is disqualified. Their total is the underlying figure, €62.39 bn: the
+  statutory €58.67 bn plus €3.72 bn of Santander Bank Polska, which is discontinued.
+- **With that axis added as a qualifier pinned to the underlying member** (tried in memory, not
+  shipped):
+  - FY2022-FY2024 place the six business lines exactly (FY2024 €62,211 m);
+  - FY2019-FY2021 place operating income only;
+  - FY2025 places a 13-member mixture: seven countries, five business lines, the corporate centre,
+    DCB Europe and the rest of the group. It sums to €62,223 m, within 0.27% of €62,390 m, and is
+    wrong. The country split and the business split share `ifrs-full:SegmentsAxis`, and the
+    partition search keeps whichever reconciling subset has the most members.
+- **That defect is not Santander's alone.** 97 served SEC revenue splits (23 companies, 17 since
+  2023) mix two or more country members with two or more others on a non-geography axis. Most
+  are genuine geographic segments that name regions too (FactSet, Edwards Lifesciences, America
+  Movil, Prudential). A few are mixtures of products and regions: Apple FY2013, NVIDIA FY2018,
+  NXP FY2012, Grainger FY2019, RF Industries FY2012.
+
+So building Santander as decided takes a partition rule for every SEC filer, not a concept row.
+Put back to the user.
+
 ## Done when
 
 Santander and MUFG render a total-income split on their stock pages, the 146 revenue-serving
