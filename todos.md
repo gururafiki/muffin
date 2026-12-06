@@ -4870,6 +4870,20 @@ Decisions (the user, 2026-11-26):
         constraint, so the key swap cannot break it); the schema change (column, eight-column key,
         served views filtered, `security_segment_other`) is in a muffin-deployment PR. Next: the
         library, then the 14 axis rows and the scoped GrossProfit row.
+        **2026-12-06, step 2:** muffin-ingest#237 rolled 19:59. Its gate over every held instance
+        (44,837 SEC, 11,430 DART) caught the first one-kind rule replacing 35 EXACT mixtures
+        (Grainger's U.S./Canada/Other, Hyster-Yale's regions); now it fires only on a mixture that
+        misses, and only for an exact one-kind subset, business lines first: 4 documents move,
+        each read by eye. muffin-deployment#581 (14 axis rows, the scoped GrossProfit, "More from
+        the filing" per fiscal year, SEC parser 21) is deploying; it moved 91 documents, all the
+        14 filers', +3,310 placed rows, none lost.
+        [Drain note](docs/deferred/2026-12-06-every-sec-filing-is-read-again.md).
+  - [ ] 2026-12-06: **SEC's segment history read again** (raw now, history paced). **Decided
+        the same evening:** DART's and NSE's histories are fetched again too (both parsers to
+        21), and SEC's instance lane takes CNINFO's 5xx rule (skip a document's 5xx, stop after
+        three in a row, unreachable after three days). #237 rolled 19:59, #581 deployed, #240
+        (history waves at −1) rolled 20:46; raw re-read backfill `qvxhjpev` launched.
+        [Note](docs/deferred/2026-12-06-every-sec-filing-is-read-again.md).
   - [x] The tagged-against-stored guard (option B)
         ([note](docs/deferred/2026-11-29-edinet-tags-its-business-segments.md)).
         **2026-12-06, built and live:** muffin-ingest#234 (rolled 10:42) and #235 (partition 1

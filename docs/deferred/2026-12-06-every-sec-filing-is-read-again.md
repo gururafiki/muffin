@@ -1,0 +1,68 @@
+# Every SEC filing is read again
+
+Created 2026-12-06 · Step 3 of [every segment figure is kept](../specs/2026-12-06-every-segment-figure-is-kept.md) · Status: **raw re-read launched (backfill `qvxhjpev`); history drain open; DART and NSE decided 2026-12-06**
+
+## Why
+
+muffin-ingest#237 keeps every dimensioned figure of a segment metric (the user's rule, 2026-12-06), and
+muffin-deployment#581 adds the 14 filer axes and the bank GrossProfit row. A filing gains them only
+when it is read again, so #581 moved SEC's parser from 20 to 21: every SEC accounts filing is due.
+
+Decided (the user, 2026-12-06): **raw now, history paced.**
+- Raw holds 44,837 SEC instances. They are re-read at once, with no request.
+- The rest of SEC's history, ~190,000 filings read by the edge or before raw kept instances, is
+  fetched again as a low-priority backfill: ~380,000 requests and ~25 GB of raw.
+
+## What to do
+
+1. **The raw re-read.** A backfill of `raw_sec_instance` + `sec_segment` over `grid:sec_filer` with
+   `raw_sec_instance.budget_bytes=0`. Stage 1 asks nothing: the first filing it does not hold already
+   spends the budget. Stage 2 reads every held filing that is due. Priority −1, so scheduled runs go
+   first. About 75 runs of 50 filers.
+2. **The history, in passes.** The same backfill with the default budget (400 MB a run, ~235
+   instances at the 1.7 MB median), still at priority −1 on the `sec` pool. One pass over the grid
+   fetches ~17,000 filings, so ~11 passes, about two weeks of pool time. Launch the next pass when
+   the last one ends. Read each pass's counters: `instance_answered` plus the refusals should sum to
+   `named`.
+3. **Below 2,000 due, stop launching.** `sec_instances_due` then drains the rest itself, since it
+   serves every due filer once the queue is under `MAX_DUE_PER_TICK`. Above that, it asks only
+   filers with a filing from the last 14 days, so the daily filings are never held up.
+
+## Watch while it drains
+
+- **Disk:** `/mnt/data` had 89 GB free on 2026-12-06. The drain adds ~25 GB of raw.
+- **Table size:** in the gate, the held SEC documents stored 1,745,057 rows where they had stored
+  1,095,814 (+59%). Across SEC's whole history that is roughly another 2–3 million rows on a 2.76 M
+  row, 1.2 GB table.
+- **`refresh_segment_spine` and `muffin-coverage`** read that table and sit near their pg_cron
+  bounds (`market.cron_job_headroom()`). Re-measure after each pass.
+- **DART grows the most.** Its 11,430 held reports went from 34,378 rows to 478,173. Korean reports
+  state each segment metric twice, for the consolidated group and for the parent alone, on
+  `ConsolidatedAndSeparateFinancialStatementsAxis`, and both are kept. DART's re-read waits on the
+  decision below.
+
+## Decided the same evening (the user, 2026-12-06)
+
+- **DART and NSE histories are fetched again too.** Raw holds 11,432 of DART's 18,752 reports and
+  only 14 of NSE's 6,504 instances: the edge function read nearly all of India. Both parsers go to
+  21, so their monthly floor visits re-read what raw holds and fetch the rest. DART: ~6,900 reports,
+  ~1.3 GB (the drain measured ~2,000 a day). NSE: ~6,490 instances at 1 s a request.
+- **SEC's instance lane takes CNINFO's rule for a document's 5xx** (decided for CNINFO on 12-04,
+  [note](2026-12-04-a-pdf-cninfo-no-longer-serves-stops-its-run.md)). Since the bump, each of the
+  first three runs stopped at its first 504, after 22 to 113 fetches. Two of the three documents
+  answered when asked again. Flowserve's `index.json` for 0000030625-20-000100 gets SEC's own 504
+  from its Akamai edge every time, so its chunk would stop there on every visit. Now:
+  - stage 1 keeps going past one document's 5xx and stops after three server errors in a row;
+  - any 403 or 429 still stops the run;
+  - a filing that answered 5xx on three separate days is stamped unreachable.
+
+## Also found the same evening
+
+- **The first sensor wave after the bump held `sql` at priority 0**: 58 runs created at 20:30,
+  tying with `nightly_prices` in creation order. The queued runs were moved to −1 by hand, and
+  muffin-ingest#240 (rolled 20:46) makes every above-the-bound wave carry `FLOOR_LANE`.
+
+## Done when
+
+`sec_segments.due_by_filer` returns no filing behind version 21, and the reconcile guard is green
+on SEC's sample.
