@@ -24,3 +24,10 @@ waits for a second candidate source.
 3. Feed any new candidates to the same verification by figures; nothing is adopted without it.
 
 **Done when** every one of the 25 either has a verified predecessor or a recorded reason it has none.
+
+**A second gap, found 2026-12-06: a predecessor's own predecessor is never looked for.** The
+succession check runs over securities whose CIK is a successor, and an adopted predecessor holds no
+security of its own. So a chain stops at depth one. Broadcom Ltd (1649338), adopted for Broadcom
+Inc., itself succeeded Avago Technologies in 2016. `CHAINS_SQL` already reads deeper chains; only
+the detection is missing. To close it, run `SUCCESSORS_SQL` over adopted predecessors' CIKs as
+well (their filings are written under the head's securities), then measure how many verify.
