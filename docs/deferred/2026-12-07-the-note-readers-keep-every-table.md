@@ -1,6 +1,6 @@
 # The note readers keep every table
 
-Created 2026-12-07 · Step 5 of [every segment figure is kept](../specs/2026-12-06-every-segment-figure-is-kept.md) · Status: **decided; the reader gaps are being measured**
+Created 2026-12-07 · Step 5 of [every segment figure is kept](../specs/2026-12-06-every-segment-figure-is-kept.md) · Status: **decided; the reader gaps are fixed on a branch (muffin-ingest `note-reader-gaps`) and being gated; the as-printed storage is being built**
 
 ## Why
 
@@ -39,6 +39,9 @@ read.
 - **The reader gaps are fixed first**, measured across every held report and gated, so a table that
   is really a split becomes one rather than a printed table.
 
+**And the same afternoon:** every table is stored, and the stock page shows as printed only the
+tables whose figures are not already on it as a split or in "More from the filing".
+
 ## What to do
 
 1. **Measure the gaps:** each filer's newest held report, every dropped table that has a segment
@@ -59,3 +62,36 @@ read.
 
 No table in a held segment note is dropped silently: each is read as a split, stored as figures, or
 stored as printed. The stock page shows all three.
+
+## Reader gaps, measured 2026-12-07
+
+A probe over each filer's newest held report classified every dropped table holding four or more
+numbers:
+
+| Cause | EDINET tables (filers) | ESEF tables (filers) |
+|---|---|---|
+| Skipped on purpose (customers, goodwill, reconciliations) | 4,249 (1,404) | 108 (83) |
+| A cell equals some tagged figure | 376 (199) | 1,666 (515) |
+| No unit line | 201 (71) | 0 |
+| Nothing the reader knows | 447 (255) | 268 (162) |
+| A metric it knows, no tagged total | 85 (52) | 38 (28) |
+| Restates a split already read | 59 (52) | 157 (100) |
+
+"A cell equals some tagged figure" is an upper bound: many cells match an unrelated tag by
+coincidence. Three rules came out of reading the tables:
+- **A unit in the header** (EDINET): `(百万円)` in each column's name (Sumitomo Corporation), or a
+  row of `百万円` under the segments (Japan Tobacco, ANA). A cell that is only a unit names no
+  column.
+- **A total found by its tag** (ESEF): Orkla sets its segments, a subtotal, other columns and the
+  group, headed only `Orkla`. The last member, when it is the largest and equals the tag of the
+  line's own metric, is the total. It is tried only after every table has been read the ordinary
+  way, because read in document order Veidekke's messy cross-tab took the year's geography from its
+  clean country split.
+
+Gate over each filer's newest held report:
+- EDINET: 53 gained, 20 changed (additions, and one misread corrected), none lost;
+- ESEF: 5 gained (Orkla, Volvo, Carlsberg, Kalmar, Terveystalo), 3 changed (additions), none lost.
+
+Left for the vocabulary (a control-table change, measured separately): Norwegian, Swedish and
+Finnish totals and eliminations (`konsern`, `elimineringer`, `yhteensä`). Without them EQT's and
+Peab's reconciling items read as lines of the split, and a subtotal reads as a one-member split.
