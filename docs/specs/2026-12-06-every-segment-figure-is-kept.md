@@ -244,3 +244,27 @@ and both are kept.
     had stopped at its first 504, and Flowserve's `index.json` draws SEC's own 504 every time.
 - The drain is followed in
   [every SEC filing is read again](../deferred/2026-12-06-every-sec-filing-is-read-again.md).
+
+## As built — step 4 (2026-12-07)
+
+muffin-ui#148 (merged as 6c288c6, live 12:26 UTC). The rule lives in a pure module, `segment-other.ts`, which groups
+figures by fiscal year and dimension and never totals them. `scripts/segment-other-check.ts` drives
+it offline. The section is collapsed and renders nothing when a company has no such figures.
+
+Rendered against live data before the merge:
+
+| Company | Figures | What the table holds |
+|---|---|---|
+| Santander | 292 | the split stays its six business lines; under it, countries, legal entities, currencies, goodwill by cash-generating unit, liquidity-risk and collateral breakdowns |
+| Toyota | 70 | each segment's intersegment revenue, the elimination, external revenue by country and by customer location, unallocated assets |
+| TE | 24 | the end markets are the split; the regions show as another split the filing states, beside the Richards Manufacturing acquisition and two scenario adjustments |
+| Apple | 15 | corporate non-segment figures, and the Product subtotal of the split's own lines |
+
+- **The render found one defect, fixed in the same PR.** `us-gaap:CorporateNonSegmentMember`, which
+  most US filers state, read "Corporate Non", because `memberLabel` strips a trailing `Segment`. It
+  now keeps it after `Non`. The added check fails when the fix is reverted.
+- **Left as it is:** a member code with an uppercase run (`IFRSUncollateralized` in Santander's
+  qualifiers) stays joined. `dimensionLabel` splits such runs; `memberLabel` cannot, because that
+  rule turns `IPhone` into "I Phone".
+- **Santander's table is long** (292 figures over its three years). That follows the user's rule
+  that every relevant figure is shown, and the table stays collapsed until opened.

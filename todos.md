@@ -4878,6 +4878,10 @@ Decisions (the user, 2026-11-26):
         the filing" per fiscal year, SEC parser 21) is deploying; it moved 91 documents, all the
         14 filers', +3,310 placed rows, none lost.
         [Drain note](docs/deferred/2026-12-06-every-sec-filing-is-read-again.md).
+        **2026-12-07, step 4:** muffin-ui#148 live 12:26 (6c288c6): "More from the filing", rendered
+        against live data for Santander (292 figures), Toyota (70), TE (24) and Apple (15). The
+        render found "Corporate Non" for `us-gaap:CorporateNonSegmentMember`; fixed in the same
+        PR. Next: step 5, the note readers (EDINET, ESEF, CNINFO's unplaced tables).
   - [ ] 2026-12-06: **SEC's segment history read again** (raw now, history paced). **Decided
         the same evening:** DART's and NSE's histories are fetched again too (both parsers to
         21), and SEC's instance lane takes CNINFO's 5xx rule (skip a document's 5xx, stop after
@@ -4890,6 +4894,9 @@ Decisions (the user, 2026-11-26):
         - 98,477 SEC filings remain; history pass 1 is `oqsiebnu`.
         - `muffin-coverage` takes 105 s of its 300 s bound, rising.
         - The table is 3.58 M rows, 1.6 GB.
+        - At 12:07, pass 1's 78 runs were queued at −1 behind the SEC wave and the DART, NSE and
+          ESEF floor runs created before them (DART's 34 alone are ~2.7 h). Expected start
+          ~16:00 UTC, ~4.5 h of runs.
         [Note](docs/deferred/2026-12-06-every-sec-filing-is-read-again.md).
   - [x] The tagged-against-stored guard (option B)
         ([note](docs/deferred/2026-11-29-edinet-tags-its-business-segments.md)).

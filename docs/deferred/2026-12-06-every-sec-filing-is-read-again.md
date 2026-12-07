@@ -87,6 +87,13 @@ Decided (the user, 2026-12-06): **raw now, history paced.**
   run fetched ~238 instances in ~3.5 min, so a pass is ~75 runs, ~4–5 h of `sec` pool time and
   ~18,000 filings. About 6 passes remain. Measure raw growth after this one before planning the
   rest.
+- **Pass 1 waits its turn.** At 12:07 its 78 runs were queued at −1 behind:
+  - the SEC wave (29 runs of ~68 s);
+  - the DART floor (34 runs of ~282 s, created 08:05 at −1, so ahead in creation order);
+  - NSE (17 of ~26 s) and ESEF (39 of ~24 s).
+
+  It should start around 16:00 UTC. Every lane holds `sql` for the whole run, so the lanes take
+  turns rather than share the pool. The 00:00 price night outranks it (0 against −1).
 
 ## Done when
 
