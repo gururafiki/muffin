@@ -1,6 +1,6 @@
 # Every SEC filing is read again
 
-Created 2026-12-06 · Step 3 of [every segment figure is kept](../specs/2026-12-06-every-segment-figure-is-kept.md) · Status: **raw re-read launched (backfill `qvxhjpev`); history drain open; DART and NSE decided 2026-12-06**
+Created 2026-12-06 · Step 3 of [every segment figure is kept](../specs/2026-12-06-every-segment-figure-is-kept.md) · Status: **raw re-reads done 2026-12-07; SEC history pass 1 (`oqsiebnu`) running; DART and NSE draining by their floors**
 
 ## Why
 
@@ -61,6 +61,32 @@ Decided (the user, 2026-12-06): **raw now, history paced.**
 - **The first sensor wave after the bump held `sql` at priority 0**: 58 runs created at 20:30,
   tying with `nightly_prices` in creation order. The queued runs were moved to −1 by hand, and
   muffin-ingest#240 (rolled 20:46) makes every above-the-bound wave carry `FLOOR_LANE`.
+
+## Check-in 2026-12-07
+
+- **The price night was not held up:** `nightly_prices` ran 00:00–02:28, 148 min against 143–150
+  the four nights before. `daily_indices` started 00:06 and `daily_fx` 00:07.
+- **The raw re-reads finished, with no failed read and no request:**
+  - SEC (`qvxhjpev`): 78 runs, 23:41–03:23. It read 10,397 filings; 98,477 remain due and are not
+    in raw.
+  - DART (`xwcbjupv`): 148 runs, 03:23–06:00. It read 11,430 reports (789 have no instance, 2 are
+    too large); 6,220 are not held. The 08:12 DART floor began fetching them.
+- **The first sensor wave** ran 55 of its 57 runs; the two failures are the runs the rolls
+  interrupted.
+- **#241 holds:** across 121 SEC runs since 21:19 it fetched 6,958 instances (17.1 GB as
+  downloaded) and went past 20 server errors, with 0 refusals and 1 transport failure. Nothing is
+  unreachable yet, since that takes three separate days.
+- **The sensor now skips, as designed:** 98,477 filings of 2,819 filers are due and none was filed
+  in the last 14 days.
+- **Size and headroom:**
+  - `security_segment` is 3,578,740 rows (400,073 qualified) and 1,647 MB, from 2.76 M and 1.2 GB.
+  - SEC raw is 6.5 GB on disk, and `/mnt/data` has 86 GB free.
+  - `muffin-coverage` took 105 s of its 300 s bound, from 78 s; the segment spine takes 62–87 s of
+    600.
+- **History pass 1** is `oqsiebnu`: the whole grid at priority −1, default budget. A sensor-wave
+  run fetched ~238 instances in ~3.5 min, so a pass is ~75 runs, ~4–5 h of `sec` pool time and
+  ~18,000 filings. About 6 passes remain. Measure raw growth after this one before planning the
+  rest.
 
 ## Done when
 

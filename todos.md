@@ -4883,6 +4883,13 @@ Decisions (the user, 2026-11-26):
         21), and SEC's instance lane takes CNINFO's 5xx rule (skip a document's 5xx, stop after
         three in a row, unreachable after three days). #237 rolled 19:59, #581 deployed, #240
         (history waves at −1) rolled 20:46; raw re-read backfill `qvxhjpev` launched.
+        **Check-in 2026-12-07:**
+        - Both raw re-reads are done (SEC 10,397 filings, DART 11,430), and the price night took
+          its usual time.
+        - #241 went past 20 server errors with no refusal.
+        - 98,477 SEC filings remain; history pass 1 is `oqsiebnu`.
+        - `muffin-coverage` takes 105 s of its 300 s bound, rising.
+        - The table is 3.58 M rows, 1.6 GB.
         [Note](docs/deferred/2026-12-06-every-sec-filing-is-read-again.md).
   - [x] The tagged-against-stored guard (option B)
         ([note](docs/deferred/2026-11-29-edinet-tags-its-business-segments.md)).
