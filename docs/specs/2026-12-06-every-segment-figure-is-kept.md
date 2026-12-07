@@ -268,3 +268,13 @@ Rendered against live data before the merge:
   rule turns `IPhone` into "I Phone".
 - **Santander's table is long** (292 figures over its three years). That follows the user's rule
   that every relevant figure is shown, and the table stays collapsed until opened.
+
+## Step 5, decided (2026-12-07)
+
+The note readers already keep the lines they read and cannot place. They drop whole tables: EDINET
+about 86,000 of 150,834 in its segment notes, ESEF about 17,000 of 19,742. Decided (the user):
+- figures whose metric, unit and year the reader can tell are stored as figures;
+- every other table is stored as the filing printed it, text tables included;
+- the reader gaps the measurement found are fixed first.
+
+Followed in [the note readers keep every table](../deferred/2026-12-07-the-note-readers-keep-every-table.md).

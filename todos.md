@@ -4882,6 +4882,11 @@ Decisions (the user, 2026-11-26):
         against live data for Santander (292 figures), Toyota (70), TE (24) and Apple (15). The
         render found "Corporate Non" for `us-gaap:CorporateNonSegmentMember`; fixed in the same
         PR. Next: step 5, the note readers (EDINET, ESEF, CNINFO's unplaced tables).
+        **2026-12-07, step 5 decided (the user):** the note readers drop whole tables (EDINET
+        ~86,000 of 150,834, ESEF ~17,000 of 19,742). Figures the reader can interpret are stored as
+        figures; every other table is stored as printed, text tables included; the reader gaps
+        (Orkla, Grifols, a Japanese unit line printed apart) are fixed first.
+        [Note](docs/deferred/2026-12-07-the-note-readers-keep-every-table.md).
   - [ ] 2026-12-06: **SEC's segment history read again** (raw now, history paced). **Decided
         the same evening:** DART's and NSE's histories are fetched again too (both parsers to
         21), and SEC's instance lane takes CNINFO's 5xx rule (skip a document's 5xx, stop after
