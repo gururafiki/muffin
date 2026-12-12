@@ -6865,6 +6865,53 @@ muffin-deployment#577, muffin-ingest#228 and #229. Note:
     before the synthetic succession, so the two calendars never disagreed. The fixture has to build
     the case the loss check names.
 
+### The note readers keep every table, and a read table's other lines (2026-12-07 to 12-12)
+
+muffin-ingest#242 and #243, muffin-deployment#583 to #585, muffin-ui#149 and #150. Record: the spec
+`docs/specs/2026-12-06-every-segment-figure-is-kept.md`, *As built — step 5*.
+
+- **A GATE PER REPORT CANNOT TELL A CORRECT RE-DATING FROM A WRONG ONE; THE FILER'S OTHER REPORTS
+  CAN.** A prior-year table restates what the previous report filed as current, so a figure whose
+  year changes is corroborated, or not, by the same filer's other reports (same member, metric and
+  value). Of 148 year moves, the new date was corroborated 165 times and the old 4, and those 4 were
+  the old reader's own error repeated across reports. Script: the gate's `corroborate.py`.
+- **EVERY RULE NEEDED A SECOND ROUND, AND ONLY THE FULL GATE FOUND IT.** Three rounds, each over all
+  29,688 held reports:
+  - "a header naming 報告セグメント is business" overrode product tables set under their segments,
+    and three filers lost product splits;
+  - "the printed total names the year" took 2023's total in a row that sets 2024 and 2023 side by
+    side, and dated a UK filer's 2024 split as 2023;
+  - figures kept beside a split counted when the reader chose which way to read a table, and
+    turned E00250's table around.
+
+  Every unit test passed each time. **Classify every removed figure by cause before merging**:
+  this is the user's no-loss rule, and it is the step that caught all three.
+- **A FIGURE THE READER ADDS MUST NEVER VOTE.** `_read_table` keeps the reading that names the most
+  members. Adjustment columns and unmatched lines are kept beside the split, so they are counted
+  apart from it.
+- **A SHORT DEFINITION LINE READS AS A HEADING.** Japan Tobacco defines its clusters above its table
+  (「Western Europe:西欧地域」), and the line's 地域 made the business table geography. A table's own
+  header is stronger evidence than any line before it.
+- **A FIGURE NEAR THE MEMBERS' SUM CAN BE ANY TAG.** Kansai Paint's FY2018 depreciation (13,173
+  summed) took FY2019's current income tax (13,172) over its own printed and tagged 13,176. A
+  printed figure is less than one unit from its tag, whichever way the table rounds.
+- **AN INSURER'S REVENUE CAN BE NEGATIVE, AND THE NOTE READERS LACKED SEC'S RULE FOR IT.** Quilter's
+  FY2022 revenue, investment returns included, is −3,527 m. SEC's reader had refused a non-positive
+  total since 2026-11-21, but the note readers never got the rule, and market-verify failed on
+  2026-12-10. **A rule written at one reader is not a rule** (this file says it of call sites too).
+- **REUSE THE GATE'S BASE SIDE AND SHARD THE BRANCH SIDE.** The base is the running image, so its
+  output stands while only the branch side is re-run, in three containers (`gate_shard.py`, shard
+  `n % 3`): about 25 minutes for 29,688 reports instead of two hours.
+- **`pkill -f <script>` OVER SSH KILLED ITS OWN COMMAND AGAIN** (the third time this file records
+  it). The rest of that command never ran, the old shards kept going, and a relaunch wrote a
+  premature `DONE` marker. Stop containers by name (`docker rm -f`).
+- **A FORMATTER RUN BETWEEN TWO TEXT REPLACEMENTS SILENTLY VOIDS THE SECOND.** A test kept its old
+  fixture after `ruff format` reflowed a line that a later replacement targeted, and it failed for a
+  reason that had nothing to do with the rule. Re-read a test body after formatting.
+- **Nothing launched SEC history pass 2 for four and a half days**, because the session meant to do
+  it was idle. Check-ins live only in their session, so the dated `todos.md` line records which
+  pass to launch next.
+
 ## Running an OpenSandbox server locally
 
 - **`docker run -d -p 8080:8080 -v /var/run/docker.sock:/var/run/docker.sock opensandbox/server:latest`.**

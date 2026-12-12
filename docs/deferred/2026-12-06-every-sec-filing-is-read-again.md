@@ -1,6 +1,6 @@
 # Every SEC filing is read again
 
-Created 2026-12-06 · Step 3 of [every segment figure is kept](../specs/2026-12-06-every-segment-figure-is-kept.md) · Status: **raw re-reads done 2026-12-07; SEC history pass 1 (`oqsiebnu`) running; DART and NSE draining by their floors**
+Created 2026-12-06 · Step 3 of [every segment figure is kept](../specs/2026-12-06-every-segment-figure-is-kept.md) · Status: **raw re-reads done 2026-12-07; SEC history pass 1 done, pass 2 (`tplreptm`) launched 2026-12-12; DART and NSE draining by their floors**
 
 ## Why
 
@@ -94,6 +94,25 @@ Decided (the user, 2026-12-06): **raw now, history paced.**
 
   It should start around 16:00 UTC. Every lane holds `sql` for the whole run, so the lanes take
   turns rather than share the pool. The 00:00 price night outranks it (0 against −1).
+
+## Check-in 2026-12-12
+
+- **Pass 1 (`oqsiebnu`) ran 2026-12-07 16:20–19:25**, 78 of 78 runs SUCCESS. Its counters sum to
+  `named`: 11,257 instances answered, 24 server errors, 6 absent, 87,190 left unasked (98,477).
+  - It downloaded 28.3 GB, stored as 7.7 GB of raw on disk.
+  - Stage 2 read the 11,257, with 205,973 placed rows and 197,870 unplaced, 0 failed.
+  - 19 instances were found under a predecessor's CIK (#194).
+- **Nothing launched pass 2 for four and a half days.** The plan was "launch the next pass when the
+  last one ends", and the session meant to do it sat idle from 12-07 to 12-12. Pass 2 is
+  `tplreptm`, launched 2026-12-12 11:11 at −1. At ~11,000 instances a pass, about eight passes
+  remain. Each check-in launches the next pass, and the dated `todos.md` line records which one.
+- **Behind the parser** (every SEC accounts filing, not only those holding an instance): 173,240 of
+  239,079.
+- **Size and headroom:**
+  - `security_segment` is 3,655,261 rows and 1,762 MB;
+  - `/mnt/data` has 81 GB free;
+  - `muffin-coverage` took 98 s of its 300 s bound;
+  - the segment spine took 140 s of 600, up from 62–87 s.
 
 ## Done when
 

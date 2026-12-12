@@ -4887,6 +4887,23 @@ Decisions (the user, 2026-11-26):
         figures; every other table is stored as printed, text tables included; the reader gaps
         (Orkla, Grifols, a Japanese unit line printed apart) are fixed first.
         [Note](docs/deferred/2026-12-07-the-note-readers-keep-every-table.md).
+        **2026-12-07..12, step 5 built:** #242 (header units, Orkla's tag total, every table
+        stored as printed), muffin-deployment#583/#584, muffin-ui#149 ("Tables from the segment
+        note"). **2026-12-12 (the user): a read table's other lines are kept too, figures and
+        printed.** muffin-ingest#243 (rolled 16:01) fixes the header kind (Japan Tobacco FY2025),
+        a split of a negative revenue (Quilter, market-verify 12-10), dates by the printed total,
+        and keeps every adjustment column and known line. muffin-ui#150 labels read tables, and
+        muffin-deployment#585 serves them, reads capex with および, and bumps EDINET 8 / ESEF 7.
+        Gate: 199,169 figures added, 26 removed (all explained).
+        [Note](docs/deferred/2026-12-12-a-read-table-s-other-lines-are-not-shown.md).
+  - [ ] 2026-12-12: **EDINET's and ESEF's re-read at 8 and 7**: EDINET drains by its due sensor
+        (~24 h), and ESEF needs a backfill of `esef_segment` over its grid. Then render Japan
+        Tobacco's page (FY2025 business lines, read tables labelled), and run market-verify.
+        [Note](docs/deferred/2026-12-12-a-read-table-s-other-lines-are-not-shown.md).
+  - [ ] 2026-12-12: **Nordic vocabulary and nil cells**: `elimine- ringar`, `konsern`,
+        `yhteensä`, `segmentit yhteensä`; whether a nil cell counts as a member when two readings
+        are compared (E00250). Then CNINFO's skipped groups.
+        [Note](docs/deferred/2026-12-07-the-note-readers-keep-every-table.md).
   - [ ] 2026-12-06: **SEC's segment history read again** (raw now, history paced). **Decided
         the same evening:** DART's and NSE's histories are fetched again too (both parsers to
         21), and SEC's instance lane takes CNINFO's 5xx rule (skip a document's 5xx, stop after
@@ -4902,6 +4919,10 @@ Decisions (the user, 2026-11-26):
         - At 12:07, pass 1's 78 runs were queued at −1 behind the SEC wave and the DART, NSE and
           ESEF floor runs created before them (DART's 34 alone are ~2.7 h). Expected start
           ~16:00 UTC, ~4.5 h of runs.
+        **Check-in 2026-12-12:** pass 1 (`oqsiebnu`, 12-07 16:20–19:25) read 11,257 instances
+        and left 87,190 unasked; nothing launched pass 2 for 4.5 days. Pass 2 `tplreptm` was
+        launched 11:11 and ran 78 of 78 by 16:00. About seven passes remain; each check-in
+        launches the next.
         [Note](docs/deferred/2026-12-06-every-sec-filing-is-read-again.md).
   - [x] The tagged-against-stored guard (option B)
         ([note](docs/deferred/2026-11-29-edinet-tags-its-business-segments.md)).

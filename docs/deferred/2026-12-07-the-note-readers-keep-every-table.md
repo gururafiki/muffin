@@ -1,6 +1,6 @@
 # The note readers keep every table
 
-Created 2026-12-07 · Step 5 of [every segment figure is kept](../specs/2026-12-06-every-segment-figure-is-kept.md) · Status: **decided; the reader gaps are fixed on a branch (muffin-ingest `note-reader-gaps`) and being gated; the as-printed storage is being built**
+Created 2026-12-07 · Step 5 of [every segment figure is kept](../specs/2026-12-06-every-segment-figure-is-kept.md) · Status: **gaps fixed and every table stored (#242, 2026-12-07); a read table's other lines kept (#243, 2026-12-12); Nordic vocabulary and CNINFO's skipped groups next**
 
 ## Why
 
@@ -95,3 +95,21 @@ Gate over each filer's newest held report:
 Left for the vocabulary (a control-table change, measured separately): Norwegian, Swedish and
 Finnish totals and eliminations (`konsern`, `elimineringer`, `yhteensä`). Without them EQT's and
 Peab's reconciling items read as lines of the split, and a subtotal reads as a one-member split.
+
+## Second pass, 2026-12-12 (muffin-ingest#243)
+
+The figures in the spec's *As built — step 5*. Three things worth keeping in mind for the next
+reader change:
+- **A per-report gate needs a cross-report check for dates.** A figure that changes year is
+  corroborated, or not, by the same filer's other reports, because a prior-year table restates
+  what the previous report filed as current. That check settled 148 year moves (165 against 4)
+  without reading each table.
+- **A fact the reader adds must never vote.** The orientation choice counts members, so figures
+  kept beside a split must be counted apart from it.
+- **A gate's base is the running image**, so its output can be reused while only the branch side
+  is re-run, in three parallel shards: about 25 minutes for 29,688 reports instead of two hours.
+
+Still to do: the Nordic vocabulary (`elimine- ringar`, `koncern- justeringar`, `konsern`,
+`yhteensä`, `segmentit yhteensä`: tens of rows in a handful of filers, measured 2026-12-12), now that
+an elimination keeps its figure; whether a nil cell counts as a member when two readings are
+compared (E00250); and CNINFO's skipped groups.

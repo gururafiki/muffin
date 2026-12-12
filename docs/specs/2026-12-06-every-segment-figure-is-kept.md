@@ -278,3 +278,52 @@ about 86,000 of 150,834 in its segment notes, ESEF about 17,000 of 19,742. Decid
 - the reader gaps the measurement found are fixed first.
 
 Followed in [the note readers keep every table](../deferred/2026-12-07-the-note-readers-keep-every-table.md).
+
+## As built — step 5 (2026-12-07 to 12-12)
+
+**First pass (2026-12-07):** muffin-ingest#242, muffin-deployment#583 and #584, muffin-ui#149.
+- Two reader gaps were fixed: a unit stated in the header (Japan Tobacco, Sumitomo, ANA), and a
+  total found by the tag of the line's own metric (Orkla), read only after every other table.
+- Every table of a note is stored as printed, in `market.segment_note_table`.
+- The stock page shows the newest note's tables in "Tables from the segment note".
+
+**Second pass (2026-12-12):** muffin-ingest#243, muffin-deployment#585, muffin-ui#150. The first
+week of keeping every table, and the user's decision that a read table's other lines are kept too
+([note](../deferred/2026-12-12-a-read-table-s-other-lines-are-not-shown.md)), gave:
+- **A Japanese table whose own header names 報告セグメント is no geography table.** Japan
+  Tobacco's FY2025 split was refused: a cluster definition above it, 「Western Europe:西欧地域」,
+  read as a region heading. A product heading and a skip keep their tables (the first version cost
+  three filers their product splits in the gate).
+- **A revenue or total-income split of a total of zero or less is kept but not placed.** SEC's
+  reader has had this rule since 2026-11-21. Quilter's FY2022 split of −3,527 m failed
+  market-verify on 12-10.
+- **A line's printed total names its figure before the members' sum does.** Kansai Paint's FY2018
+  depreciation was dated FY2019 through an unrelated tax figure of 13,172. The rule needs the
+  members to reconcile to that figure too, and it is skipped in a line of side-by-side periods,
+  where the last total is another year's.
+- **Every adjustment column or row, and every line whose metric is known but that matches no tag,
+  is kept as an unplaced figure.** The second kind is dated by its table. These figures never decide
+  which way a table is read.
+- **Read tables are served as printed too**, labelled "Read into the figures above", so rows with
+  no metric code (intersegment revenue, impairment) are on the page.
+- **Capex is read with 「および」 as well as 「及び」.**
+
+The gate over every held report (29,688) against the running reader:
+- **Changed:** EDINET 17,701 reports changed and 8 gained a split; ESEF 230 changed and 1 lost
+  (Quilter's, kept as printed).
+- **Added:** 2,266 figures newly placed in 182 reports, and 197,601 kept unplaced, 132,957 of them
+  調整額 columns.
+- **Removed:** 26 figures, all explained.
+- **Year moves:** 148 figures change year. The same filer's other reports corroborate the new date
+  165 times and the old one 4 times, and those 4 are the old reader's repeated error.
+
+It took three gate rounds. Each round found something the tests could not:
+- the product tables;
+- the side-by-side periods;
+- the kept figures voting on orientation.
+
+**Left:** E00250 (Daiichi Kensetsu) is read as a product split of its construction segment, with
+不動産賃貸 at 0, because a nil cell counts as a member when the two readings are compared. That is
+the running reader's behaviour and stays so; whether a nil cell should count is for the next reader
+round. Next for step 5: the Nordic vocabulary (`elimine- ringar`, `konsern`, `yhteensä`), now that
+an elimination keeps its figure, then CNINFO's skipped groups.
