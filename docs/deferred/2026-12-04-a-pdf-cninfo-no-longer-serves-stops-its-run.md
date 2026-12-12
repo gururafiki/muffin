@@ -1,6 +1,6 @@
 # A PDF CNINFO no longer serves stops its run
 
-Created 2026-12-04 · Found during the Phase 6c check-in · Status: **decided 2026-12-04 (the user): A; built and rolled (muffin-ingest#227, 23:04 UTC); the two PDFs await their third day**
+Created 2026-12-04 · Found during the Phase 6c check-in · Status: **done: both PDFs marked `unreachable` (12-06 and 12-07), the check green since**
 
 ## Why
 
@@ -72,6 +72,12 @@ The 07:35 floor (50 runs, 1,227 filers) asked `12389161.PDF` (2003-08-29) a thir
 `544636.PDF` (2002-02-26) was not asked, because its chunk was not due; it stands at day 2 of 3. The
 check at 08:10 reads `never_read` 1, `behind_the_parser` 0. It turns green when that chunk is next
 visited.
+
+## Seen 2026-12-12
+
+`544636.PDF` (2002-02-26) was stamped `unreachable` on 2026-12-07 at 08:03 (parser version 20, no
+rows), at its chunk's next visit. `every_cninfo_report_was_read` has passed on every floor since
+(last read 12-12 07:36).
 
 ## Done when
 

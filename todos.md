@@ -5045,7 +5045,7 @@ Decisions (the user, 2026-11-26):
             49,894 -> 49,872 rows, the 22 removed exactly 338.HK, 600688.SS and 6857.T; AAPL 6.5
             vs 6.4 ms; a whole read 46 s. Six mutations caught.
       - [x] Deployed with #556 and #557 (the guard reads each security's regulator alone).
-- [ ] 2026-12-04: **a PDF CNINFO no longer serves stops its run.** Two 2002-03 PDFs answer the
+- [x] 2026-12-04: **a PDF CNINFO no longer serves stops its run.** Two 2002-03 PDFs answer the
       origin's own 504 on every visit, and a 5xx stops the run, so 59 old reports behind them are
       never read and `every_cninfo_report_was_read` is red. **Decided (the user, 2026-12-04): skip
       a document's 5xx and continue, stop after 3 in a row, mark a document dead after 5xx on 3
@@ -5062,6 +5062,9 @@ Decisions (the user, 2026-11-26):
       of 3, whose chunk was not due today. Expect it marked at its chunk's next visit and the check
       green. DART: 802 annual reports never read, all written 12-01, so the 7-day mark falls on
       12-08; the floor stamps 350-400 a day (12-02..12-05), so they should drain before it.
+      **Done, read 2026-12-12:** `544636.PDF` was stamped `unreachable` on 12-07 at 08:03, and
+      `every_cninfo_report_was_read` has passed since (12-12 07:36). DART's never-read count is 0;
+      its check is a WARN on 764 reports behind parser 21, falling ~500 a day (17,325 on 12-06).
       Note:
       [note](docs/deferred/2026-12-04-a-pdf-cninfo-no-longer-serves-stops-its-run.md).
 - [ ] 6. E: the China note stage for banks and state firms; re-fetch for the 88.
