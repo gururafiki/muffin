@@ -6932,7 +6932,8 @@ splits) and 2026-12-07 (every table kept).
   - The rule that holds: **a table states one period**, named by the lines matched by their own
     metric's tag (revenue's NetSales). Every other line keeps its value and takes that period. A
     table whose own figures name two periods names none.
-  - Re-gate: 4,905 new dates corroborated against 35 old.
+  - Re-gate: 4,907 new dates corroborated against 33 old (small rounded values recurring across
+    years).
 - **A "CHANGED VALUE" WAS THE SAME DEFECT.** E00255's prior-year capex (¥16 m) was dated to the current
   year and displaced its ¥250 m. Before calling a value change a reader regression, check whether
   the fact moved year.
@@ -6965,6 +6966,25 @@ splits) and 2026-12-07 (every table kept).
   gates themselves ran on under `setsid` and finished. Node-side marker files plus a Monitor that
   polls with short, retried ssh calls survive that; one long ssh does not.
 - **`docker run` without `-i` discards stdin**, as `docker exec` does: a heredoc script prints nothing.
+- **A RULE THAT MAKES ONE LINE RECONCILE CAN DISPLACE ANOTHER THAT ALREADY DID.**
+  - The whole-line rule (Heineken) let Mondi's gross segment-revenue line reconcile through its
+    elimination. As the first line, it displaced the external revenue served until then.
+  - One line per (metric, period) can be stored, so the other line is not kept at all. Both share
+    their member names, and keeping both would need a second key.
+  - The rule now serves the line that reconciles on its own figures. Seven reports switch from
+    gross to external because of it.
+- **A JOIN MUST CARRY WHAT EACH HALF STOOD ON.** Joining a table split by a page break (#246) lost
+  two splits, both through their unit:
+  - E04873 prints `(単位:千円)` between the halves;
+  - E03134 sets it in a header row of its own, which the join merged with the left half's names,
+    past the three rows the reader searches.
+
+  A unit test reproduced E03134 only once the left header was deep enough to push the unit past
+  those rows. Twice the "fixed" test passed with the fix deleted, and the mutation is what showed
+  it.
+- **SPLIT A SHIP AROUND A RUN WINDOW RATHER THAN WAIT ON THE SLOWEST PART.** At 23:16 #246 needed
+  another 25-minute gate. #244 and #245 rolled and #586 deployed before 00:00, with ESEF's and
+  CNINFO's bumps. EDINET's bump waits for #246 after the night, so EDINET is re-read once.
 
 ## Running an OpenSandbox server locally
 
