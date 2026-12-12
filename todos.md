@@ -4935,7 +4935,13 @@ Decisions (the user, 2026-11-26):
         - Gate against #244: 88 splits gained.
         - It lost two, both fixed since: E04873, whose unit sits between the halves, and
           E03134, whose unit row hides in a deeper header.
-        - The final gate (`/tmp/claude-gate/g246g`) runs during the night.
+        - The next gate (00:00) was clean: 88 gained, 0 lost.
+        - It also showed Kubota's two years joined into one table. Its blank 売上高 row named
+          nothing, so the halves passed as disjoint; fixed in `d9426e2`, where names come from
+          the deepest header row that names anything.
+        - What is still gone is the consolidated column `連結財務諸表計上額(注)x`, once stored as a
+          segment member: a fix.
+        - Final gate `/tmp/claude-gate/g246h`, during the night.
         - **After the 2026-12-13 price night:** merge, roll, then deploy EDINET's bump to 9, so
           EDINET is re-read once, with both.
         - Its re-read runs at priority 0 through `edinet_reports_due`, so never during the
