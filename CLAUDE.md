@@ -6912,6 +6912,60 @@ muffin-ingest#242 and #243, muffin-deployment#583 to #585, muffin-ui#149 and #15
   it was idle. Check-ins live only in their session, so the dated `todos.md` line records which
   pass to launch next.
 
+### A year taken from a coincidence, and the gates that found it (2026-12-12)
+
+muffin-ingest#244 to #246, muffin-deployment#586. Records: the notes of 2026-12-06 (the disputed
+splits) and 2026-12-07 (every table kept).
+
+- **A GATE THAT COUNTS SPLITS GAINED AND LOST CALLED 7,000 CHANGED FACTS CLEAN.** #244's first gate
+  over 25,991 EDINET reports read 1 split gained and 1 lost. Meanwhile 5,317 facts changed their
+  period type or year, and a change of type shows as one fact gone and another added, which no
+  year-move count sees. Pair them inside each report and judge each date by the filer's other
+  reports, as for any year move: 1,856 new dates corroborated against 52 old. That is
+  `note_gate_dating.py` in `dagster-pipeline-local-test`. **The 52 were the finding.**
+- **ANY UNTAGGED FACT OF A FILING IS AN ANCHOR, SO A LINE WITH NO TAG OF ITS OWN TAKES WHATEVER YEAR
+  HAPPENS TO EQUAL IT.**
+  - E00130: FY2023 capex (¥70 m with its adjustment) equals both its raw materials at 2023-03-31
+    and its FY2022 non-operating expenses, and its FY2022 depreciation equals its FY2023 rents.
+  - The base reader also stored flows at instants (opening balances): AFRY's defect, 5,317 times.
+  - #244's first "a flow takes a duration" rule only chose a different coincidence.
+  - The rule that holds: **a table states one period**, named by the lines matched by their own
+    metric's tag (revenue's NetSales). Every other line keeps its value and takes that period. A
+    table whose own figures name two periods names none.
+  - Re-gate: 4,905 new dates corroborated against 35 old.
+- **A "CHANGED VALUE" WAS THE SAME DEFECT.** E00255's prior-year capex (¥16 m) was dated to the current
+  year and displaced its ¥250 m. Before calling a value change a reader regression, check whether
+  the fact moved year.
+- **FIXING ONE REFUSED HEADING PIECE EXPOSED THE NEXT.** A footnote whose amounts sit in elements of
+  their own arrives in pieces:
+  - `、のれんの償却額等` (comma-led) and `…△4,053百万円…` (amount-bearing) were refused first;
+  - E31640's `には、のれんの償却額` (particle-led) then became the last heading before its FY2026
+    table and skipped it;
+  - the base had read that table only because an accepted comma-led piece happened to say
+    報告セグメント.
+
+  A heading never opens with 1-3 hiragana and 、.
+- **A LOST SPLIT CAN BE A WRONG ONE BECOMING VISIBLE.**
+  - EQT's base split reconciled to IFRS revenue only by counting two adjustment columns as
+    segments.
+  - Once one of them was read as an adjustment, the adjusted total (`Justerad total`) and
+    `Jämförelsestörande poster` were left as members, and nothing reconciled.
+  - E31977's base "product split" was the right half of a page-split table, placed against an
+    "other sales" subtotal tag.
+  - Read every LOST split before deciding it is a regression: two of the three were the reader
+    refusing a wrong answer.
+- **A SIGNATURE QUERY THAT LISTS THE LEGITIMATE SHAPE IS NOISE.** "A member on a geography axis and on
+  another kind's" listed 3,352 EDINET filings, nearly all `その他` and companies whose reportable
+  segments are regions. Removing places and residuals with the readers' own vocabulary (`\b`
+  translated to Postgres's `\y`) left 18 (market-diagnose § 8).
+- **A VERSION BUMP FOR A REGULATOR WHOSE RAW WAS PRUNED IS A RE-FETCH.** CNINFO's bump makes 58,744
+  full reports due, and 16,804 are held whole. The user chose to fetch the rest again (~40 GB) and
+  to grow `/mnt/data` 235 -> 300 GB. Before bumping any regulator, count what its raw still holds.
+- **This machine slept for four hours and both gate waiters died with their ssh connections.** The
+  gates themselves ran on under `setsid` and finished. Node-side marker files plus a Monitor that
+  polls with short, retried ssh calls survive that; one long ssh does not.
+- **`docker run` without `-i` discards stdin**, as `docker exec` does: a heredoc script prints nothing.
+
 ## Running an OpenSandbox server locally
 
 - **`docker run -d -p 8080:8080 -v /var/run/docker.sock:/var/run/docker.sock opensandbox/server:latest`.**

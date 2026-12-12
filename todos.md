@@ -4904,6 +4904,19 @@ Decisions (the user, 2026-11-26):
         `yhteensä`, `segmentit yhteensä`; whether a nil cell counts as a member when two readings
         are compared (E00250). Then CNINFO's skipped groups.
         [Note](docs/deferred/2026-12-07-the-note-readers-keep-every-table.md).
+        **2026-12-12, built:**
+        - muffin-ingest#244: Nordic roles with line breaks rejoined, a nil member casts no vote,
+          whole-line hits, footnote pieces that are no heading, and a line matched only by
+          coincidence takes its table's period.
+        - muffin-deployment#586: the rules, EQT's `Justerad total` and comparability items, and
+          the bumps EDINET 9 / ESEF 8, applied after the roll.
+        - The first gate found the coincidence dating (E00130) and E31640's particle-led footnote
+          piece. The re-gate is pending.
+        - **CNINFO's skipped groups:** muffin-ingest#245, merged. Its gate: 5 splits gained, 0
+          lost, 337 sales-mode figures in 182 of 1,758 reports.
+        - **The user, 2026-12-12: CNINFO's whole history is read again, fetched where pruned**
+          (58,744 reports due, 16,804 held), with `/mnt/data` grown 235 -> 300 GB (PAID, ~$2.76 a
+          month). Both are in #586; the plan shows the volume updated in place.
   - [ ] 2026-12-06: **SEC's segment history read again** (raw now, history paced). **Decided
         the same evening:** DART's and NSE's histories are fetched again too (both parsers to
         21), and SEC's instance lane takes CNINFO's 5xx rule (skip a document's 5xx, stop after
@@ -4922,7 +4935,8 @@ Decisions (the user, 2026-11-26):
         **Check-in 2026-12-12:** pass 1 (`oqsiebnu`, 12-07 16:20–19:25) read 11,257 instances
         and left 87,190 unasked; nothing launched pass 2 for 4.5 days. Pass 2 `tplreptm` was
         launched 11:11 and ran 78 of 78 by 16:00. About seven passes remain; each check-in
-        launches the next.
+        launches the next. Pass 3 `rutrpamj` (16:41–22:02) read 8,823 instances, with 68,965
+        left; pass 4 `nqgvzoyu` launched 22:03.
         [Note](docs/deferred/2026-12-06-every-sec-filing-is-read-again.md).
   - [x] The tagged-against-stored guard (option B)
         ([note](docs/deferred/2026-11-29-edinet-tags-its-business-segments.md)).

@@ -114,6 +114,19 @@ Decided (the user, 2026-12-06): **raw now, history paced.**
   - `muffin-coverage` took 98 s of its 300 s bound;
   - the segment spine took 140 s of 600, up from 62–87 s.
 
+## Check-in 2026-12-12, evening
+
+- **Pass 2 (`tplreptm`, 11:11–~16:40)**, 78 of 78 SUCCESS: 9,410 instances answered, 32 server
+  errors, 6 absent, 2 transport faults, 77,764 left unasked (87,214 named; the counters sum).
+- **Pass 3 (`rutrpamj`, 16:41–22:02)**, 78 of 78 SUCCESS: 8,823 answered, 7 server errors, 1
+  absent, 2 too large, 7 found under a predecessor's CIK, 68,965 left (77,798 named).
+- A run's metadata is repeated on each of the 50 partitions it covers, so summing the
+  materializations gives fifty times the counts. Divide by the partitions a run covers, or read one
+  materialization a run.
+- Raw on disk: `raw_sec_instance` is 10 GB after three passes and the raw re-read, so the remaining
+  ~8 passes add ~20-25 GB, not the 60 GB a per-pass download figure suggests.
+- **Pass 4 is `nqgvzoyu`**, launched 22:03 at −1.
+
 ## Done when
 
 `sec_segments.due_by_filer` returns no filing behind version 21, and the reconcile guard is green
