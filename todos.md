@@ -4917,6 +4917,30 @@ Decisions (the user, 2026-11-26):
         - **The user, 2026-12-12: CNINFO's whole history is read again, fetched where pruned**
           (58,744 reports due, 16,804 held), with `/mnt/data` grown 235 -> 300 GB (PAID, ~$2.76 a
           month). Both are in #586; the plan shows the volume updated in place.
+        **2026-12-12 23:20-23:40, shipped:**
+        - Gates over every held report against the running reader:
+          - ESEF: 7 splits gained, 0 lost.
+          - EDINET: 1 gained, 2 lost, both E31977's partial split of a page-split table's right
+            half, withdrawn.
+          - Re-dated facts: 4,907 new dates backed against 33 old (small recurring values).
+          - Four defects were found by the gates and fixed: the coincidence dating, E31640's
+            particle-led footnote piece, EQT's adjusted total, and Mondi's gross line.
+        - muffin-ingest#244 and #245 merged and rolled 23:22 (two SEC pass-4 runs failed by the
+          roll were re-executed).
+        - muffin-deployment#586 deployed 23:25-23:36: ESEF 8, CNINFO 21, `/mnt/data` 295 GB usable
+          (51% used). ESEF re-read backfill `hhtdpnvy` at -1.
+        - CNINFO re-reads through its floor (30-day spread). First tick 2026-12-13 07:35; read
+          its counters.
+  - [ ] 2026-12-12: **muffin-ingest#246, a table split by a page break read as one** (EDINET).
+        - Gate against #244: 88 splits gained.
+        - It lost two, both fixed since: E04873, whose unit sits between the halves, and
+          E03134, whose unit row hides in a deeper header.
+        - The final gate (`/tmp/claude-gate/g246g`) runs during the night.
+        - **After the 2026-12-13 price night:** merge, roll, then deploy EDINET's bump to 9, so
+          EDINET is re-read once, with both.
+        - Its re-read runs at priority 0 through `edinet_reports_due`, so never during the
+          night.
+        - E31977's halves are not joined (a layout to look at).
   - [ ] 2026-12-06: **SEC's segment history read again** (raw now, history paced). **Decided
         the same evening:** DART's and NSE's histories are fetched again too (both parsers to
         21), and SEC's instance lane takes CNINFO's 5xx rule (skip a document's 5xx, stop after
