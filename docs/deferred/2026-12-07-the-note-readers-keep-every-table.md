@@ -195,9 +195,22 @@ The gate numbers are in those migrations' headers. Five follow-ups found on the 
         asserted nothing could be placed, and 城市传媒 FY2018.
       - Targets: 6 gained (中青旅 FY2006 among them).
       - In four reports only the elimination's sign changes, and it stays unplaced.
-    - Seen in the gate, not fixed: 600987 FY2010 (an older-form table) keeps `抵销` positive and
-      `抵销后` as members of a placed industry split, in both readers. Its path does not apply
-      `_TOTAL`.
+    - **Net subtotals: muffin-ingest#249, CNINFO parser 24 (2026-12-13 08:08).** `抵销后小计`
+      and `抵消后合计` are net totals. Their `小计`/`合计` had made them named totals, so
+      `抵销后` was read as a group's own row and served as a member beside the parts it nets
+      (航民股份 600987 FY2009–14, 600395 FY2006–10).
+      - **The rule exposed a weak target.** In the older forms, the target is the largest of the
+        stated totals and the sums of tables that state none. Once the gross `合计` was no longer
+        a stated total, 金健米业 600127 FY2006's `10%以上` product list became the target and was
+        served as the whole company.
+      - **The fix:** a table stating none may claim more than a total stated net of an elimination
+        only as the gross figure that total was netted from. 天通股份 600330 FY2005's complete
+        industry split equals its regions before `抵销`.
+      - **A first version excluded every such sum and lost 600330's split (gate `cn5`).** Gating a
+        target rule against the newest set is what found it.
+      - **Gate `cn6`:** newest set unchanged. Targets gained 5 splits and withdrew 4 wrong ones:
+        two served `抵消后`, one reconciles to no stated total, and one lists a business beside its
+        own products.
   - **Still open: a composition group with no `分` label.** 义翘神州 (301047) heads a group
     `非常规业务与常规业务`, whose rows ran into 分地区 at partition 1, with the real regions at
     partition 2. Groups are recognised only by known labels. A figure-less heading line is hard to

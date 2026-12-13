@@ -5014,7 +5014,10 @@ Decisions (the user, 2026-11-26):
           - Fixed in the older forms: a list stating no total may claim more than a net total only
             as the gross figure it was netted from. 600330 FY2005's complete industry split equals
             its regions' gross.
-          - Ship as parser 24 if clean.
+          - **Shipped:** gate `cn6` against #248 left the newest set unchanged (1,751 of 1,751);
+            the targets gained 5 splits and withdrew 4 wrong ones. muffin-ingest#249 rolled 08:06
+            (one ESEF run re-executed). muffin-deployment#590 (CNINFO → 24) deploy dispatched
+            08:08, while the floor's 43 runs were still queued.
         - **Left:** the `分` label-less group of 义翘神州.
         [Note](docs/deferred/2026-12-07-the-note-readers-keep-every-table.md) § Third pass.
   - [ ] 2026-12-06: **SEC's segment history read again** (raw now, history paced). **Decided
