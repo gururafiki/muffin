@@ -4985,9 +4985,16 @@ Decisions (the user, 2026-11-26):
             22. `segment_parser` reads cninfo 23, and Dagster kept the roll's start times.
           - Gate against #247: no split lost, 17 gained (11 newest, 6 targets). In four reports
             only the elimination's sign changes.
-        - **Left:**
-          - the `分` label-less group of 义翘神州;
-          - 600987 FY2010's older-form table, which keeps `抵销后` as a member.
+        - **Net subtotals (branch `cninfo-net-subtotal`, gating as `cn6` from 07:33).**
+          - `抵销后小计` and `抵消后合计` are net totals. Read as a group's own row, `抵销后` had been
+            served as a member in 14 older reports (600987 FY2009–14, 600395).
+          - Recognising them dropped a gross `合计`, which let 600127 FY2006's partial `10%以上`
+            product list become the target.
+          - Fixed in the older forms: a list stating no total may claim more than a net total only
+            as the gross figure it was netted from. 600330 FY2005's complete industry split equals
+            its regions' gross.
+          - Ship as parser 24 if clean.
+        - **Left:** the `分` label-less group of 义翘神州.
         [Note](docs/deferred/2026-12-07-the-note-readers-keep-every-table.md) § Third pass.
   - [ ] 2026-12-06: **SEC's segment history read again** (raw now, history paced). **Decided
         the same evening:** DART's and NSE's histories are fetched again too (both parsers to
