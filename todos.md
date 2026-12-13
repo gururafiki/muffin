@@ -4963,8 +4963,9 @@ Decisions (the user, 2026-11-26):
         (muffin-ingest branch `cninfo-totals-and-three-year-tables`, from the 分地区 signature):
         `合计：` with a colon (伟思医疗's split was twice its revenue), `营业收入` alone (北京华联),
         `合并`/`合计数`/`合并数`/`合计额`, 中国建筑's `近三年营业收入及占比情况` read as regions,
-        and a lone `注` fused into a name. Gate over every filer's newest held report plus 419
-        target reports, launched 03:25 at `/tmp/claude-gate/cn2`. If clean, ship the bump to 22
+        a lone `注` fused into a name, and a short `注：…` note joined onto the last name (cause 9
+        of the China note). Gate over every filer's newest held report plus 491 target reports,
+        launched 03:27 at `/tmp/claude-gate/cn2`. If clean, ship the bump to 22
         before the CNINFO floor's 07:35 tick, so its re-read reads each report once. A composition
         group with no `分` label (义翘神州) stays open.
         [Note](docs/deferred/2026-12-07-the-note-readers-keep-every-table.md) § Third pass.
