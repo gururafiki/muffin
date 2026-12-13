@@ -4962,7 +4962,13 @@ Decisions (the user, 2026-11-26):
               and a new `index.*.json`, and 12-07 to 12-09 have no daily file at all.
             - The quarterly `full-index/form.idx` holds every day.
             - The obvious fix (recognise the new files) would mark 12-07 to 12-09 as holidays.
-            - Asked the user.
+            - **The user chose the quarterly full index.** muffin-ingest#251 rolled at 13:39.
+              - Read-only against real SEC: 12-07 to 12-11 published with one request (9 s, 552 MB
+                peak), 3,309–4,083 filings a day.
+              - The roll interrupted the CNINFO floor run `8c9e795b`, re-executed as `673c0619`.
+              - Backfill `okgxxqin` (index plus Form 4s, 12-07 to 12-11) launched at 13:41.
+              - Left: confirm `every_business_day_has_an_index` passes, the Form 4 counters sum,
+                and `sec_filers_due` reads the new days.
               [Note](docs/deferred/2026-12-13-sec-stopped-publishing-daily-form-indexes.md).
           - **CNINFO floor at 24:**
             - Of the 43 runs created at 07:35: 6 SUCCESS, 1 FAILURE, 36 queued.
