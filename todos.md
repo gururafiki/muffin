@@ -4952,6 +4952,27 @@ Decisions (the user, 2026-11-26):
           - #246 merged (`c64ba59`) and rolled 02:53. Two SEC pass-4 runs failed at launch
             during the roll and were re-executed.
           - muffin-deployment#587 (EDINET -> 9) merged; deploy dispatched 02:57.
+        - **2026-12-13 check-in (07:52):**
+          - **EDINET at 9:**
+            - The version-8 wave (`eb42185f` and four more) ran 03:33–05:26.
+            - `edinet_reports_due` planned a new wave at 05:47: 5 runs done (200 filings each,
+              ~1.5 min) and 5 queued.
+            - 1,000 of 25,974 EDINET filings are read at 9.
+          - **ESEF at 8:** 16 runs left and 291 of 3,705 filings behind.
+          - **CNINFO at 23:**
+            - All 54,842 filings are behind, as a bump makes them.
+            - The 07:35 floor created 43 runs, the whole grid and not a thirtieth:
+              `floor_chunks` requests every chunk holding a filer on its floor day, and each run
+              reads every due report of its 50 filers. So the re-read is bounded by each run's
+              budget (900 s and 300 MB of fetches, the rest left unasked), not by the floor's
+              spread.
+          - **Queue order:** all at −1, oldest first. SEC pass 5's 78 runs (created 06:02) were
+            ahead of the CNINFO floor (07:35) and the EDINET wave. They were moved to −2
+            (`add_run_tags`), so daily work goes first.
+          - **Alerts:** only `muffin-dagster-run-failed` since 03:00, from the four rolls. The last
+            failure was 06:36, so it clears ~12:40.
+          - **Market-verify:** last run 12-12 18:42, success. Disk: `/mnt/data` 51% (139 GB
+            free).
         - The re-read runs as `edinet_reports_due` history waves at **priority −1**, not 0 as
           written here before. Five wave runs from the version-8 bump (22:47) queue behind SEC
           pass 4; they read with the new reader and are due again at 9.
@@ -5023,7 +5044,8 @@ Decisions (the user, 2026-11-26):
         **06:02:**
         - Pass 4: 76 of 78 runs done. Its last two (re-executions) queue behind ESEF's remaining
           138 runs.
-        - Pass 5 `uhtdqtyv` launched at −1 behind them.
+        - Pass 5 `uhtdqtyv` launched at −1 behind them, then moved to −2 at 07:55 so that the
+          CNINFO floor and the EDINET waves (−1) run first.
         [Note](docs/deferred/2026-12-06-every-sec-filing-is-read-again.md).
   - [x] The tagged-against-stored guard (option B)
         ([note](docs/deferred/2026-11-29-edinet-tags-its-business-segments.md)).
