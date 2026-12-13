@@ -5079,7 +5079,17 @@ Decisions (the user, 2026-11-26):
           - The roll interrupted CNINFO floor run `f1ca6e33`, re-executed as `bb5d6854`.
           - muffin-deployment#593 (ESEF → 10) is deploying from 14:20.
         - Left:
-          - EDINET splits served from a mostly-zero line (S100OCPU, S100XTWY; 70 groups at ≥1.5×);
+          - EDINET splits served from a mostly-zero line (S100OCPU, S100XTWY; 70 groups at ≥1.5×).
+            **Cause found 2026-12-13 ~14:45:** both disaggregate revenue by product within each
+            segment, and a product row in one segment alone equals a filer extension whose name
+            holds `Revenue` (E04329's `RevenueFromOtherBusinessOperatingRevenue`, Metaplanet's
+            `OtherBitocoinRevenueRevOA`). The row reconciles, and as the first line to reconcile
+            it was served above 外部顧客への売上高. Branch `a-labelled-line-before-a-coincidence`:
+            among lines that reconcile, the one labelled as the metric wins. The same branch carries
+            CNINFO's `抵消合计` (600395 FY2014), and muffin-deployment branch
+            `notes-read-again-labelled-line-places-net-total` adds EDINET places `EMEA` and
+            `アセアン` (query A's 18 filings) with EDINET → 11 and CNINFO → 25. Gates `glab`
+            (ESEF), `glab2` (EDINET, base `gsr2`) and `cnlab` (CNINFO) on the node.
           - render a company with the new metric once its re-read lands (Toyota, Seven & i).
           [Note](docs/deferred/2026-12-07-the-note-readers-keep-every-table.md) § Third pass,
           Aena.

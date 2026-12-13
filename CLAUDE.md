@@ -7014,6 +7014,20 @@ muffin-ingest#250 and #251, muffin-deployment#591 and #592, muffin-ui#151. Notes
 - **`docker run` WITHOUT `-i` DISCARDS STDIN, again** (it is recorded above for `docker exec` and
   `docker run`): a heredoc'd script printed nothing. **And a daily partition key for today does not
   exist yet**, so a driver's range ending today fails in the I/O manager, not in the asset.
+- **A SENSOR CURSOR THAT HOLDS THE NEWEST PARTITION READ CANNOT SEE A PARTITION COLLECTED BEHIND
+  IT.** `sec_filers_due` kept the newest index DAY it had read. The full index collected 12-12
+  first, the backfill of 12-07..12-11 landed later, and every tick skipped with nothing new after
+  12-12. So the filers who filed on those days were never made due, and no check covers the gap.
+  Recovered by resetting the cursor with GraphQL `setSensorCursor`. muffin-ingest#253 makes the
+  cursor the event log's storage id: days are read in the order they were collected. **Any sensor
+  over a partitioned asset that a backfill can fill out of order needs a storage-id cursor**, the
+  form Dagster's own asset sensors use.
+- **A LINE THAT RECONCILES IS NOT NECESSARILY THE METRIC'S LINE.** A Japanese table disaggregating
+  revenue by product within each segment states some product rows in one segment alone, and a
+  filer tags a product under an extension whose name holds `Revenue`. Such a row reconciles to its
+  tag, and as the first line to reconcile it was served: E04329's アグリ事業 (¥230 m, three segments
+  at zero) above its ¥39,614 m, Metaplanet's ¥14 m of bitcoin revenue above ¥8,905 m. Among lines
+  that reconcile, the one labelled as the metric now wins.
 
 ## Running an OpenSandbox server locally
 
