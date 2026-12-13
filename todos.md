@@ -4978,8 +4978,9 @@ Decisions (the user, 2026-11-26):
                 muffin-ingest#253 makes the cursor the event log's storage id, so a day
                 collected late is read when it lands. A date cursor is drained, then replaced.
                 Six mutations, all caught.
-              - Left: the 14:40 and 14:55 ticks read 12-07 to 12-12, #253 merges and rolls, and
-                `check-regressed` clears.
+              - **Done.** The ticks of 14:40, 16:08 and 16:41 read 12-05 to 12-12 (weekends are
+                materialised, so three calendar days a tick), and 58 filer runs had succeeded by
+                18:47. #253 rolled at 18:54. `check-regressed` cleared at ~14:30.
               [Note](docs/deferred/2026-12-13-sec-stopped-publishing-daily-form-indexes.md).
           - **CNINFO floor at 24:**
             - Of the 43 runs created at 07:35: 6 SUCCESS, 1 FAILURE, 36 queued.
@@ -5005,6 +5006,17 @@ Decisions (the user, 2026-11-26):
             - `muffin-dagster-check-regressed` since 11:30 (the SEC index, above).
           - **Market-verify:** no run yet today (GitHub ran 12-12's at 18:42, success). Disk:
             `/mnt/data` 52% (137 GB free).
+        - **2026-12-13 evening:**
+          - **Market-verify failed at 18:10 on one check.** `news links published in the last 3
+            days` answered `57014` as anon: the joined view costs 21,701 buffers (2.5 s cold) and
+            the node was loaded by nine gate containers. muffin-deployment#595 counts
+            `news_article` on its own index instead (1,397 buffers, 4 ms warm). A dispatched run
+            at 18:53 passed.
+          - **`muffin-cron-headroom` fired from 15:05, and that load was mine.** Nine gate
+            containers on four cores made `muffin-universe` hit its 300 s bound at 15:05 and the
+            segment spine take 482 s against ~130 s. Every job has been back to normal since 17:05.
+            The alert reads the slowest run in 24 hours, so it clears ~16:20 on 12-14. The gate
+            skill now says no more than six containers (muffin-ingest#255).
         - **2026-12-13 check-in (07:52):**
           - **EDINET at 9:**
             - The version-8 wave (`eb42185f` and four more) ran 03:33–05:26.
@@ -5101,7 +5113,16 @@ Decisions (the user, 2026-11-26):
                 revenue).
               - CNINFO: 1 report (600395).
             - **muffin-deployment#594:** EDINET places `EMEA|APAC|アセアン|ASEAN` (query A's 18
-              filings), EDINET → 11, ESEF → 11, CNINFO → 25, deployed after the roll.
+              filings), EDINET → 11, ESEF → 11, CNINFO → 25.
+            - **Shipped:**
+              - #254 rolled 18:54–18:55 together with #253. One SEC filer run was killed and
+                re-executed as `17fd8da0`.
+              - #594 deployed 19:37: `segment_parser` reads edinet 11, esef 11, cninfo 25, the
+                place row is in, and the Dagster services kept the roll's start times.
+              - A first deploy at 19:22 shipped main without #594, because I had not merged it;
+                reading `segment_parser` after the deploy is what showed it.
+            - Left: the re-reads drain through the EDINET and ESEF waves and the CNINFO floor; read
+              S100OCPU's and S100XTWY's served splits once their filers are read at 11.
             - **Follow-up:** E38477's gained regions join business and region labels
               (`デジタルコンサルティング事業APAC`). The figures are right; the names are mixed.
           - render a company with the new metric once its re-read lands (Toyota, Seven & i).

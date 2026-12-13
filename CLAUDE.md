@@ -7027,7 +7027,16 @@ muffin-ingest#250 and #251, muffin-deployment#591 and #592, muffin-ui#151. Notes
   filer tags a product under an extension whose name holds `Revenue`. Such a row reconciles to its
   tag, and as the first line to reconcile it was served: E04329's アグリ事業 (¥230 m, three segments
   at zero) above its ¥39,614 m, E02978's ¥14 m of bitcoin revenue above ¥8,905 m. Among lines
-  that reconcile, the one labelled as the metric now wins.
+  that reconcile, the one labelled as the metric now wins, with two limits found by the gates.
+  The first gate served E02643's gross trading volume (labelled `売上高`, tagged
+  `TotalTradingTransactionsIFRS`) over its `RevenueIFRS` line, so a tag naming the metric ranks
+  first. In Europe the label rule also reads totals (`Nettoomsättning`, `Totale ricavi`), which
+  are often the line before eliminations, so there the label decides nothing (muffin-ingest#254).
+  **A rule right for one regulator's vocabulary is gated per lane.**
+- **A DEPLOY SHIPS MAIN, NOT THE PR YOU MEANT.** The 19:22 deploy succeeded without the migration
+  it was dispatched for, because the PR was green and unmerged. Reading `segment_parser` and
+  `schema_migrations` after the deploy is what showed it. Merge, then dispatch, then read what the
+  migration should have changed.
 
 ## Running an OpenSandbox server locally
 
