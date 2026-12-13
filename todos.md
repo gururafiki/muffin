@@ -4977,8 +4977,8 @@ Decisions (the user, 2026-11-26):
           - One value changed: 600223 FY2005's two eliminations, one per half of a combined table,
             are summed into one partition-0 member.
         - **Shipped:** muffin-ingest#247 merged and rolled at 05:55; three ESEF runs that failed at
-          launch were re-executed. muffin-deployment#588 (CNINFO → 22) merged, deploy dispatched
-          05:57, ahead of the 07:35 floor.
+          launch were re-executed. muffin-deployment#588 (CNINFO → 22) deployed 05:57–06:10.
+          `segment_parser` reads cninfo 22, and the Dagster services kept the roll's start times.
         - **Next CNINFO rule:**
           - **Positive eliminations.** A gross subtotal, then the elimination printed positive,
             then the net total: 14 facts in 7 of the newest reports are unplaced, against 80 of 83
