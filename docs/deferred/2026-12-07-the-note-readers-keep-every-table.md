@@ -182,8 +182,22 @@ The gate numbers are in those migrations' headers. Five follow-ups found on the 
     - 600138 FY2006 also shows that the target, the largest stated total, is then the gross region
       total (2,884.65 m) rather than the net 2,865.81 m, which leaves its exactly reconciling
       industry split unplaced.
-    - The rule to try: negate an elimination where subtotal − elimination = the stated total
-      (checked by the arithmetic), and treat the gross total as restating, not stated.
+    - **Shipped as muffin-ingest#248 (rolled 2026-12-13 06:36) and CNINFO parser 23
+      (muffin-deployment#589).** An elimination printed positive is stored negative only when the
+      table's own sums say so:
+      - the rows since the last stated total, less it, equal the total; or
+      - it is the only thing between a gross stated total that restates the rows above it and the
+        net total, with gross − elimination = net. The gross total is then no stated total.
+
+      A printed minus sign is never flipped.
+    - Gate, against #247:
+      - Newest set: no split lost, 11 gained. Among them are 凤凰光学 FY2010, whose old test had
+        asserted nothing could be placed, and 城市传媒 FY2018.
+      - Targets: 6 gained (中青旅 FY2006 among them).
+      - In four reports only the elimination's sign changes, and it stays unplaced.
+    - Seen in the gate, not fixed: 600987 FY2010 (an older-form table) keeps `抵销` positive and
+      `抵销后` as members of a placed industry split, in both readers. Its path does not apply
+      `_TOTAL`.
   - **Still open: a composition group with no `分` label.** 义翘神州 (301047) heads a group
     `非常规业务与常规业务`, whose rows ran into 分地区 at partition 1, with the real regions at
     partition 2. Groups are recognised only by known labels. A figure-less heading line is hard to

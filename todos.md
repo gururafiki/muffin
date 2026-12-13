@@ -4979,11 +4979,15 @@ Decisions (the user, 2026-11-26):
         - **Shipped:** muffin-ingest#247 merged and rolled at 05:55; three ESEF runs that failed at
           launch were re-executed. muffin-deployment#588 (CNINFO → 22) deployed 05:57–06:10.
           `segment_parser` reads cninfo 22, and the Dagster services kept the roll's start times.
-        - **Next CNINFO rule:**
-          - **Positive eliminations.** A gross subtotal, then the elimination printed positive,
-            then the net total: 14 facts in 7 of the newest reports are unplaced, against 80 of 83
-            negative ones placed. 600138 FY2006 also takes the gross total as its target.
-          - The `分` label-less group of 义翘神州.
+        - **Positive eliminations, shipped the same morning.**
+          - muffin-ingest#248 rolled 06:36; the one run it failed was re-executed.
+          - muffin-deployment#589 (CNINFO → 23) deploy dispatched 06:39, before any floor run read
+            at 22.
+          - Gate against #247: no split lost, 17 gained (11 newest, 6 targets). In four reports
+            only the elimination's sign changes.
+        - **Left:**
+          - the `分` label-less group of 义翘神州;
+          - 600987 FY2010's older-form table, which keeps `抵销后` as a member.
         [Note](docs/deferred/2026-12-07-the-note-readers-keep-every-table.md) § Third pass.
   - [ ] 2026-12-06: **SEC's segment history read again** (raw now, history paced). **Decided
         the same evening:** DART's and NSE's histories are fetched again too (both parsers to
