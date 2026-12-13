@@ -5181,6 +5181,9 @@ Decisions (the user, 2026-11-26):
         6 securities; about 117 reports hold prose-shaped members, mostly 2006-2016. A suffix
         rule in `cn_pdf` that refuses a line starting `注`, gated over the held reports. Cause 9 of
         [the China note](docs/deferred/2026-11-27-what-china-s-segment-note-reader-cannot-read-yet.md).
+        **2026-12-13:** built on branch `cninfo-totals-and-three-year-tables`: a note under the
+        table ends it in every form (a lone `注`/`注1` marker does not). Gating with the branch's
+        other rules; see the 2026-12-13 CNINFO item above.
 - [ ] 7. D: ESEF via filings.xbrl.org; enable with coverage rows.
   - [x] 2026-11-28: validated against the API (nine filers; spec "Step 7, D: … validation").
   - [x] 2026-11-28: reader, provider, lane and tests (muffin-ingest#213), control rows and the
