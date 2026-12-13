@@ -5009,6 +5009,10 @@ Decisions (the user, 2026-11-26):
         night held it, and the four failed runs (two rolls) were re-executed. Pass 5 is launched
         when it ends. The ESEF re-read `hhtdpnvy` (173 runs) has not started: it queues behind
         pass 4 on `sql`, at −1, created later.
+        **06:02:**
+        - Pass 4: 76 of 78 runs done. Its last two (re-executions) queue behind ESEF's remaining
+          138 runs.
+        - Pass 5 `uhtdqtyv` launched at −1 behind them.
         [Note](docs/deferred/2026-12-06-every-sec-filing-is-read-again.md).
   - [x] The tagged-against-stored guard (option B)
         ([note](docs/deferred/2026-11-29-edinet-tags-its-business-segments.md)).

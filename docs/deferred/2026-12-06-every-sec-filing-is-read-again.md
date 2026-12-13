@@ -126,6 +126,10 @@ Decided (the user, 2026-12-06): **raw now, history paced.**
 - Raw on disk: `raw_sec_instance` is 10 GB after three passes and the raw re-read, so the remaining
   ~8 passes add ~20-25 GB, not the 60 GB a per-pass download figure suggests.
 - **Pass 4 is `nqgvzoyu`**, launched 22:03 at −1.
+- **2026-12-13 06:02:** pass 4 had 76 of 78 runs done. Its last two are re-executions of runs the
+  rolls failed; created later, they queue behind the ESEF re-read `hhtdpnvy` at the same priority.
+  Pass 5 (`uhtdqtyv`) was launched then, so no check-in has to start it, and it queues behind them.
+  A backfill queue is creation order within a priority, so the passes still run in sequence.
 
 ## Done when
 
