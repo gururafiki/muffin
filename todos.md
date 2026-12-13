@@ -5018,7 +5018,9 @@ Decisions (the user, 2026-11-26):
             the targets gained 5 splits and withdrew 4 wrong ones. muffin-ingest#249 rolled 08:06
             (one ESEF run re-executed). muffin-deployment#590 (CNINFO → 24) deploy dispatched
             08:08, while the floor's 43 runs were still queued.
-        - **Left:** the `分` label-less group of 义翘神州.
+        - **Left, for the next CNINFO batch (a bump is a full ~37 CPU-hour re-read, so batch):**
+          - `抵消合计` without `后` (600395 FY2014);
+          - 义翘神州's group with no `分` label, which occurs in no filer's newest report.
         [Note](docs/deferred/2026-12-07-the-note-readers-keep-every-table.md) § Third pass.
   - [ ] 2026-12-06: **SEC's segment history read again** (raw now, history paced). **Decided
         the same evening:** DART's and NSE's histories are fetched again too (both parsers to
