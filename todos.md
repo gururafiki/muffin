@@ -5002,6 +5002,15 @@ Decisions (the user, 2026-11-26):
         - Follow-ups found by the gates (E31977's layout, one stored line per (metric,
           period), CNINFO's 分地区 rows, EDINET's `EMEA`/`アセアン`, Aena):
           [note](docs/deferred/2026-12-07-the-note-readers-keep-every-table.md) § Third pass.
+  - [ ] 2026-12-13: **A segment's second revenue line is kept as its own metric** (the user's
+        decision: "Separate metric"). Toyota's 計 and Mondi's and Aena's gross segment revenue are
+        stored as `revenue_including_intersegment` at partition 0, beside the served split.
+        - muffin-deployment#591 (the metric row, an FK target) merged and deploying from 11:37.
+        - muffin-ingest#250 (the reader) open; gate `/tmp/claude-gate/gsr` started 11:33, over
+          every held EDINET and ESEF report.
+        - muffin-ui#151 (the label "Revenue incl. intersegment sales") open.
+        - Then: roll, then EDINET 9 → 10 and ESEF 8 → 9 (branch
+          `edinet-esef-read-again-keeping-the-second-revenue-line`).
   - [ ] 2026-12-13: **CNINFO totals read as members, and a three-year table read as regions**
         (muffin-ingest branch `cninfo-totals-and-three-year-tables`, from the 分地区 signature):
         `合计：` with a colon (伟思医疗's split was twice its revenue), `营业收入` alone (北京华联),
