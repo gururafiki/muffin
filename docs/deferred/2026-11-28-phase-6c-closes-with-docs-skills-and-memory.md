@@ -1,7 +1,7 @@
 # Phase 6c closes with docs, skills and memory
 
 Created 2026-11-28 · Planned in [the Phase 6c spec](../specs/2026-11-26-more-segment-sources.md),
-step 9, and Phase 6's step 10 · Status: **open**, partly done
+step 9, and Phase 6's step 10 · Status: **done 2026-12-13**, once the PRs it names merge
 
 ## Why
 
@@ -16,7 +16,26 @@ and skills.
   (2026-11-27 and 11-28).
 - `gate_reader.sh` in `dagster-pipeline-local-test` (muffin-ingest, 2026-11-26).
 
-## What to do
+## Done 2026-12-13
+
+- **Skills:**
+  - `dagster-pipeline-local-test`: the vocabulary snapshot and patch for gates, the classifier and
+    dating scripts (earlier); then gate load, reusing a base, tracing which line won
+    (muffin-ingest#255), and reading gained names by eye (#257).
+  - `market-diagnose` § 8: the signature queries.
+  - `muffin-deploy`: a roll fails runs launched during it.
+  - `market-health`: the segment yield query (muffin-deployment#597).
+- **Docs:**
+  - `docs/data-coverage.md`: Japan and Europe.
+  - muffin-ingest's README: six regulators (#256).
+  - muffin-deployment's README: the control tables (#596).
+- **Memory:** gate a reader rule per lane; merge before dispatching a deploy.
+- **Spec:** a summary since 11-29, and the yield re-measured with the recorded query.
+
+**Left from this note:** nothing. The guard gaps found while writing it have
+[their own note](2026-12-13-segment-control-rows-and-checks-are-not-guarded.md).
+
+## What to do (as planned 2026-11-28)
 
 1. **Skills:**
    - `dagster-pipeline-local-test`: gating a reader whose vocabulary is database rows. ESEF's
