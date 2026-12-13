@@ -4952,6 +4952,42 @@ Decisions (the user, 2026-11-26):
           - #246 merged (`c64ba59`) and rolled 02:53. Two SEC pass-4 runs failed at launch
             during the roll and were re-executed.
           - muffin-deployment#587 (EDINET -> 9) merged; deploy dispatched 02:57.
+        - **2026-12-13 check-in (12:47, read 12:50–13:05):**
+          - **SEC'S DAILY INDEX HAS STALLED SINCE 12-07: SEC STOPPED PUBLISHING `form.<date>.idx`.**
+            - `every_business_day_has_an_index` (ERROR) failed at 11:01 with 12-07 to 12-11
+              missing, and `muffin-dagster-check-regressed` has fired since 11:30.
+            - Every index run since 12-08 "succeeded" in ~10 s with "SEC has not published", so
+              Form 4 trades and the SEC filer triggers have stalled since 12-04.
+            - SEC's Q4 listing ends `form.*` at 12-04. 12-10 and 12-11 have only `company.*.idx`
+              and a new `index.*.json`, and 12-07 to 12-09 have no daily file at all.
+            - The quarterly `full-index/form.idx` holds every day.
+            - The obvious fix (recognise the new files) would mark 12-07 to 12-09 as holidays.
+            - Asked the user.
+              [Note](docs/deferred/2026-12-13-sec-stopped-publishing-daily-form-indexes.md).
+          - **CNINFO floor at 24:**
+            - Of the 43 runs created at 07:35: 6 SUCCESS, 1 FAILURE, 36 queued.
+            - The failure, `f03914d8` (09:12–09:42), was the run monitor's 1,800 s limit, hit in
+              stage 2. Stage 2 commits per report, so its reads are kept. Its message is not in
+              `user_message`; read the run's start and end times.
+            - Over the 7 finished runs: `report_answered` 437, `report_unasked` 1,737.
+            - CNINFO filings: 1,805 at 24, 56,939 behind.
+          - **EDINET at 9** (before #592): `edinet_reports_due` since 05:00 is 10 SUCCESS and
+            5 queued; filings 1,496 at 9, 24,496 behind.
+          - **SEC history:**
+            - Pass 4 `nqgvzoyu` (COMPLETED_FAILED): 77 SUCCESS. Its five failures were all
+              re-executed. The last child, `c3cd2be2` (re-executing `7b76b36e`, killed by the 08:06
+              roll), is still queued.
+            - Pass 5 `uhtdqtyv`: 78 queued at −2.
+          - **SEC wave:** `sec_filers_due` since 10:00 is 44 SUCCESS and 19 queued. The one the
+            12:44 roll killed was re-executed as `4433eb74`.
+          - **ESEF `hhtdpnvy`:** COMPLETED_SUCCESS. Its four failures were all re-executed; 0
+            filings behind 8 before #592.
+          - **Alerts since 08:00:**
+            - `muffin-dagster-run-failed`, from the rolls and the floor run's limit. The last failure
+              was 12:44, so it clears ~18:45.
+            - `muffin-dagster-check-regressed` since 11:30 (the SEC index, above).
+          - **Market-verify:** no run yet today (GitHub ran 12-12's at 18:42, success). Disk:
+            `/mnt/data` 52% (137 GB free).
         - **2026-12-13 check-in (07:52):**
           - **EDINET at 9:**
             - The version-8 wave (`eb42185f` and four more) ran 03:33–05:26.
