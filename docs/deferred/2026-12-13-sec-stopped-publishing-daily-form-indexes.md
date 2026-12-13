@@ -77,3 +77,19 @@ The user chose option 2, the quarterly full index. muffin-ingest#251:
   - 3.4 MB stored a day.
 - **Known gap:** a late-disseminated filing is filed under its filing date, so one dated a day
   already collected is not read. For Form 4, the quarter's insider data set replaces those rows.
+
+## The due sensor never read the backfilled days (2026-12-13)
+
+Found after the backfill: `every_business_day_has_an_index` passed, and `sec_filers_due` skipped
+every tick.
+
+- **Why.** Its cursor was the newest index DAY read. The full index collected 12-12 first, at
+  11:00, and the backfill of 12-07..12-11 landed at 13:41, behind the cursor. So the filers who
+  filed a 10-K or 10-Q on those days were never made due.
+- **Stopgap.** At 14:31 the cursor was reset to 2026-12-04 with GraphQL `setSensorCursor`.
+- **Fix (muffin-ingest#253).**
+  - The cursor is the event log's storage id of the last index materialisation read, so days are
+    read in the order they were collected.
+  - A date cursor is drained over the days after it, then replaced by a storage id.
+  - A day collected again is read again. That can only add filers, and a re-read of a day read
+    alone repeats run keys that Dagster skips.

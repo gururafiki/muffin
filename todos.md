@@ -4972,7 +4972,14 @@ Decisions (the user, 2026-11-26):
                   14:06–14:17. 12-07 had 452 named and answered, 1,147 trades inserted; 12-08 had
                   478 and 1,272. The counters sum.
               - `every_business_day_has_an_index` **SUCCEEDED** at 14:17:41, run for 12-12 by hand.
-              - Left: `sec_filers_due` reads the new days (cursor) and `check-regressed` clears.
+              - **`sec_filers_due` never read 12-07 to 12-11.** Its cursor was the newest day
+                read, 12-12, collected first at 11:00, so the backfilled days landed behind it.
+                The cursor was reset by hand to 2026-12-04 at 14:31 (`setSensorCursor`).
+                muffin-ingest#253 makes the cursor the event log's storage id, so a day
+                collected late is read when it lands. A date cursor is drained, then replaced.
+                Six mutations, all caught.
+              - Left: the 14:40 and 14:55 ticks read 12-07 to 12-12, #253 merges and rolls, and
+                `check-regressed` clears.
               [Note](docs/deferred/2026-12-13-sec-stopped-publishing-daily-form-indexes.md).
           - **CNINFO floor at 24:**
             - Of the 43 runs created at 07:35: 6 SUCCESS, 1 FAILURE, 36 queued.
