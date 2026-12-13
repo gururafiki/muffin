@@ -132,9 +132,43 @@ The gate numbers are in those migrations' headers. Five follow-ups found on the 
   member names, and `security_segment`'s key has no room for a second line. The reader now serves
   the line that reconciles on its own figures, so seven ESEF reports switched from gross to
   external revenue. Keeping both needs a second key (a line role), which is a model change.
-- **CNINFO puts numbered business lines on the geography axis.** The market-diagnose §8 query A
-  lists 363 CNINFO filings with members such as `1、物业管理`, `一、饲料` and `FDY长丝` on a
-  geography axis as well as on another kind. These are the 分地区 group's misread rows, a reader gap.
+- **CNINFO puts business lines on the geography axis.** The market-diagnose §8 query A lists 363
+  CNINFO filings with members such as `1、物业管理`, `一、饲料` and `FDY长丝` on a geography axis
+  as well as on another kind.
+
+  Measured more widely on 2026-12-13, as revenue rows sharing a member between 分地区 and another
+  axis: 1,464 filings and 1,699 members. 1,040 of the members contain 其他, leaving 487 filings
+  with a shared member that is not. Sampled, they fall into four kinds:
+  - **Eliminations named on both axes** (`公司内各业务分部相互抵销`, `内部抵消`, `分部间抵销`).
+    These are adjustments that should be classed as such.
+  - **A geography group holding the business split.** 1225123321's 分地区 partition 1 repeats its
+    分行业 lines, while its real regions (境内, `注境外`) sit at partition 2.
+  - **A total read as a member**: 1209855427 serves `营业收入` alone on 分产品 and on 分地区.
+  - **Compound business-by-region names**, such as `清洁能源业务—辽宁省内`. These are the filer's
+    own and legitimate.
+
+  Numbered geography members are mostly real places (`1、浙江省`), so numbering alone is no
+  signal. The first three kinds are reader gaps. Fixing them needs a CNINFO bump to 22, which is
+  cheap: the re-read keeps every PDF it fetches.
+
+  **2026-12-13, read on the documents (branch `cninfo-totals-and-three-year-tables`):**
+  - **Eliminations named on both axes are legitimate.** The filer prints the elimination row in
+    each table.
+  - **1225123321 (中国建筑 FY2025):** the regions are followed by a third table,
+    `近三年营业收入及占比情况` (revenue by industry over three years), which was read as more
+    regions. The note marker `注` beside 境外 was also fused into the name (`注境外`).
+  - **1209855427 (北京华联 FY2020):** `营业收入` is the only row under 分产品 and 分地区, so the
+    filer states no product or region split.
+  - **Totals read as members.** 伟思医疗 (688626) prints `合计：` with a colon, and its products
+    reconciled to twice its revenue. Other spellings filers give the total, each found as a placed
+    one-member split equal to its target: `合并` (12), `合计数` (5), `合并数` (2), `合计额` (1).
+  - **Still open: a composition group with no `分` label.** 义翘神州 (301047) heads a group
+    `非常规业务与常规业务`, whose rows ran into 分地区 at partition 1, with the real regions at
+    partition 2. Groups are recognised only by known labels. A figure-less heading line is hard to
+    tell from a wrapped name, and an arithmetic rule cannot tell a second geography breakdown from
+    another group. Measured over geography axes holding two complete splits: 58 filings have a
+    split with no place in it, mostly the totals above. The custom-group shape is rarer and
+    unmeasured.
 - **EDINET's place vocabulary lacks `EMEA` and `アセアン`.** Query A's 18 remaining EDINET filings
   are those.
 - **Aena's 2025 ESEF values changed slightly** between readers. Not yet explained.
