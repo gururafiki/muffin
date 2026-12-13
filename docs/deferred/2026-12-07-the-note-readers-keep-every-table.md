@@ -211,6 +211,17 @@ The gate numbers are in those migrations' headers. Five follow-ups found on the 
       - **Gate `cn6`:** newest set unchanged. Targets gained 5 splits and withdrew 4 wrong ones:
         two served `抵消后`, one reconciles to no stated total, and one lists a business beside its
         own products.
+  - **Next CNINFO batch, not bumped alone.**
+    - **The cost of a bump:** every bump makes CNINFO's whole history due. Stage 2 read the gate's
+      1,842 reports in about 2.4 s each, so a full re-read is roughly 37 CPU-hours, spread over
+      the floor's daily runs. A bump is cheap only before the floor reads at the current version.
+      Batch reader fixes, and bump once.
+    - **`抵消合计` without `后`:** 600395 (盘江股份) FY2014 prints its net total this way, after
+      `合计` and `内部抵消`. Read as a group's own row, its `{内部抵消, 抵消}` pair sits at
+      partition 2 beside the real split (煤炭, 电力) at partition 1. Across the gate, 26 members
+      are named `抵消`/`抵销` alone, and 25 of them are real eliminations (negative, placed). So
+      extend `_NET` to `抵[消销]后?` only in the total form (`抵消合计`), and gate it. One newest
+      report is affected.
   - **Still open: a composition group with no `分` label.** 义翘神州 (301047) heads a group
     `非常规业务与常规业务`, whose rows ran into 分地区 at partition 1, with the real regions at
     partition 2. Groups are recognised only by known labels. A figure-less heading line is hard to
