@@ -4824,7 +4824,8 @@ Decisions (the user, 2026-11-26):
         and MUFG's 業務粗利益. The 146 banks already serving a split their filing calls revenue
         (JPM, BAC, HSBC, HDFC Bank, SBI…) stay revenue, and China's banks are read as revenue
         from 营业收入 (ICBC ¥838,270 m). Cross-GAAP bank comparison stays a curation question.
-- [ ] 2b. **Banks' total income** (decided by the user 2026-11-27, under step 2 above; not built).
+- [x] 2b. **Banks' total income** (decided by the user 2026-11-27, under step 2 above; not built).
+      **Done:** `total_income` (#576), the UI (muffin-ui#146), the 14 axis rows and Santander (#581), and every figure kept (spec steps 1-5). The spec's step 6, docs, goes with step 9.
       Santander's `GrossProfit` and MUFG's 業務粗利益 as a `total_income` segment metric, scoped to
       what the filing does not call revenue:
       [the bank note](docs/deferred/2026-11-28-a-bank-s-segment-split-is-its-total-income.md).
@@ -4852,7 +4853,8 @@ Decisions (the user, 2026-11-26):
         ([note](docs/deferred/2026-12-04-a-negative-line-withholds-a-revenue-split-s-shares.md)).
         **Built 2026-12-06:** muffin-ui#147, live 08:02. The split is drawn in its own year (the
         user, 2026-12-06): 893 pages had segments and flow from different years.
-  - [ ] Santander's SEC `GrossProfit` as `total_income`, scoped to banks
+  - [x] Santander's SEC `GrossProfit` as `total_income`, scoped to banks
+        **Done 2026-12-06:** the scoped row shipped in muffin-deployment#581; the docs go with step 9.
         ([bank note](docs/deferred/2026-11-28-a-bank-s-segment-split-is-its-total-income.md)).
         **2026-12-06, measured:** no other SEC bank gains a split from GrossProfit, and Santander
         needs its own axis row and a partition preference. The user asked whether it generalises;
@@ -4896,7 +4898,8 @@ Decisions (the user, 2026-11-26):
         muffin-deployment#585 serves them, reads capex with および, and bumps EDINET 8 / ESEF 7.
         Gate: 199,169 figures added, 26 removed (all explained).
         [Note](docs/deferred/2026-12-12-a-read-table-s-other-lines-are-not-shown.md).
-  - [ ] 2026-12-12: **EDINET's and ESEF's re-read at 8 and 7**: EDINET drains by its due sensor
+  - [x] 2026-12-12: **EDINET's and ESEF's re-read at 8 and 7**: EDINET drains by its due sensor
+        **Superseded 2026-12-13:** both are read again at 11 (muffin-deployment#594); Japan Tobacco's page is rendered after that re-read.
         (~24 h), and ESEF needs a backfill of `esef_segment` over its grid. Then render Japan
         Tobacco's page (FY2025 business lines, read tables labelled), and run market-verify.
         [Note](docs/deferred/2026-12-12-a-read-table-s-other-lines-are-not-shown.md).
@@ -4931,7 +4934,8 @@ Decisions (the user, 2026-11-26):
           (51% used). ESEF re-read backfill `hhtdpnvy` at -1.
         - CNINFO re-reads through its floor (30-day spread). First tick 2026-12-13 07:35; read
           its counters.
-  - [ ] 2026-12-12: **muffin-ingest#246, a table split by a page break read as one** (EDINET).
+  - [x] 2026-12-12: **muffin-ingest#246, a table split by a page break read as one** (EDINET).
+        **Done 2026-12-13:** rolled 02:53, EDINET version 9 (muffin-deployment#587).
         - Gate against #244: 88 splits gained.
         - It lost two, both fixed since: E04873, whose unit sits between the halves, and
           E03134, whose unit row hides in a deeper header.
@@ -5128,7 +5132,8 @@ Decisions (the user, 2026-11-26):
           - render a company with the new metric once its re-read lands (Toyota, Seven & i).
           [Note](docs/deferred/2026-12-07-the-note-readers-keep-every-table.md) § Third pass,
           Aena.
-  - [ ] 2026-12-13: **CNINFO totals read as members, and a three-year table read as regions**
+  - [x] 2026-12-13: **CNINFO totals read as members, and a three-year table read as regions**
+        **Done 2026-12-13:** muffin-ingest#247/#248 with CNINFO 22/23; `抵消合计` followed in #254 (CNINFO 25).
         (muffin-ingest branch `cninfo-totals-and-three-year-tables`, from the 分地区 signature):
         `合计：` with a colon (伟思医疗's split was twice its revenue), `营业收入` alone (北京华联),
         `合并`/`合计数`/`合并数`/`合计额`, 中国建筑's `近三年营业收入及占比情况` read as regions,
@@ -5257,7 +5262,7 @@ Decisions (the user, 2026-11-26):
     - [x] Days `okspcmdd`: 122 of 122 SUCCESS (14:54-19:50, ~86 s each). **21,348 annual reports
           filed for 2,339 securities**, 2016-11-28..2026-11-26 (~2,000-2,300 a year), 21,345 unread;
           82,494 documents catalogued; raw 95 MB.
-    - [ ] Archives: every mapped filer added to the grid by hand at 15:20 (2,349 keys; the
+    - [x] Archives: every mapped filer added to the grid by hand at 15:20 (2,349 keys; the
           sensor's 14:17 tick ran before the registry). **`ntiipgwg` launched 20:00**:
           `raw_edinet_filings` alone over the grid, priority -1, ~235 runs; expected ~28 GB and
           ~33 h. Then `edinet_segment` over the grid (no request); read the counters and disk.
@@ -5270,7 +5275,7 @@ Decisions (the user, 2026-11-26):
           `600s`, and `cron_job_headroom()` reports bound 600); redesign only if the 7-day peak
           keeps climbing after Japan:
           [the spine note](docs/deferred/2026-11-28-the-segment-spine-refresh-nears-its-bound.md).
-    - [ ] ([Japan note](docs/deferred/2026-11-28-japan-s-history-loads-then-edinet-is-enabled.md), steps 6-8.)
+    - [x] ([Japan note](docs/deferred/2026-11-28-japan-s-history-loads-then-edinet-is-enabled.md), steps 6-8.)
           Schedules and the due sensor RUNNING in code (ingest PR), `edinet` enabled with its
           coverage rows (deployment PR), parity against Sony/MUFG/Honda's 20-F splits, kind audit.
       - [x] 2026-11-29: parity recorded; version 3 live 10:29 and read (`bemqbadx`); its signature
@@ -5296,7 +5301,8 @@ Decisions (the user, 2026-11-26):
             only (North America 55.6% …); **no business split is stored for FY2026**, so the note
             reader misses its 自動車 / 販売金融 table. Listed for the tagged-against-stored guard
             ([tags note](docs/deferred/2026-11-29-edinet-tags-its-business-segments.md)).
-      - [ ] 2026-12-04: **a new filer's history waits for an operator.** The 11-30 registry mapped
+      - [x] 2026-12-04: **a new filer's history waits for an operator.** The 11-30 registry mapped
+            **Verified 2026-12-13:** the check runs daily at 16:10 (`edinet_read_check`); it fails as a WARN while a bump drains, and never-read stayed 0.
             297 filers (almost all promotions); their 2,060 reports were filed and the due sensor
             skips any history over 1,000 reports. The check runs only when `edinet_segment`
             materialises and is still a WARN. Recovered by hand (`jiknfeii`, 23 chunks). **Decided
@@ -5383,7 +5389,8 @@ Decisions (the user, 2026-11-26):
         components, traditional characters, no digits, ABC and BoCom uninvestigated, 18 main
         tables that do not reconcile):
         `docs/deferred/2026-11-27-what-china-s-segment-note-reader-cannot-read-yet.md`.
-  - [ ] Found 2026-11-27: a footnote line (`注：…`) is joined as a suffix onto the last row's
+  - [x] Found 2026-11-27: a footnote line (`注：…`) is joined as a suffix onto the last row's
+        **Done 2026-12-13:** shipped in muffin-ingest#247 (a note under the table ends it).
         name (`cninfo:其他地区注：2025`, `cninfo:商品及其他注：2、2015年度…`). 6 served rows over
         6 securities; about 117 reports hold prose-shaped members, mostly 2006-2016. A suffix
         rule in `cn_pdf` that refuses a line starting `注`, gated over the held reports. Cause 9 of
