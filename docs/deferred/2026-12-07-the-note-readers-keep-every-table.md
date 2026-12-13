@@ -231,7 +231,17 @@ The gate numbers are in those migrations' headers. Five follow-ups found on the 
     unmeasured.
 - **EDINET's place vocabulary lacks `EMEA` and `アセアン`.** Query A's 18 remaining EDINET filings
   are those.
-- **Aena's 2025 ESEF values changed slightly** between readers. Not yet explained.
+- **Aena's 2025 ESEF values changed slightly between readers: explained 2026-12-13, the Mondi
+  shape again.**
+  - Aena prints both total segment revenue (sales to other segments included) and revenue from
+    external customers. The two differ only where a segment sells to the others: ADI 3,754 against
+    3,559, Aeronáutico 3,297,034 against 3,297,022, Comercial 1,929,692 against 1,929,687
+    (thousand euros).
+  - Both lines reconcile within tolerance. Since #244 the reader serves the line that reconciles on
+    its own figures, the external one; #243 served the total.
+  - **Nothing is misread, but one line is lost either way:** `security_segment` holds one value per
+    (member, metric, period). That is against the user's rule that every relevant figure is kept,
+    and the decision is the user's (2026-12-13).
 
 Query A for SEC (177 filings) lists regional reportable segments (`amt:PropertyAfricaMember`,
 `apa:NorthSeaMember`), which are legitimate.
