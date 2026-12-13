@@ -113,3 +113,31 @@ Still to do: the Nordic vocabulary (`elimine- ringar`, `koncern- justeringar`, `
 `yhteensä`, `segmentit yhteensä`: tens of rows in a handful of filers, measured 2026-12-12), now that
 an elimination keeps its figure; whether a nil cell counts as a member when two readings are
 compared (E00250); and CNINFO's skipped groups.
+
+## Third pass, 2026-12-12/13 (muffin-ingest#244, #246)
+
+Shipped:
+- #244, the table-period rule and footnote pieces, rolled 2026-12-12 23:22. ESEF's re-read is
+  version 8.
+- #246, page-split tables joined, rolled 2026-12-13 02:53. EDINET's re-read is version 9
+  (muffin-deployment#587).
+
+The gate numbers are in those migrations' headers. Five follow-ups found on the way, none blocking:
+
+- **E31977's page-split halves are not joined.** Its layout fails #246's join test. The base
+  reader's partial split of the right half (placed against an "other sales" subtotal tag) is
+  withdrawn, so nothing wrong is served, but neither is its split.
+- **Only one matched line per (metric, period) can be stored.** Mondi prints both external revenue
+  and gross segment revenue, and both reconcile (the gross one through its elimination). They share
+  member names, and `security_segment`'s key has no room for a second line. The reader now serves
+  the line that reconciles on its own figures, so seven ESEF reports switched from gross to
+  external revenue. Keeping both needs a second key (a line role), which is a model change.
+- **CNINFO puts numbered business lines on the geography axis.** The market-diagnose §8 query A
+  lists 363 CNINFO filings with members such as `1、物业管理`, `一、饲料` and `FDY长丝` on a
+  geography axis as well as on another kind. These are the 分地区 group's misread rows, a reader gap.
+- **EDINET's place vocabulary lacks `EMEA` and `アセアン`.** Query A's 18 remaining EDINET filings
+  are those.
+- **Aena's 2025 ESEF values changed slightly** between readers. Not yet explained.
+
+Query A for SEC (177 filings) lists regional reportable segments (`amt:PropertyAfricaMember`,
+`apa:NorthSeaMember`), which are legitimate.

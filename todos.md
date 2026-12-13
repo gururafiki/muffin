@@ -4941,12 +4941,24 @@ Decisions (the user, 2026-11-26):
           the deepest header row that names anything.
         - What is still gone is the consolidated column `連結財務諸表計上額(注)x`, once stored as a
           segment member: a fix.
-        - Final gate `/tmp/claude-gate/g246h`, during the night.
-        - **After the 2026-12-13 price night:** merge, roll, then deploy EDINET's bump to 9, so
-          EDINET is re-read once, with both.
-        - Its re-read runs at priority 0 through `edinet_reports_due`, so never during the
-          night.
+        - Final gate `/tmp/claude-gate/g246h` (00:19), over all 25,991 reports:
+          - 86 splits gained, 0 lost.
+          - 180 facts gone, all the consolidated column (two spellings plus `連結財務書表`).
+          - Kubota unchanged; E03134 42 -> 77 placed facts; E04873 both years in all ten reports.
+          - 30 year moves backed by neither date: E02682, E03530 and E05504, where the old reader
+            read one of two adjacent tables. The new figures agree with the neighbouring reports'.
+        - **2026-12-13 check-in (02:47):**
+          - The price night was clean (100 of 100).
+          - #246 merged (`c64ba59`) and rolled 02:53. Two SEC pass-4 runs failed at launch
+            during the roll and were re-executed.
+          - muffin-deployment#587 (EDINET -> 9) merged; deploy dispatched 02:57.
+        - The re-read runs as `edinet_reports_due` history waves at **priority −1**, not 0 as
+          written here before. Five wave runs from the version-8 bump (22:47) queue behind SEC
+          pass 4; they read with the new reader and are due again at 9.
         - E31977's halves are not joined (a layout to look at).
+        - Follow-ups found by the gates (E31977's layout, one stored line per (metric,
+          period), CNINFO's 分地区 rows, EDINET's `EMEA`/`アセアン`, Aena):
+          [note](docs/deferred/2026-12-07-the-note-readers-keep-every-table.md) § Third pass.
   - [ ] 2026-12-06: **SEC's segment history read again** (raw now, history paced). **Decided
         the same evening:** DART's and NSE's histories are fetched again too (both parsers to
         21), and SEC's instance lane takes CNINFO's 5xx rule (skip a document's 5xx, stop after
@@ -4967,6 +4979,10 @@ Decisions (the user, 2026-11-26):
         launched 11:11 and ran 78 of 78 by 16:00. About seven passes remain; each check-in
         launches the next. Pass 3 `rutrpamj` (16:41–22:02) read 8,823 instances, with 68,965
         left; pass 4 `nqgvzoyu` launched 22:03.
+        **2026-12-13 02:55:** pass 4 is 47 of 78 runs done, with 30 queued and 1 running. The
+        night held it, and the four failed runs (two rolls) were re-executed. Pass 5 is launched
+        when it ends. The ESEF re-read `hhtdpnvy` (173 runs) has not started: it queues behind
+        pass 4 on `sql`, at −1, created later.
         [Note](docs/deferred/2026-12-06-every-sec-filing-is-read-again.md).
   - [x] The tagged-against-stored guard (option B)
         ([note](docs/deferred/2026-11-29-edinet-tags-its-business-segments.md)).
