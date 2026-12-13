@@ -327,3 +327,31 @@ It took three gate rounds. Each round found something the tests could not:
 the running reader's behaviour and stays so; whether a nil cell should count is for the next reader
 round. Next for step 5: the Nordic vocabulary (`elimine- ringar`, `konsern`, `yhteensä`), now that
 an elimination keeps its figure, then CNINFO's skipped groups.
+
+## As built — the second revenue line (2026-12-13)
+
+**The user's decision: "Separate metric".** Some note tables print revenue twice per segment, once
+from external customers and once with sales to the other segments included. Examples are Toyota's
+計, and Mondi's and Aena's segment revenue before eliminations. The reader serves one line per
+(metric, period), so the other line was lost. It is now stored as
+`revenue_including_intersegment`.
+
+- **Model:** the metric row (muffin-deployment#591). The facts sit at partition 0, so they never
+  compete with the served split, and they reach "More from the filing" through
+  `security_segment_other`. The label is "Revenue incl. intersegment sales" (muffin-ui#151).
+- **Reader (muffin-ingest#250):** a line counts as the served line's total only when:
+  - it has the same members, none smaller and one larger; or
+  - for Toyota's rows, it equals the two lines above it added, to the unit.
+
+  One second line is kept per period, with its adjustments.
+- **Gate over every held report:**
+  - EDINET 25,991: 14,232 gain the metric (128,046 facts), and no served fact changes.
+  - ESEF 3,697: 226 gain it (1,959 facts).
+- **Two defects found by the first gate run, both fixed in #250:**
+  - A second line from a table the first-table rule drops (Seven & i's segments by location) now
+    leaves with that table's revenue.
+  - A list of note numbers no longer sets a table's number convention. Aker Solutions' operating
+    income had been served at 931 bn NOK for 931 m.
+- **Re-read:** EDINET → 10 and ESEF → 9 (muffin-deployment#592), after the roll at 12:44 UTC.
+- **Left:** Aker's FY2022 report, and EDINET splits served from a mostly-zero line. See the note's
+  § Third pass, Aena.

@@ -242,6 +242,35 @@ The gate numbers are in those migrations' headers. Five follow-ups found on the 
   - **Nothing is misread, but one line is lost either way:** `security_segment` holds one value per
     (member, metric, period). That is against the user's rule that every relevant figure is kept,
     and the decision is the user's (2026-12-13).
+  - **Decided 2026-12-13, "Separate metric", and shipped the same day.** The second line is stored
+    as `revenue_including_intersegment` (muffin-deployment#591) at partition 0. It appears under
+    "More from the filing", labelled "Revenue incl. intersegment sales" (muffin-ui#151).
+    - **When a line counts as the second line** (muffin-ingest#250): it has the served line's
+      members, none smaller and one larger. Alternatively, as with Toyota's 計, it is the two lines
+      above it added to the unit. One second line per period; its adjustments are kept with it.
+    - **Gate `/tmp/claude-gate/gsr2`, over every held report:**
+      - EDINET 25,991: 14,232 gain the metric (128,046 facts) and no served fact changes. In 23,540
+        of 27,572 (axis, period) groups the second line totals the served split exactly.
+      - ESEF 3,697: 226 gain it (1,959 facts).
+    - **The first gate run found two defects, both fixed in #250:**
+      - Seven & i's segments by location, read on the business axis after its business segments,
+        lost their revenue to the first-table dedupe while their never-placed 計 line passed on its
+        own key. The second line now dedupes under `revenue`. The per-member check, "an adjustment
+        moving by more than the intersegment sales", went from 138 to 0.
+      - Aker Solutions' note numbers (`10.11.12.17`) put its tables in the point convention, so
+        every figure under 1,000 was 1,000× too large. Operating income was served as 931 bn NOK
+        for 931 m, which predates this work. Several marks of one kind are now a figure only as
+        thousands groups of three. Aker's FY2023–FY2025 served figures are corrected.
+    - **Open:** Aker's FY2022 report is still misread (`revenue 12`, Subsea operating income `2`),
+      identically under the running reader. It is another shape, not yet traced.
+    - **An existing defect the second line exposes, not caused by it:** some EDINET splits are
+      served from a line that is mostly zero, while the real revenue is the second line.
+      - S100OCPU serves その他事業 229.7 m against a second line of 39.6 bn.
+      - S100XTWY serves 14 m against 8,904 m, which equals its geography split.
+      - 70 (axis, period) groups have a second line 1.5× their served split or more.
+      - The served line wins because it reconciles to some tagged figure. A served split far below
+        the company's revenue is the signature to query.
+    - EDINET → 10 and ESEF → 9 (muffin-deployment#592), after #250 rolled at 12:44 UTC.
 
 Query A for SEC (177 filings) lists regional reportable segments (`amt:PropertyAfricaMember`,
 `apa:NorthSeaMember`), which are legitimate.

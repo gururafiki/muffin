@@ -5005,12 +5005,23 @@ Decisions (the user, 2026-11-26):
   - [ ] 2026-12-13: **A segment's second revenue line is kept as its own metric** (the user's
         decision: "Separate metric"). Toyota's 計 and Mondi's and Aena's gross segment revenue are
         stored as `revenue_including_intersegment` at partition 0, beside the served split.
-        - muffin-deployment#591 (the metric row, an FK target) merged and deploying from 11:37.
-        - muffin-ingest#250 (the reader) open; gate `/tmp/claude-gate/gsr` started 11:33, over
-          every held EDINET and ESEF report.
-        - muffin-ui#151 (the label "Revenue incl. intersegment sales") open.
-        - Then: roll, then EDINET 9 → 10 and ESEF 8 → 9 (branch
-          `edinet-esef-read-again-keeping-the-second-revenue-line`).
+        - muffin-deployment#591 (the metric row, an FK target) deployed 11:37–11:50.
+        - muffin-ui#151 (the label "Revenue incl. intersegment sales") merged at 12:20.
+        - **muffin-ingest#250 (the reader)** rolled at 12:44. One SEC filer run was killed and
+          re-executed as `4433eb74`.
+          - Gate `gsr2` over every held report: EDINET 14,232 of 25,991 gain the metric with no
+            served fact changed; ESEF 226 of 3,697.
+          - The first run (`gsr`) found two defects, both fixed before merging:
+            - Seven & i's location table leaked its 計 onto the business axis.
+            - Aker Solutions' note numbers misread every figure under 1,000 (operating income served
+              at 931 bn NOK for 931 m).
+        - muffin-deployment#592 (EDINET → 10, ESEF → 9) is open, to deploy after the roll.
+        - Left:
+          - Aker's FY2022 report (another misread shape);
+          - EDINET splits served from a mostly-zero line (S100OCPU, S100XTWY; 70 groups at ≥1.5×);
+          - render a company with the new metric once its re-read lands (Toyota, Seven & i).
+          [Note](docs/deferred/2026-12-07-the-note-readers-keep-every-table.md) § Third pass,
+          Aena.
   - [ ] 2026-12-13: **CNINFO totals read as members, and a three-year table read as regions**
         (muffin-ingest branch `cninfo-totals-and-three-year-tables`, from the 分地区 signature):
         `合计：` with a colon (伟思医疗's split was twice its revenue), `营业收入` alone (北京华联),
