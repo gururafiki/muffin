@@ -7026,7 +7026,7 @@ muffin-ingest#250 and #251, muffin-deployment#591 and #592, muffin-ui#151. Notes
   revenue by product within each segment states some product rows in one segment alone, and a
   filer tags a product under an extension whose name holds `Revenue`. Such a row reconciles to its
   tag, and as the first line to reconcile it was served: E04329's アグリ事業 (¥230 m, three segments
-  at zero) above its ¥39,614 m, Metaplanet's ¥14 m of bitcoin revenue above ¥8,905 m. Among lines
+  at zero) above its ¥39,614 m, E02978's ¥14 m of bitcoin revenue above ¥8,905 m. Among lines
   that reconcile, the one labelled as the metric now wins.
 
 ## Running an OpenSandbox server locally
