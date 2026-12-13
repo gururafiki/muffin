@@ -162,6 +162,28 @@ The gate numbers are in those migrations' headers. Five follow-ups found on the 
   - **Totals read as members.** 伟思医疗 (688626) prints `合计：` with a colon, and its products
     reconciled to twice its revenue. Other spellings filers give the total, each found as a placed
     one-member split equal to its target: `合并` (12), `合计数` (5), `合并数` (2), `合计额` (1).
+  - **Shipped as muffin-ingest#247 (rolled 2026-12-13 05:55) and CNINFO parser 22
+    (muffin-deployment#588).** The gate covered each filer's newest held report (1,751) and the 91
+    held targets.
+    - Newest set: 1,744 reports unchanged, no value changed.
+      - 6 totals withdrawn from one-member splits.
+      - 1 single-industry split gained (伟思医疗).
+      - 600229 FY2018's split withdrawn. It carried `小计：` as a member beside its own parts.
+    - Targets: 中国建筑's 分地区 is 境内/境外 at partition 1, and 5 splits were gained.
+    - One value changed: 600223 FY2005 prints a combined industry/product table with an
+      elimination in each half. Both halves read onto 分行业, so the two eliminations are now one
+      partition-0 member carrying their sum.
+  - **Exposed by #247: positive eliminations.** Some tables print a gross subtotal (`小计`, or
+    `合计` before the elimination), then the elimination as a positive number (`内部抵消数`), then
+    the net total. With the totals now recognised, the members reconcile to the gross subtotal but
+    not to the net total, so they stay at partition 0. Before, they were served double-counted.
+    - Over the newest set, 14 such facts in 7 reports are unplaced, against 80 of 83 negative
+      eliminations placed.
+    - 600138 FY2006 also shows that the target, the largest stated total, is then the gross region
+      total (2,884.65 m) rather than the net 2,865.81 m, which leaves its exactly reconciling
+      industry split unplaced.
+    - The rule to try: negate an elimination where subtotal − elimination = the stated total
+      (checked by the arithmetic), and treat the gross total as restating, not stated.
   - **Still open: a composition group with no `分` label.** 义翘神州 (301047) heads a group
     `非常规业务与常规业务`, whose rows ran into 分地区 at partition 1, with the real regions at
     partition 2. Groups are recognised only by known labels. A figure-less heading line is hard to

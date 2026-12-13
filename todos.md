@@ -4964,10 +4964,26 @@ Decisions (the user, 2026-11-26):
         `合计：` with a colon (伟思医疗's split was twice its revenue), `营业收入` alone (北京华联),
         `合并`/`合计数`/`合并数`/`合计额`, 中国建筑's `近三年营业收入及占比情况` read as regions,
         a lone `注` fused into a name, and a short `注：…` note joined onto the last name (cause 9
-        of the China note). Gate over every filer's newest held report plus 491 target reports,
-        launched 03:27 at `/tmp/claude-gate/cn2`. If clean, ship the bump to 22
-        before the CNINFO floor's 07:35 tick, so its re-read reads each report once. A composition
-        group with no `分` label (义翘神州) stays open.
+        of the China note). Gate `/tmp/claude-gate/cn2` (03:27–04:15) over each filer's newest held
+        report (1,751) plus the 91 held targets:
+        - **Newest set:** 1,744 unchanged and 7 changed, with no value changed.
+          - 6 totals withdrawn from one-member splits.
+          - 伟思医疗's single industry gained.
+          - 600229 FY2018's double-counted split (`小计` beside its parts) withdrawn, its rows at
+            partition 0.
+        - **Targets:**
+          - 中国建筑 serves 境内/境外 alone.
+          - Note suffixes are gone, and 5 splits were gained.
+          - One value changed: 600223 FY2005's two eliminations, one per half of a combined table,
+            are summed into one partition-0 member.
+        - **Shipped:** muffin-ingest#247 merged and rolled at 05:55; three ESEF runs that failed at
+          launch were re-executed. muffin-deployment#588 (CNINFO → 22) merged, deploy dispatched
+          05:57, ahead of the 07:35 floor.
+        - **Next CNINFO rule:**
+          - **Positive eliminations.** A gross subtotal, then the elimination printed positive,
+            then the net total: 14 facts in 7 of the newest reports are unplaced, against 80 of 83
+            negative ones placed. 600138 FY2006 also takes the gross total as its target.
+          - The `分` label-less group of 义翘神州.
         [Note](docs/deferred/2026-12-07-the-note-readers-keep-every-table.md) § Third pass.
   - [ ] 2026-12-06: **SEC's segment history read again** (raw now, history paced). **Decided
         the same evening:** DART's and NSE's histories are fetched again too (both parsers to
