@@ -4973,7 +4973,9 @@ Decisions (the user, 2026-11-26):
               retracted.
             - Pruned reports come back at ~64 a run, so the re-fetch takes ~5–6 days of floors.
             - **Risk:** a chunk holding more reports on disk than this one's 183 (average ~390) puts
-              stage 2 past the limit, and the run monitor ends it. Check today's runs for
+              stage 2 past the limit, and the run monitor ends it. Stage 2 commits one
+              transaction per report, so a stopped run keeps what it read and the next floor
+              continues; the cost is a `muffin-dagster-run-failed` alert. Check today's runs for
               "Exceeded maximum runtime".
             - The 43 runs take ~19 h in series, about to 03:30 tomorrow, behind scheduled work.
           - **Queue order:** all at −1, oldest first. SEC pass 5's 78 runs (created 06:02) were
