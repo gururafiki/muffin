@@ -4985,6 +4985,16 @@ Decisions (the user, 2026-11-26):
             failure was 06:36, so it clears ~12:40.
           - **Market-verify:** last run 12-12 18:42, success. Disk: `/mnt/data` 51% (139 GB
             free).
+          - **pg_cron headroom** (`cron_job_headroom()`, slowest run per day; the alert fires at
+            two-thirds of the bound):
+            - `muffin-universe` went 54 s (12-05) → 102 (12-11) → 180 (12-12) → 175 (12-13) of
+              300, so 25 s under the 200 s alert.
+            - `muffin-coverage` 181/300 on 12-12, 120 today; `muffin-segment-spine` 226/600 on
+              12-12.
+            - The 12-12/13 peaks coincide with the re-reads and the gate containers loading the
+              node. Re-measure on a quiet day before raising a bound.
+            - If `muffin-universe` passes 200 with nothing else running, time its parts with the
+              `do`-block method recorded on 11-08.
         - The re-read runs as `edinet_reports_due` history waves at **priority −1**, not 0 as
           written here before. Five wave runs from the version-8 bump (22:47) queue behind SEC
           pass 4; they read with the new reader and are due again at 9.
