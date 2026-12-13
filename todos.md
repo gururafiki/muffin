@@ -5476,7 +5476,20 @@ Decisions (the user, 2026-11-26):
         after Japan and banks' total income). Plan and build Taiwan: Traditional-Chinese `cn_pdf`
         vocabulary, MOPS registry and
         lane, XBRL revenue anchor, gate over held reports, tiny subset live.
-- [ ] 9. Docs, skills, memory (with Phase 6's step 10):
+    - [x] 2026-12-13: planned, [spec](docs/specs/2026-12-13-taiwan-segments.md). Measured from the
+          node: one list request per company returns every report since FY2013; ~1.3 MB/s; MOPS
+          refuses at ~15 requests/min (`查詢過量`), 7 s pacing held. The user decided: FY2013 on,
+          all 524 equities with a `.TW`/`.TWO` symbol, financial holdings deferred
+          ([note](docs/deferred/2026-12-13-taiwan-s-financial-holdings-list-no-reports-of-their-own.md)),
+          verification by the note's own total and stored revenue (no XBRL anchor).
+    - [ ] Build, by the spec's rollout ([the Taiwan note](docs/deferred/2026-11-28-taiwan-s-segment-note-is-in-its-pdf-reports.md)):
+          1. muffin-deployment: control rows, `mops` vocabulary, `/mops/` cache location;
+          2. muffin-ingest: provider, facets, `cn_note` dialect (China unchanged by gate),
+             `cn_child` reader, defs, tests;
+          3-4. tiny subset live (2317, 2308, 1301), registry, FY2013+ drain, enable `mops`, floor
+             on; yield against 156 / $2.03 T;
+          5. muffin-ui: `memberLabel` passes `mops:` through; Hon Hai rendered.
+- [x] 9. Docs, skills, memory (with Phase 6's step 10):
       [the closing note](docs/deferred/2026-11-28-phase-6c-closes-with-docs-skills-and-memory.md).
       **2026-12-13:** the READMEs (muffin-ingest#256: six regulators; muffin-deployment#596: the
       control tables, and the market schema's writers), the gate skill (muffin-ingest#255), the
