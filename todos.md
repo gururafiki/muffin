@@ -4967,8 +4967,12 @@ Decisions (the user, 2026-11-26):
                 peak), 3,309–4,083 filings a day.
               - The roll interrupted the CNINFO floor run `8c9e795b`, re-executed as `673c0619`.
               - Backfill `okgxxqin` (index plus Form 4s, 12-07 to 12-11) launched at 13:41.
-              - Left: confirm `every_business_day_has_an_index` passes, the Form 4 counters sum,
-                and `sec_filers_due` reads the new days.
+                - The index run took 21 s: 5 days, 1 call.
+                - Form 4 runs waited for `sql` behind the CNINFO floor run (by design), then ran
+                  14:06–14:17. 12-07 had 452 named and answered, 1,147 trades inserted; 12-08 had
+                  478 and 1,272. The counters sum.
+              - `every_business_day_has_an_index` **SUCCEEDED** at 14:17:41, run for 12-12 by hand.
+              - Left: `sec_filers_due` reads the new days (cursor) and `check-regressed` clears.
               [Note](docs/deferred/2026-12-13-sec-stopped-publishing-daily-form-indexes.md).
           - **CNINFO floor at 24:**
             - Of the 43 runs created at 07:35: 6 SUCCESS, 1 FAILURE, 36 queued.
@@ -5058,11 +5062,16 @@ Decisions (the user, 2026-11-26):
             - Aker Solutions' note numbers misread every figure under 1,000 (operating income served
               at 931 bn NOK for 931 m).
         - muffin-deployment#592 (EDINET → 10, ESEF → 9) deployed 13:05–13:20.
-        - **Aker FY2022: a `Notes` column cell (`10, 11`) voted the table's convention.** Fixed in
-          muffin-ingest#252 (a notes column casts no vote). Gate: one ESEF report changes, Aker
-          FY2022, corrected. muffin-deployment#593 (ESEF → 10) merges after the roll.
+        - **Two cells voted an ESEF table into the wrong number convention,** and every figure
+          read 1,000× small. muffin-ingest#252, rolled 14:19, fixes both:
+          - Aker FY2022's `Notes` column `10, 11`: a notes column now casts no vote.
+          - Universal Music Group's split English date `31, 2025`: an English date tail is now a
+            date.
+          - Gate over 3,697 ESEF reports: 3 change (Aker FY2022, UMG FY2024 and FY2025), all
+            corrections, with no placed fact lost.
+          - The roll interrupted CNINFO floor run `f1ca6e33`, re-executed as `bb5d6854`.
+          - muffin-deployment#593 (ESEF → 10) is deploying from 14:20.
         - Left:
-          - 724500GJBUL3D9TW9Y18 (NL), Corporate centre operating income unscaled (another shape);
           - EDINET splits served from a mostly-zero line (S100OCPU, S100XTWY; 70 groups at ≥1.5×);
           - render a company with the new metric once its re-read lands (Toyota, Seven & i).
           [Note](docs/deferred/2026-12-07-the-note-readers-keep-every-table.md) § Third pass,

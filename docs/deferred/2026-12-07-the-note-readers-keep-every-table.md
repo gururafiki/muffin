@@ -270,9 +270,11 @@ The gate numbers are in those migrations' headers. Five follow-ups found on the 
         prints `111, 0`, so a member was named `111, 0` and a Swedish geography split was lost.
       - Gate over 3,697 ESEF reports: one report changes, Aker FY2022, corrected. ESEF → 10
         (muffin-deployment#593).
-    - **Open: 724500GJBUL3D9TW9Y18 (NL), FY2024 and FY2025.** The running reader stores Corporate
-      centre's operating income as `-336` at partition 0, unscaled. The rejected broad rule placed
-      it at −336 m, so some spaced cell outside a notes column decides its convention. Not traced.
+    - **Universal Music Group (724500GJBUL3D9TW9Y18), FY2024 and FY2025: the same family again.**
+      Its header splits "Year ended December 31, 2025" over two rows, so a cell reads `31, 2025`,
+      which voted the comma decimal. An English date tail (day, comma, space, year) is now a date.
+      #252 again; gate: UMG's segment operating income placed at the right scale (Corporate centre
+      −336 m).
     - **An existing defect the second line exposes, not caused by it:** some EDINET splits are
       served from a line that is mostly zero, while the real revenue is the second line.
       - S100OCPU serves その他事業 229.7 m against a second line of 39.6 bn.
