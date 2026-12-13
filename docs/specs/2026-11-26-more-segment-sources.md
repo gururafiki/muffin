@@ -1108,3 +1108,32 @@ by `ugbscsac` (172 runs, 0 failed; 356 rows changed, 495 retracted). In producti
 
 `esef` was enabled by muffin-deployment#564 (deployed at 23:01, 10 coverage countries). Its
 registry and floor schedules went RUNNING with muffin-ingest#216 (rolled at 23:06).
+
+### Since 2026-11-29: the readers, read again (summary, 2026-12-13)
+
+The steps above built and enabled the lanes. What followed is recorded where it was decided; in
+short:
+
+- **Banks' total income** (2b): `total_income` as a split's measure where a bank states no revenue
+  line (muffin-deployment#576, muffin-ui#146), the 14 filer-defined axes and Santander's scoped
+  `GrossProfit` (#581). See [the bank note](../deferred/2026-11-28-a-bank-s-segment-split-is-its-total-income.md).
+- **Every segment figure is kept** (the user, 2026-12-06 and 12-07): unplaced figures, every
+  adjustment column and every note table as printed, shown under Business lines.
+  See [that spec](2026-12-06-every-segment-figure-is-kept.md).
+- **The note readers were corrected by their gates**: table-period dating (#244), tables split by a
+  page break (#246), Europe's number conventions (#250, #252), the second revenue line as its own
+  metric (#250), and on 2026-12-13 the ranking among lines that reconcile (#254). The final
+  parser versions: EDINET 11, ESEF 11, CNINFO 25, DART 21, NSE 21, SEC 21.
+- **Re-reads drain** through each lane's due sensor or floor, and SEC's history in paced passes.
+
+**Yield, re-measured 2026-12-13 with a recorded query** (`market-health`, "segment yield"): large
+equities (over $2 bn) with no placed revenue split for a fiscal year ending 2023 or later.
+
+| Date | Large equities with no split | Cap |
+|---|---|---|
+| 2026-12-13 | **2,105** of 5,891 | **$31.56 T** |
+
+The readings above came from a query nobody recorded, so this one starts a comparable series
+rather than extending theirs. The largest gaps: India 183 ($1.68 T), the US 170 ($1.44 T), China
+167 ($4.61 T), Taiwan 156 ($1.78 T, step 8b), Australia 109, Canada 107, Germany 98 and Switzerland
+94 (neither indexed by filings.xbrl.org).

@@ -5478,6 +5478,13 @@ Decisions (the user, 2026-11-26):
         lane, XBRL revenue anchor, gate over held reports, tiny subset live.
 - [ ] 9. Docs, skills, memory (with Phase 6's step 10):
       [the closing note](docs/deferred/2026-11-28-phase-6c-closes-with-docs-skills-and-memory.md).
+      **2026-12-13:** the READMEs (muffin-ingest#256: six regulators; muffin-deployment#596: the
+      control tables, and the market schema's writers), the gate skill (muffin-ingest#255), the
+      spec's summary since 11-29 and a recorded yield query.
+  - [ ] 2026-12-13: **segment control rows are writable by `ingest_rw`, and CNINFO's, DART's, NSE's
+        and ESEF's queue checks never alert** (all WARN). List the lanes' write targets, revoke
+        the rest as migration 207 does, and raise never-read to ERROR after measuring each queue.
+        [Note](docs/deferred/2026-12-13-segment-control-rows-and-checks-are-not-guarded.md).
 
 ### Phases 7-8 — derived and serving, then retirement — not started
 
