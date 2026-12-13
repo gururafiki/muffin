@@ -1,6 +1,6 @@
 # SEC stopped publishing its daily form index on 2026-12-07
 
-**Status: open; the user's decision is pending (asked 2026-12-13).**
+**Status: decided 2026-12-13 ("Quarterly full index"); built in muffin-ingest#251.**
 
 ## What happened
 
@@ -56,3 +56,24 @@ quarterly full index does.
 
 `every_business_day_has_an_index` passes, 12-07 to 12-11 are materialised, their Form 4 trades are in
 `market.insider_trade`, and `muffin-dagster-check-regressed` has cleared.
+
+## Decided and built (2026-12-13)
+
+The user chose option 2, the quarterly full index. muffin-ingest#251:
+
+- **Stage 1** asks `full-index/<year>/QTR<n>/form.idx` once a run.
+  - A day is published when the index has filings dated it, strictly before its
+    `Last Data Received` date.
+  - A holiday is a weekday absent while later days are present.
+  - A 403 on a quarter the year's listing does not name means not published; any other 403 fails
+    the run.
+  - The body is stored under each day with zstd.
+- **Every reader** takes a day's lines through `sec_index.lines_of`: `raw_sec_form4`,
+  `form4_days_are_complete`, `no_filer_is_behind_its_filings` and `sec_filers_due`.
+- **Measured read-only against real SEC:**
+  - 12-07 to 12-12 took one request, 9.2 s and 552 MB peak.
+  - 12-07 4,083 filings (1,201 Form 4s); 12-08 3,687 (1,248); 12-09 3,488 (1,223); 12-10 3,309
+    (1,082); 12-11 4,010 (1,532).
+  - 3.4 MB stored a day.
+- **Known gap:** a late-disseminated filing is filed under its filing date, so one dated a day
+  already collected is not read. For Form 4, the quarter's insider data set replaces those rows.

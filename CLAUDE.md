@@ -6986,6 +6986,35 @@ splits) and 2026-12-07 (every table kept).
   another 25-minute gate. #244 and #245 rolled and #586 deployed before 00:00, with ESEF's and
   CNINFO's bumps. EDINET's bump waits for #246 after the night, so EDINET is re-read once.
 
+### The second revenue line, and SEC's daily index going away (2026-12-13)
+
+muffin-ingest#250 and #251, muffin-deployment#591 and #592, muffin-ui#151. Notes:
+`docs/deferred/2026-12-07-the-note-readers-keep-every-table.md` (Aena) and
+`docs/deferred/2026-12-13-sec-stopped-publishing-daily-form-indexes.md`.
+
+- **A PATH THAT CLAIMS NOTHING READS SUCCESS FOR AS LONG AS THE PROVIDER IS GONE.** SEC stopped
+  publishing `form.<date>.idx` on 2026-12-07. muffin-ingest#172's rule (an unpublished day ends the
+  run claiming nothing) made every daily run SUCCESS in ~10 s, and Form 4s and the filer triggers
+  stalled. The only alarm was `every_business_day_has_an_index`, which judges a day only once it is
+  old enough, so it fired five days later. **A day still "not published" a business day later is a
+  question for the provider's listing**, which named `company.*.idx` and a new `index.*.json` and no
+  `form.*`. The fix reads the quarterly `full-index/.../form.idx` (the user's decision). The obvious
+  fix, recognising the new daily files, would have marked 12-07 to 12-09 as holidays for ever,
+  since they have no daily file at all.
+- **A FIGURE NEVER PLACED SLIPS PAST A DEDUPE KEYED ON PLACED FACTS.** "The first table to state a
+  split keeps it" records only partitioned facts. A partition-0 metric (the new
+  `revenue_including_intersegment`) passed on its own key, so Seven & i's location table put its
+  totals beside its business lines. It is fixed by keying the second line under `revenue`. **A
+  per-member check found it where split counts could not:** a second line's adjustment should move
+  by no more than the intersegment sales from the served line's own figure. 138 → 0.
+- **A NOTE REFERENCE VOTED A TABLE'S NUMBER CONVENTION.** Aker Solutions prints `10.11.12.17`, and
+  its `.17` made the table read `46.105` as a decimal. Every figure under 1,000 came out 1,000× too
+  large: operating income served as 931 bn NOK for 931 m, unnoticed in every gate before. Several
+  marks of one kind are a figure only as thousands groups of three.
+- **`docker run` WITHOUT `-i` DISCARDS STDIN, again** (it is recorded above for `docker exec` and
+  `docker run`): a heredoc'd script printed nothing. **And a daily partition key for today does not
+  exist yet**, so a driver's range ending today fails in the I/O manager, not in the asset.
+
 ## Running an OpenSandbox server locally
 
 - **`docker run -d -p 8080:8080 -v /var/run/docker.sock:/var/run/docker.sock opensandbox/server:latest`.**
