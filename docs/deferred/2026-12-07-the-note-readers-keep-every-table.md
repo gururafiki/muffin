@@ -261,8 +261,18 @@ The gate numbers are in those migrations' headers. Five follow-ups found on the 
         every figure under 1,000 was 1,000× too large. Operating income was served as 931 bn NOK
         for 931 m, which predates this work. Several marks of one kind are now a figure only as
         thousands groups of three. Aker's FY2023–FY2025 served figures are corrected.
-    - **Open:** Aker's FY2022 report is still misread (`revenue 12`, Subsea operating income `2`),
-      identically under the running reader. It is another shape, not yet traced.
+    - **Aker's FY2022 report, the same family with one mark: fixed the same day.**
+      - Its `Notes` column prints `10, 11`. Read as `10,11`, that one strong vote outweighed every
+        `14,808`, and each figure was 1,000× small.
+      - muffin-ingest#252: a column headed as notes (`_NOTE_COLUMN`) casts no vote and is not
+        rewritten.
+      - A first version refusing any cell with a space after its mark was wrong. A converted page
+        prints `111, 0`, so a member was named `111, 0` and a Swedish geography split was lost.
+      - Gate over 3,697 ESEF reports: one report changes, Aker FY2022, corrected. ESEF → 10
+        (muffin-deployment#593).
+    - **Open: 724500GJBUL3D9TW9Y18 (NL), FY2024 and FY2025.** The running reader stores Corporate
+      centre's operating income as `-336` at partition 0, unscaled. The rejected broad rule placed
+      it at −336 m, so some spaced cell outside a notes column decides its convention. Not traced.
     - **An existing defect the second line exposes, not caused by it:** some EDINET splits are
       served from a line that is mostly zero, while the real revenue is the second line.
       - S100OCPU serves その他事業 229.7 m against a second line of 39.6 bn.

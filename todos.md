@@ -5057,9 +5057,12 @@ Decisions (the user, 2026-11-26):
             - Seven & i's location table leaked its 計 onto the business axis.
             - Aker Solutions' note numbers misread every figure under 1,000 (operating income served
               at 931 bn NOK for 931 m).
-        - muffin-deployment#592 (EDINET → 10, ESEF → 9) is open, to deploy after the roll.
+        - muffin-deployment#592 (EDINET → 10, ESEF → 9) deployed 13:05–13:20.
+        - **Aker FY2022: a `Notes` column cell (`10, 11`) voted the table's convention.** Fixed in
+          muffin-ingest#252 (a notes column casts no vote). Gate: one ESEF report changes, Aker
+          FY2022, corrected. muffin-deployment#593 (ESEF → 10) merges after the roll.
         - Left:
-          - Aker's FY2022 report (another misread shape);
+          - 724500GJBUL3D9TW9Y18 (NL), Corporate centre operating income unscaled (another shape);
           - EDINET splits served from a mostly-zero line (S100OCPU, S100XTWY; 70 groups at ≥1.5×);
           - render a company with the new metric once its re-read lands (Toyota, Seven & i).
           [Note](docs/deferred/2026-12-07-the-note-readers-keep-every-table.md) § Third pass,
