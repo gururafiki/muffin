@@ -4981,8 +4981,8 @@ Decisions (the user, 2026-11-26):
           `segment_parser` reads cninfo 22, and the Dagster services kept the roll's start times.
         - **Positive eliminations, shipped the same morning.**
           - muffin-ingest#248 rolled 06:36; the one run it failed was re-executed.
-          - muffin-deployment#589 (CNINFO → 23) deploy dispatched 06:39, before any floor run read
-            at 22.
+          - muffin-deployment#589 (CNINFO → 23) deployed by 06:51, before any floor run read at
+            22. `segment_parser` reads cninfo 23, and Dagster kept the roll's start times.
           - Gate against #247: no split lost, 17 gained (11 newest, 6 targets). In four reports
             only the elimination's sign changes.
         - **Left:**
