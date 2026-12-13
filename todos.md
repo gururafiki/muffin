@@ -4966,6 +4966,16 @@ Decisions (the user, 2026-11-26):
               reads every due report of its 50 filers. So the re-read is bounded by each run's
               budget (900 s and 300 MB of fetches, the rest left unasked), not by the floor's
               spread.
+          - **First floor run at 24 (`9a904b9d`, 08:15–08:42, 1,614 s of its 1,800 s limit):**
+            - Stage 1, 15 min: 25 filers, all lists fresh. Of 530 due reports, 183 read from disk,
+              64 fetched (237 MB, stopped by the time budget) and 283 left unasked; the counters sum.
+            - Stage 2, 11 min: 247 read, 0 failed; 1,689 placed rows, 224 unplaced; 118 changed, 0
+              retracted.
+            - Pruned reports come back at ~64 a run, so the re-fetch takes ~5–6 days of floors.
+            - **Risk:** a chunk holding more reports on disk than this one's 183 (average ~390) puts
+              stage 2 past the limit, and the run monitor ends it. Check today's runs for
+              "Exceeded maximum runtime".
+            - The 43 runs take ~19 h in series, about to 03:30 tomorrow, behind scheduled work.
           - **Queue order:** all at −1, oldest first. SEC pass 5's 78 runs (created 06:02) were
             ahead of the CNINFO floor (07:35) and the EDINET wave. They were moved to −2
             (`add_run_tags`), so daily work goes first.
