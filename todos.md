@@ -5010,6 +5010,32 @@ Decisions (the user, 2026-11-26):
             - `muffin-dagster-check-regressed` since 11:30 (the SEC index, above).
           - **Market-verify:** no run yet today (GitHub ran 12-12's at 18:42, success). Disk:
             `/mnt/data` 52% (137 GB free).
+        - **2026-12-14 check-in (read 10:20–10:50):**
+          - **The price night was clean.** `nightly_prices` 100/100 SUCCESS; `raw_price_chart`
+            answered 2,448, empty 17, dead 1, not askable 34 (sums to the 2,500 requested), no
+            throttle. `daily_fx` and `daily_indices` SUCCESS at 00:00.
+          - **The SEC catch-up is done.** `sec_filers` 169 SUCCESS from 14:40 to 20:02 on 12-13.
+            The one run the 18:54 roll killed (`b8a01372`) was re-executed as `17fd8da0`, SUCCESS
+            at 19:08.
+          - **The re-reads at EDINET 11, ESEF 11 and CNINFO 25 had barely started.**
+            - EDINET: 0 filings at 10 or 11 (23,977 at 7, 501 at 8, 1,496 at 9). S100OCPU and
+              S100XTWY are still at 7, so their served splits are the old reading.
+            - ESEF: all 3,705 at 8.
+            - CNINFO: 8,549 at 25, 30,095 behind.
+            - **Cause: CNINFO's floor runs held `sql`.** Version 25 made ~30,000 CNINFO reports
+              due, so each floor run takes 20-27 min (0 before the bump). A run holds every pool
+              it names for its whole duration, so 26 CNINFO runs held `sql` for 555 min overnight.
+              Everything at −1 queued behind them in creation order: 12-13's DART, NSE and ESEF
+              floors, the EDINET wave created 12-13 08:18, and `sec_segments`. 12-14's floors then
+              joined the queue. One CNINFO run (`09b9e5f5`) hit its 30-min limit at 09:48.
+            - **Done 10:45:** the 54 queued CNINFO floor runs moved to −2, behind SEC pass 5
+              (`uhtdqtyv`, still 78 queued at −2). A stage-1-only backfill of
+              `raw_cninfo_filings` over the grid (`krimwdjf`, pool `cninfo` only, −1) now fetches
+              the version-25 reports without holding `sql`, so the floor runs left read from raw.
+              The same split as the DART drain.
+          - **Alerts:** `muffin-cron-headroom`, as expected until ~16:20. `muffin-dagster-run-failed`
+            fired for the two failures: the roll-killed SEC run (re-executed) and the CNINFO
+            runtime kill. Market-verify has not run today; 12-13 18:53 passed.
         - **2026-12-13 evening:**
           - **Market-verify failed at 18:10 on one check.** `news links published in the last 3
             days` answered `57014` as anon: the joined view costs 21,701 buffers (2.5 s cold) and
