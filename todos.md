@@ -5010,6 +5010,37 @@ Decisions (the user, 2026-11-26):
             - `muffin-dagster-check-regressed` since 11:30 (the SEC index, above).
           - **Market-verify:** no run yet today (GitHub ran 12-12's at 18:42, success). Disk:
             `/mnt/data` 52% (137 GB free).
+        - **2026-12-18 check-in (read 21:10–22:00; nothing was read 12-14 to 12-18):**
+          - **market-verify passed every day, 12-14 to 12-18.** Two alerts were firing:
+            *A Dagster run failed* and *A Dagster check regressed*
+            (`every_edinet_report_was_read`).
+          - **Failed runs:**
+            - six CNINFO floor runs (12-15 ×4, 12-16 ×2) were ended at their 1,800 s limit. After
+              version 25, stage 2 re-reads ~500 reports per run with no budget of its own.
+              muffin-ingest#259 makes every segment lane's stage 2 stop before its run's limit;
+            - `security_classification` timed out once (12-17), and passed 12-16 and 12-18.
+              [Note](docs/deferred/2026-12-18-the-segment-classification-reached-its-statement-timeout.md);
+            - `nasdaq_earnings_window` timed out on all 29 days on 12-18, after five clean days.
+              Transient; the next window re-reads them.
+          - **Backfills:** `krimwdjf` (CNINFO prefetch) lost 3 of 88 runs and `uhtdqtyv` (SEC
+            pass 5) 7 of 78, to six OOM kills in the code location, 12-14 19:49–20:13. To
+            re-execute after the roll:
+            [note](docs/deferred/2026-12-18-the-cninfo-prefetch-was-oom-killed.md).
+          - **Re-reads:**
+            - CNINFO: 39,744 at version 25, 19,000 behind;
+            - EDINET: 27,015 at 11, 1,702 behind, with `edinet_reports_due` taking them again
+              from 21:19;
+            - ESEF: 2,549 at 11, 1,374 behind.
+          - **The two EDINET splits:**
+            - S100XTWY (E02978): ¥8,904 m by business and by region, against the expected
+              ¥8,905 m. Right.
+            - S100OCPU (E04329): its four business segments (物流, 海運, 不動産, その他) sum to
+              ¥39,000 m against the expected ¥39,614 m. The segment line now replaces アグリ事業's
+              ¥230 m; the ¥614 m difference is **not yet explained**.
+          - **Taiwan:**
+            - muffin-ingest#258 merged (a5afc8c);
+            - its vocabulary, muffin-deployment#599, merged and deploying;
+            - muffin-ui#152 open.
         - **2026-12-14 check-in (read 10:20–10:50):**
           - **The price night was clean.** `nightly_prices` 100/100 SUCCESS; `raw_price_chart`
             answered 2,448, empty 17, dead 1, not askable 34 (sums to the 2,500 requested), no
@@ -5509,9 +5540,12 @@ Decisions (the user, 2026-11-26):
           ([note](docs/deferred/2026-12-13-taiwan-s-financial-holdings-list-no-reports-of-their-own.md)),
           verification by the note's own total and stored revenue (no XBRL anchor).
     - [ ] Build, by the spec's rollout ([the Taiwan note](docs/deferred/2026-11-28-taiwan-s-segment-note-is-in-its-pdf-reports.md)):
-          1. muffin-deployment: control rows, `mops` vocabulary, `/mops/` cache location;
-          2. muffin-ingest: provider, facets, `cn_note` dialect (China unchanged by gate),
-             `cn_child` reader, defs, tests;
+          1. [x] muffin-deployment: control rows, `mops` vocabulary, `/mops/` cache location
+             (#598, deployed 2026-12-13);
+          2. [ ] muffin-ingest#258: provider, facets, its own reader (`facets/mops_note.py`, China
+             untouched), `cn_child` reader, defs, tests. **2026-12-14:** gated over 30 held
+             FY2025 reports, 9 -> 28 placing a split, none lost; 27/27 mutations caught. Its
+             vocabulary migration (`20261214130000_…`) deploys first;
           3-4. tiny subset live (2317, 2308, 1301), registry, FY2013+ drain, enable `mops`, floor
              on; yield against 156 / $2.03 T;
           5. muffin-ui: `memberLabel` passes `mops:` through; Hon Hai rendered.

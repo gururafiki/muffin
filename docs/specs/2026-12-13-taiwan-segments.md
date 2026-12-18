@@ -168,7 +168,45 @@ None new: pypdfium2 is already in the image, and the child process isolates each
 - Financial holding companies (decision 3).
 - Non-calendar fiscal years, counted in the drain and decided from that count.
 - The IFRS 15 disaggregation note (`客戶合約收入之細分`), the only split of a single-segment
-  company such as TSMC. TSMC is already served through the SEC; others are measured from the drain.
+  company such as TSMC. TSMC is already served through the SEC. **Since step 2** it is read where
+  its sections name their kind (Wiwynn); the shapes still unread are measured from the drain.
+
+## As built — steps 1 and 2 (2026-12-13/14)
+
+**Step 1** shipped as muffin-deployment#598 (deployed): control rows, the `mops` vocabulary, the
+`/mops/` cache location, the guard test.
+
+**Step 2** is muffin-ingest#258. Two departures from §4:
+
+- **The reader is its own module, `facets/mops_note.py`, not a `cn_note` dialect.** It reuses
+  `cn_note`'s item and line primitives and `segment_note.read_grid`, and leaves China's reader
+  untouched, so no gate over China's reports was needed. Taiwan differs in more than words: a `$`
+  before a column's first figure, two figures in one item, year columns, and the type described
+  below.
+- **The revenue note (`收入之細分`) is read** where it sets its sections by kind (`主要地區市場`,
+  `主要產品`): that is where a one-segment company such as Wiwynn states its regions. §9's note
+  shrinks to the shapes still unread.
+
+**The gate.** Over the FY2025 reports of 30 large companies held on the node, the first version
+placed a split for **9**. The rest set the same two shapes in other type. Each rule was written
+for one company and tested on its captured pages (13 fixtures), and 27 of 27 mutations are caught.
+After them, **28 of 30 place a split, none lost**; gained member names were read by eye:
+
+| Rule | Found on |
+|---|---|
+| headings are a stack by level, so a metric on a numbered line keeps the kind above it | MediaTek |
+| a metric named on the lines above a years table, or only in its caption (not where the caption names assets too) | FPCC, Largan, Unimicron, Yageo, Accton, Chunghwa |
+| a total row with no label closes its block when it is the members' sum | Chunghwa, Wiwynn, Unimicron, Yageo, Accton, Uni-President |
+| a section is a label alone naming a metric or a kind, or set left of its rows; products nested under segments are not one split | Largan, Chunghwa, Wiwynn |
+| a header set as distributed text, wrapped over up to four lines, or printed in two halves is read by the figure columns under it | Chunghwa, Unimicron, Taiwan Mobile, Advantech, Uni-President |
+| years spread across the page; revenue beside balance dates; sub-headers named by the figure columns under them | Uni-President, Yageo, Accton |
+| a unit stated in a page header's words (`以新台幣仟元為單位`) | MediaTek |
+| one adjustment rule for every pairing of 調整, 調節, 沖銷, 銷除; a caption is not the first half of a row's label | Asia Vital, Unimicron |
+
+The vocabulary changes ship as muffin-deployment's
+`20261214130000_taiwan_s_revenue_note_and_its_other_spellings_are_read.sql`, which deploys before
+the live tiny subset. Still unread: Global Unichip and HonPrecision, which report one segment and
+print no split.
 
 ## Rollout
 
