@@ -5300,6 +5300,13 @@ Decisions (the user, 2026-11-26):
           every filer's newest report (from 27 of 1,993). The 11 reports with duplicate keys are
           classified in the note; E32486 (rows packed into one cell) is open. Skill: #266.
           [Note](docs/deferred/2026-12-06-reports-the-tagged-split-check-disputes.md).
+    - [ ] 2026-12-19: **muffin-ingest#267**: the product-breakdown shape (E04329, E01652,
+          E31216, E00434). A labelled line decides which way a table is read, a table cut above
+          its figures is stacked, and the product rows a labelled reading overrules are kept on
+          the product axis at their row totals. The per-rule gates (`edlo`, `edst`) lost no split
+          but dropped 276 product figures in six filers, which the last commit keeps; the
+          whole-branch gate `edall` is running. Ship after the 00:00 night and the 03:30 company
+          lane, then muffin-deployment branch `edinet-version-13` (EDINET → 13).
 - [x] 3. B, one split on every listing (deployment #551, ingest #208): N-PORT issuer fill; CNINFO
       HK list and the `FILERS` fix; sibling extension plus a copy of the filer's history; SEC
       fan-out through `security_filer`.
