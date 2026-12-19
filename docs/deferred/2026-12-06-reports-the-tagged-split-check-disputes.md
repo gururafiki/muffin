@@ -84,13 +84,13 @@ from 82 of 1,660 (4.9%) on 12-06. By shape:
 
 | Shape | Reports | Status |
 |---|---|---|
-| A footnote piece read as a heading names a skipped kind, and the current year's business table is skipped: `(4)減損損失の調整額`, `との差は、のれん等の償却費`, `の主なものは、…`, `のれん` alone, `及びのれん償却額`, `(1)…の主な内容は、のれんの償却額` | 8: E00218, E01163, E01354, E02089, E02394, E02521, E05617, E32069 | branch `edinet-footnote-pieces` |
-| An impairment item closes the prior year's footnotes, and the current table opens with its period line right after the prior one's | 3: E01083, E05700, E27043 | same branch: a year pair keeps its kind |
-| The served split carries the その他 column, which the tags omit | 2: E03176, E05607 | same branch: the check allows it |
+| A footnote piece read as a heading names a skipped kind, and the current year's business table is skipped: `(4)減損損失の調整額`, `との差は、のれん等の償却費`, `の主なものは、…`, `のれん` alone, `及びのれん償却額`, `(1)…の主な内容は、のれんの償却額` | 8: E00218, E01163, E01354, E02089, E02394, E02521, E05617, E32069 | fixed, muffin-ingest#264 |
+| An impairment item closes the prior year's footnotes, and the current table opens with its period line right after the prior one's | 3: E01083, E05700, E27043 | fixed, #264: a year pair keeps its kind |
+| The served split carries the その他 column, which the tags omit | 2: E03176, E05607 | fixed, #264: the check allows it |
 | A product breakdown within the segments is served on the business axis, because the segment table itself is refused | 4: E00434, E01652, E04329, E31216 | open |
-| The business tables state no unit | 2: E03693, E33868 | open |
-| The business tables anchor on nothing (segments nested in groups, or a total no tag matches) | 5: E01138, E01670, E02344, E02805, E02946 | open |
-| A regions-as-segments table reads and places no revenue, though it sums to the company's revenue (E01545: ¥78,645 m both ways) | 3: E01545, E02213, E32486 | open |
+| The business tables state no unit | 2: E03693, E33868 | E03693 fixed, #264 (a unit under each column in its fourth header row); E33868 open |
+| The business tables anchor on nothing (segments nested in groups, or a total no tag matches) | 5: E01138, E01670, E02344, E02805, E02946 | fixed: #265 joins the four split tables, #605 makes 「セグメント計」 a total |
+| A regions-as-segments table reads and places no revenue, though it sums to the company's revenue (E01545: ¥78,645 m both ways) | 3: E01545, E02213, E32486 | E01545 and E02213 fixed, #265 (a 小計 under a section label); E32486 open (rows packed into one cell) |
 
 ## Keys holding two values (found 2026-12-19)
 

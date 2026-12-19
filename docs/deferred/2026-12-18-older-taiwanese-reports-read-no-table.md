@@ -86,6 +86,31 @@ Run while the drain was fetching: 41 filers, 247 reports, the running reader aga
   - Allis Electric's segment table sets two years per segment across the page.
   - The three shapes the sample found (6605, 3715, 6548).
 
+## Interim gate over the held reports (2026-12-19 22:40, version 3, mid-drain)
+
+The running reader (muffin-ingest#263, `mops` version 3) was gated over every report the drain
+held then: 1,677 reports of 296 filers. The drain had 2,262 reports still unasked, so the oldest
+years are under-counted. Each report is counted by its filing year (the accession's).
+
+| Filing year | read | text, heading, nothing placed | scan | fonts with no Unicode map |
+|---|---|---|---|---|
+| 2013–2016 | 9 | 11 | 25 | 2 |
+| 2017 | 13 | 5 | 14 | 1 |
+| 2018 | 17 | 9 | 24 | 1 |
+| 2019 | 50 | 18 | 72 | 2 |
+| 2020 | 140 | 31 | 0 | 2 |
+| 2021 | 174 | 33 | 1 | 0 |
+| 2022 | 178 | 27 | 0 | 1 |
+| 2023 | 213 | 36 | 1 | 0 |
+| 2024 | 234 | 41 | 0 | 0 |
+| 2025 | 249 | 41 | 1 | 0 |
+
+- **From 2020 on, 1,188 of 1,404 reports (85%) place a split.** The 209 that have text and a
+  segment heading but place nothing are the reader's misses, studied after the drain.
+- **Scans are a pre-2020 matter:** 135 of 273 reports before 2020, against 3 of 1,404 from 2020.
+  That is the population an OCR reader would serve.
+- Re-run over every held report after pass 2.
+
 ## Done when
 
 The drain has fetched FY2013 onward for the 529 filers, the reader has been gated over every held
