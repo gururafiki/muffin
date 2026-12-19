@@ -5584,6 +5584,15 @@ Decisions (the user, 2026-11-26):
         and ESEF's queue checks never alert** (all WARN). List the lanes' write targets, revoke
         the rest as migration 207 does, and raise never-read to ERROR after measuring each queue.
         [Note](docs/deferred/2026-12-13-segment-control-rows-and-checks-are-not-guarded.md).
+    - [x] 2026-12-19, the user: **deny by default.** muffin-deployment#602 (deployed 12:11):
+          `market.worker_writes()` names the 46 tables the lanes write; every other write and the
+          default privilege are revoked. Verified on production: 46 listed, 46 writable,
+          `segment_parser` refused, the default privilege read-only, Dagster not restarted.
+          muffin-ingest#261 (rolled 12:05): the four read checks report never-read as an ERROR
+          and run daily in `segment_read_checks` (16:20 UTC); each read `never_read` 0 that day.
+          Skills: muffin-ingest#262, muffin-deployment#603.
+    - [ ] 2026-12-20: close the note after a day of runs with no `permission denied`, and after
+          the first scheduled `segment_read_checks` (12-19 16:20) passes.
 
 ### Phases 7-8 — derived and serving, then retirement — not started
 

@@ -4684,7 +4684,9 @@ muffin-deployment#412, muffin-ingest#92.
 - **`market` STILL GRANTS `ingest_rw` DML ON EVERY NEW TABLE.** Legacy 206 set the default privilege
   for both schemas, and 207 revoked it for `ingest` only ("the worker may not rewrite its own
   instructions"). A new control table the worker reads needs an explicit revoke, which
-  `the-directory-asks-each-question-once.sql` asserts.
+  `the-directory-asks-each-question-once.sql` asserts. **No longer true since 2026-12-19:** `market`
+  grants `ingest_rw` no write by default, and the tables a lane writes are listed in
+  `market.worker_writes()` (§ "Taiwan's first rows…", below).
 - **WHEN DOCKER DESKTOP IS WEDGED, TWO SUBSTITUTES WORK.** On 2026-10-04 its backend ran and its API
   answered nothing, so the local harness could not start Postgres. Instead:
   - drive the lane in-process against the real provider with the database reads faked;
@@ -7037,6 +7039,62 @@ muffin-ingest#250 and #251, muffin-deployment#591 and #592, muffin-ui#151. Notes
   it was dispatched for, because the PR was green and unmerged. Reading `segment_parser` and
   `schema_migrations` after the deploy is what showed it. Merge, then dispatch, then read what the
   migration should have changed.
+
+### Taiwan's first rows, a classification past its ceiling, and a worker that writes only its lanes' tables (2026-12-14..19)
+
+muffin-ingest#258 to #261, muffin-deployment#598 to #602, muffin-ui#152. Records: the Taiwan spec's
+*As built* sections, and the notes `2026-12-18-older-taiwanese-reports-read-no-table.md`,
+`2026-12-18-the-segment-classification-reached-its-statement-timeout.md` and
+`2026-12-13-segment-control-rows-and-checks-are-not-guarded.md`.
+
+- **A READER GATED ON ONE YEAR'S REPORTS SAYS NOTHING ABOUT THE OTHER YEARS.** Taiwan's reader was
+  gated over FY2025 (28 of 30 companies), and the drain was decided for FY2013 onward. On the first
+  three live companies, most reports before FY2021 placed nothing. A random sample of 30 companies
+  put the switch at FY2020: 15 of 27 FY2019 reports are scans with no text layer, against 2 of 28
+  for FY2020. This is the CNINFO lesson of 2026-11-23 met again: **before a history drain, read a
+  sample of the oldest years through the reader.**
+- **A REPORT WITH A TEXT LAYER MAY STILL HOLD NO CHARACTERS.** Hon Hai's FY2013-2020 reports use
+  Type 1 subsets of TrueType fonts with no `ToUnicode` map, so text extraction returns glyph codes
+  (`Ӝᆀ ሽॶ`). A test for "pages carry text" passes them. They need OCR, like the scans.
+- **A UNIT CAN BE STATED ONLY WHERE THE READER DOES NOT LOOK.** Delta's FY2015, FY2017 and FY2018
+  statements set their unit in an image heading. The first unit in text is a schedule's, at pages
+  101-113, and the reader looked only in the first 40 pages. It now takes the most common unit in
+  the rest of the report, and takes none on a tie (muffin-ingest#260). Gated over 122 reports: 51 to
+  58 placing a split, none lost.
+- **A DERIVATION THAT CAN CHOOSE FEW AXES MUST NOT READ THEM ALL.** `derive_segment_classification`
+  grouped all 1.2 M partition-1 annual rows to find each axis's newest period. It then kept 213 of
+  24,461 groups: an axis is chosen only if it holds a member mapped to a node. That took 62 s
+  against `ingest_rw`'s 120 s, and it failed once, on 12-17. Starting from the mapped pairs takes
+  3.8 s and writes the same rows (muffin-deployment#600). **The guard counts the rows the function
+  reads** (`pg_stat_xact_user_tables`, with sequential scans off), since on a fixture both forms
+  finish in milliseconds.
+- **DENY BY DEFAULT: THE INGEST WORKER WRITES ONLY WHAT A MIGRATION GRANTS IT** (the user's
+  decision, 2026-12-19, muffin-deployment#602).
+  - Until then `ingest_rw` could write 153 `market` tables. They included `segment_parser`, so a
+    lane could raise its own version and stamp old reads as current, and the segment vocabulary.
+  - `market.worker_writes()` names the 46 tables the lanes write. Every other write is revoked,
+    and so is the default privilege legacy 206 set.
+  - **A lane that writes a new table needs a row in `worker_writes()` and its grant, in the same
+    migration.** Otherwise its first write fails with `permission denied`.
+  - The list was enumerated from the code: writer calls (by AST), the I/O manager's asset tables,
+    raw SQL, and the invoker functions and trigger the worker reaches. `pg_stat_statements` could
+    not settle it: it had evicted entries 39,817 times, and held no write by `ingest_rw` to
+    `security_filer`, which the registries do write.
+- **FOUR LANES' QUEUES COULD STOP WITHOUT AN ALERT.** CNINFO's, DART's, NSE's and ESEF's read checks
+  reported a never-read report as a WARN, which no alert reads. They report it as an ERROR now, as
+  SEC's and EDINET's do, and run daily in `segment_read_checks` (muffin-ingest#261). A check on an
+  asset is evaluated only when the asset materialises, so a lane whose floor stops is no longer
+  judged by its own runs alone.
+- **A RUN HOLDS WHAT IT FETCHED, UP TO ITS BYTE BUDGET.** On 12-14, six code-location processes
+  were OOM-killed while a CNINFO prefetch and SEC pass 5 ran together. The merge copies one row
+  group at a time, and every regulator's file except NSE's now holds one row per group. The cause
+  is likely the first merges of files written before `row_group_rows`, which are single groups,
+  but that is **unconfirmed**. The killed runs were re-executed beside the MOPS drain on 12-19 with
+  no kill.
+- **The data volume grew 300 → 340 GB on 2026-12-19, paid**, for Taiwan's FY2013-onward drain
+  (~25 GB), whose scans are kept whole for a future OCR reader.
+- **zsh DOES NOT WORD-SPLIT `set -- $var`, a third time.** A monitor parsing check rows that way
+  never fired. Use `read -r a b <<< "$var"`.
 
 ## Running an OpenSandbox server locally
 

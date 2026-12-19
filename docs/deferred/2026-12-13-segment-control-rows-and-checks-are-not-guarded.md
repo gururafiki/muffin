@@ -1,7 +1,7 @@
 # Segment control rows are writable by the worker, and four lanes' queues raise no alert
 
 Created 2026-12-13 · Found writing Phase 6c step 9's docs (muffin-deployment#596,
-muffin-ingest#256) · Status: **open**
+muffin-ingest#256) · Status: **built 2026-12-19** (muffin-deployment#602, muffin-ingest#261); closes after a day of runs with no permission error
 
 ## Why
 
@@ -45,3 +45,37 @@ Two guards stop short of what their own rules say.
 
 `ingest_rw` cannot write any segment control table, a test proves it, and a stopped CNINFO, DART,
 NSE or ESEF queue raises the check-regressed alert, without the alert firing on today's data.
+
+## Built (2026-12-19)
+
+**The user's decision: deny by default.** The worker writes only what a migration grants it.
+
+1. **muffin-deployment#602.** `market.worker_writes()` names the 46 tables the lanes write. Every
+   other write is revoked from `ingest_rw`, along with the default privilege that granted it every
+   new `market` table, which was legacy 206's. The list was enumerated from:
+   - the writer calls (an AST pass) and the I/O manager's asset tables;
+   - raw SQL and N-PORT's lookups;
+   - the invoker functions and the one invoker trigger the worker reaches;
+   - a cross-check against `pg_stat_statements` and production's write counts.
+
+   Rolled back on production: all 46 writable, 16 control and edge tables refused, writable tables
+   153 -> 46. The guard test proves the matrix, the control tables and a newly created table.
+   Four mutations caught.
+2. **muffin-ingest#261.** CNINFO's, DART's, NSE's and ESEF's read checks report a never-read report
+   as an ERROR, as EDINET's does, and run daily in `segment_read_checks`. On 2026-12-19 each had
+   `never_read` 0, so nothing fires on today's data. MOPS joins once `mops` is enabled.
+
+**After the deploy:** watch the next run of every lane for `permission denied`. A lane writing a
+table the list missed fails loudly on its first write; the fix is a row in `worker_writes()` and
+its grant.
+
+## Deployed (2026-12-19)
+
+- **#602 deployed at 12:11 UTC.** On production: the migration is applied; `worker_writes()`
+  lists 46 tables and `ingest_rw` can write exactly those 46; `segment_parser` is refused; the
+  default privilege on `market` tables gives `ingest_rw` read only. The Dagster services kept
+  their 12:05 start times, so the deploy restarted nothing.
+- **#261 rolled at 12:05.** The roll killed a MOPS drain run and a `sec_filers` run, which were
+  re-executed (`1d40ff35`, `8b5496ed`).
+- **First runs after the change:** the SEC filer wave and the MOPS drain carried on with no
+  `permission denied` (watched from 12:12).
