@@ -208,6 +208,37 @@ The vocabulary changes ship as muffin-deployment's
 the live tiny subset. Still unread: Global Unichip and HonPrecision, which report one segment and
 print no split.
 
+## As built — step 3, the live tiny subset (2026-12-18)
+
+- **Shipped:** muffin-ingest#258 and #259 rolled at 21:58 UTC, and muffin-deployment#599 deployed at
+  21:40. The registry `security_mops_filer` mapped **529 filers**.
+- **Backfill `cqllnhxf`** over 2317, 2308 and 1301: 3 runs, SUCCESS, 344-389 s each.
+  - **Stage 1:** each company's list and 13 annual reports (FY2013-FY2025), all answered. The
+    outcome counters sum to what was named. Held: 99.0, 59.6 and 49.5 MB.
+  - **Stage 2:** 13 reports read each. Facts placed 195, 143 and 111; unplaced 100, 0 and 32.
+- **Served FY2025 splits**, all TWD and source `mops`:
+  - Hon Hai: 4 segments (鴻海母集團 NT$4.23T, 50.1%), 4 products and 10 regions;
+  - Delta: 4 segments (電源及零組件事業群 NT$280.0B) and 5 regions;
+  - Formosa: 6 segments (塑膠部 NT$61.8B) and 3 regions.
+- **Hon Hai's stock page**, rendered against live data after muffin-ui#152 deployed:
+  - names are shown as printed;
+  - products and regions sum to its NT$8.10T revenue;
+  - the segments' shares are stated of the NT$8.44T they total before eliminations, as the page says.
+- **The older reports mostly read no table.** Reports with no rows: 1301 FY2013-2019 and FY2021;
+  2308 FY2013-2015 and FY2017-2018; 2317 FY2013-2020. On these three companies there are three
+  causes:
+  - Hon Hai FY2013-2020: the fonts are Type 1 subsets of TrueType fonts (`TT261o00`) with no
+    `ToUnicode` map, so the text layer is glyph codes rather than characters. It cannot be read
+    without OCR.
+  - Formosa FY2016 and FY2021: scanned pages, with no text layer at all (66 of 67 pages empty).
+  - Delta FY2015, FY2017 and FY2018: the note is read, but every table is refused for want of a
+    unit. The statements' unit headings are outside the text layer, and the reader looked only in
+    the first 40 pages, while the first unit line is a schedule's at page 101+. FY2013 and FY2014
+    state no unit in text anywhere.
+
+  How often each cause occurs over the 529 filers is measured on a random sample:
+  [note](../deferred/2026-12-18-older-taiwanese-reports-read-no-table.md).
+
 ## Rollout
 
 | # | Repo | Change | Gate |

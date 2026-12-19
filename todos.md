@@ -5019,6 +5019,8 @@ Decisions (the user, 2026-11-26):
               version 25, stage 2 re-reads ~500 reports per run with no budget of its own.
               muffin-ingest#259 makes every segment lane's stage 2 stop before its run's limit;
             - `security_classification` timed out once (12-17), and passed 12-16 and 12-18.
+              **Fixed 12-18** (muffin-deployment#600, deployed 23:20): the function read every
+              annual segment row to choose among 213 axes. 62-78 s -> 3.8 s, same rows.
               [Note](docs/deferred/2026-12-18-the-segment-classification-reached-its-statement-timeout.md);
             - `nasdaq_earnings_window` timed out on all 29 days on 12-18, after five clean days.
               Transient; the next window re-reads them.
@@ -5036,7 +5038,9 @@ Decisions (the user, 2026-11-26):
               ¥8,905 m. Right.
             - S100OCPU (E04329): its four business segments (物流, 海運, 不動産, その他) sum to
               ¥39,000 m against the expected ¥39,614 m. The segment line now replaces アグリ事業's
-              ¥230 m; the ¥614 m difference is **not yet explained**.
+              ¥230 m. **Explained (12-18): no defect.** S100OCPU is the FY2021-03 report, and
+              its four segments sum to ¥39,001 m, exactly its filed total. ¥39,614 m is
+              FY2022-03's (S100R06J), so the expected figure named the wrong year.
           - **Taiwan:**
             - muffin-ingest#258 merged (a5afc8c);
             - its vocabulary, muffin-deployment#599, merged and deploying;
@@ -5542,13 +5546,30 @@ Decisions (the user, 2026-11-26):
     - [ ] Build, by the spec's rollout ([the Taiwan note](docs/deferred/2026-11-28-taiwan-s-segment-note-is-in-its-pdf-reports.md)):
           1. [x] muffin-deployment: control rows, `mops` vocabulary, `/mops/` cache location
              (#598, deployed 2026-12-13);
-          2. [ ] muffin-ingest#258: provider, facets, its own reader (`facets/mops_note.py`, China
+          2. [x] muffin-ingest#258: provider, facets, its own reader (`facets/mops_note.py`, China
              untouched), `cn_child` reader, defs, tests. **2026-12-14:** gated over 30 held
              FY2025 reports, 9 -> 28 placing a split, none lost; 27/27 mutations caught. Its
-             vocabulary migration (`20261214130000_…`) deploys first;
-          3-4. tiny subset live (2317, 2308, 1301), registry, FY2013+ drain, enable `mops`, floor
-             on; yield against 156 / $2.03 T;
-          5. muffin-ui: `memberLabel` passes `mops:` through; Hon Hai rendered.
+             vocabulary migration (#599) deployed 2026-12-18 21:40, and #258 with #259 rolled at
+             21:58;
+          3. [x] 2026-12-18: tiny subset live (2317, 2308, 1301; backfill `cqllnhxf`, 3 runs
+             SUCCESS, counters summing), registry 529 filers. FY2025 splits served for all three.
+             **The older reports mostly read no table:** scanned pages, fonts with no Unicode map
+             (Hon Hai FY2013-2020), or no unit in the first 40 pages (Delta). Measured on a random
+             sample before the drain: [spec](docs/specs/2026-12-13-taiwan-segments.md) § step 3,
+             [note](docs/deferred/2026-12-18-older-taiwanese-reports-read-no-table.md);
+          4. [ ] drain, enable `mops`, floor on; yield against 156 / $2.03 T. **2026-12-19, the
+             user: FY2013 onward as decided, disk grown first.** Two samples of 30 random companies
+             found most reports before FY2020 scanned (FY2016 15 of 26, FY2019 15 of 27, FY2020 2
+             of 28); FY2013+ ~24.7 GB for 529, ~10 GB of it scans kept for a future OCR reader
+             ([note](docs/deferred/2026-12-18-older-taiwanese-reports-read-no-table.md)). Shipped:
+             muffin-ingest#260 (the unit fallback, 51 -> 58 of 122 gated, rolled 10:41),
+             muffin-deployment#601 (volume 300 -> 340 GB, `mops` version 2). **Stage-1 drain
+             backfill `mncylnbt`** launched 10:47 over all 529 filers (`mops` pool, priority -1,
+             1,500 s run budget); ~35 h of provider time, and the byte budget may leave a second
+             pass. Then a stage-2 backfill (`mops_segment`, `sql`), the reader gate over every
+             held text report, enable `mops`, floor on;
+          5. [x] muffin-ui#152: `memberLabel` passes `mops:` through. Deployed 12-18 22:14; Hon
+             Hai rendered against live data (products and regions sum to NT$8.10T).
 - [x] 9. Docs, skills, memory (with Phase 6's step 10):
       [the closing note](docs/deferred/2026-11-28-phase-6c-closes-with-docs-skills-and-memory.md).
       **2026-12-13:** the READMEs (muffin-ingest#256: six regulators; muffin-deployment#596: the

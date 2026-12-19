@@ -24,3 +24,19 @@ decodes"), and `max_concurrent_runs: 3` in `stack/dagster/dagster.yaml`.
    budget, or keep the prefetch's pool from running beside another heavy lane.
 
 **Done when** a CNINFO prefetch backfill runs beside another lane's backfill with no OOM kill.
+
+## Read 2026-12-18
+
+- **The merge does not read the whole file.** The I/O manager copies the stored file one row group
+  at a time (`_merge_by_group`, muffin-ingest#177). Its one exception is a file written before
+  the asset named `row_group_rows`: that file is a single group, so its first merge decodes it
+  whole.
+- **No such file is left.** All 2,177 CNINFO files, 1,867 DART, 3,080 EDINET and 864 ESEF hold
+  one row per group (metadata read 2026-12-18). Only NSE's are single-group, and they are all under
+  1 MB. The prefetch of 12-14 was the pass that rewrote every CNINFO file at version 25, so its
+  first merges are the likeliest source of the 1.5 GB processes. That is **unconfirmed**: nothing
+  recorded which files those runs were merging.
+- **What a run still holds** is what it fetched, up to its byte budget (CNINFO 300 MB, SEC
+  400 MB): as Python bytes, then as an Arrow table. Two such runs plus the code server can still
+  approach the 2.5 GB cgroup, so step 1 stands: re-execute the three CNINFO runs and watch
+  `journalctl -k`.
