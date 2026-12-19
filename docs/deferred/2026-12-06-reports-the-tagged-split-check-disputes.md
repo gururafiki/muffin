@@ -100,12 +100,12 @@ last. Not caused by the branch above (base 11, new 11). Classified from each rep
 
 | Filer | Reports | Cause | Served today |
 |---|---|---|---|
-| E02344 | 5 | regions nested under two businesses, one HTML table per business; the halves share 日本, 米州… so were never joined, and each region was read twice | wrong: one business's region figure. **Fixed on `edinet-halves-by-path`** |
+| E02344 | 5 | regions nested under two businesses, one HTML table per business; the halves share 日本, 米州… so were never joined, and each region was read twice | wrong: one business's region figure. **Fixed in muffin-ingest#265** |
 | E34960 (Sansan) | 4 | segment profit (the company's measure) in the segment table, and 営業利益 per segment in a reconciliation table below it, both read as operating income | the later line: 営業利益, placed where it reconciles. Acceptable: both are the filing's figures, one key holds one |
 | E02542 | 1 | a table of the revenue-recognition change's effect (「以下の金額が減少しております」) read as revenue | right: the segment table comes after it and is kept |
 | E25665 | 1 | a single-segment company's PP&E by region totals ¥7 m in both years, so the prior year's table took the current year's date | right for the current year; the prior year is the previous report's |
 
-**The fix for E02344 (muffin-ingest branch `edinet-halves-by-path`, 2026-12-19).** A wide table
+**The fix for E02344 (muffin-ingest#265, rolled 2026-12-19 18:14).** A wide table
 split by a page break repeats a region or a subtotal under its next group, so `_continues` now
 names each column by its whole header path (a unit or a period left out) rather than its deepest
 cell. It also joins the halves of four of the five "anchor on nothing" filers above: read with the
@@ -126,3 +126,17 @@ revenue arrives only as the `計` row. Open.
 
 The check's daily disputed rate is down to the reports whose tags and note genuinely differ, and
 each remaining shape is named here.
+
+## Shipped (2026-12-19)
+
+- muffin-ingest#264 and #265 rolled at 18:14, and muffin-deployment#605 deployed at 18:45:
+  「セグメント計」 became a total and EDINET went to parser version 12. 28,616 held reports are
+  queued for the re-read, which drains through the EDINET waves.
+- Three gates ran over all 28,712 reports, each against the one before. Revenue splits gained:
+  10, 6 and 4, with none lost in any gate. Reports with a key holding two values went from 11
+  to 6. In the second gate, 849 facts left their keys and every value is still read (832 renamed,
+  and 17 「セグメント計」 cells that are no longer stored as members).
+- Still open: E32486 (its rows are packed into one cell), E02946's older reports, and the
+  product-breakdown-on-the-business-axis shape.
+- **Done when:** the disputes are re-measured over every filer's newest report once the re-read
+  has landed.

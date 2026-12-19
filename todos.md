@@ -5294,9 +5294,11 @@ Decisions (the user, 2026-11-26):
           section's line). Three gates over 28,712 reports, each against the one before: gained
           10 / 6 / 4, lost 0 each; every fact that left is still read (849 checked one by one in
           `edhp`); duplicate-key reports 11 → 6. Both rolled 18:14 (two killed runs re-executed,
-          `8a287718`, `66be85f4`). **muffin-deployment#605**: 「セグメント計」 a total and EDINET
-          → 12; deploy, then read the drain and re-measure the disputes once the re-read lands.
-          The 11 reports with duplicate keys are classified in the note.
+          `8a287718`, `66be85f4`). **muffin-deployment#605** deployed 18:45: 「セグメント計」 a
+          total, EDINET → 12, Dagster not restarted; 28,616 reports queued for the re-read, which
+          drains through the EDINET waves. **Next:** once it lands, re-measure the disputes over
+          every filer's newest report (from 27 of 1,993). The 11 reports with duplicate keys are
+          classified in the note; E32486 (rows packed into one cell) is open. Skill: #266.
 - [x] 3. B, one split on every listing (deployment #551, ingest #208): N-PORT issuer fill; CNINFO
       HK list and the `FILERS` fix; sibling extension plus a copy of the filer's history; SEC
       fan-out through `security_filer`.
