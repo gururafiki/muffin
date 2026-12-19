@@ -7120,6 +7120,29 @@ muffin-ingest#258 to #261, muffin-deployment#598 to #602, muffin-ui#152. Records
 - **BEFORE RETRYING A FAILED BACKFILL LAUNCH, READ `bulk_actions`.** The webserver's stale
   connection failed two launches of SEC pass 7 with a `PythonError`. Dagster's `bulk_actions`
   table (key, status, timestamp) showed neither had created a backfill; the third launch did.
+- **A COLUMN IS NAMED BY ITS WHOLE HEADER, NOT ITS DEEPEST CELL.** A wide EDINET table split by a
+  page break repeats a region or a subtotal under its next group (日本 under each of two
+  businesses, a 計 under each group). The halves were compared name by name, so every pair shared
+  a name and none was joined. Each half matched no tag, and E02344's regions were stored twice with
+  two values. Four of the five filers whose tables "anchored on nothing" were this. The fifth was a
+  vocabulary row (「セグメント計」 beside 「報告セグメント計」). The duplicate-key count found it, a
+  week after the classification had filed it under "nested segments, a harder shape"
+  (muffin-ingest#265).
+- **A FACT GONE UNDER ITS KEY MAY STILL BE READ.** Joining those halves made 849 facts leave their
+  keys in one gate, which reads like a large loss. Matching each gone fact by metric and value
+  within its report found every value still read: 832 renamed `<group><region>` or moved from a
+  wrongly dated instant to their year, and 17 「セグメント計」 cells, a total, no longer stored as
+  members. The gate classifier now counts `renamed` apart from `gone` (#266). Before calling a
+  removal a regression, ask whether the value left or only its name.
+- **ONE GATE PER RULE, EACH AGAINST THE ONE BEFORE**, when one change carries several rules: the
+  previous gate's `new.jsonl` is the next one's base, so only the new side runs, and each rule's
+  changes are counted apart. Three EDINET gates on 2026-12-19 (gained 10, 6 and 4, lost 0 each)
+  took ~25 minutes each, against ~50 for a two-sided gate.
+- **A SUBTOTAL CAN BE THE LINE.** E02213 (a ¥2.9 T automaker) states its external revenue only as
+  「小 計」 under a figure-less section label, 「外部顧客に対する売上高」, with its contract and
+  other revenue above it. A subtotal names no metric, so its business table placed no revenue for
+  any year. The row now takes the label of the figure-less row nearest above it when that row
+  names a metric.
 
 ## Running an OpenSandbox server locally
 

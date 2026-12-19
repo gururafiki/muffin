@@ -5287,7 +5287,7 @@ Decisions (the user, 2026-11-26):
           (1.35%)**, from 82 of 1,660. 11 skip the current year's business table after the prior
           year's footnotes (eight by a sentence piece read as a heading, three by an impairment
           item between a year pair): muffin-ingest branch `edinet-footnote-pieces`, gate `edfp`
-          running. The other 16 to classify.
+          running. The other 16 to classify. [Note](docs/deferred/2026-12-06-reports-the-tagged-split-check-disputes.md).
     - [ ] 2026-12-19: **muffin-ingest#264** (footnote pieces, introducing sentences, year
           pairs, the その他 column beside the segments, a deep header's unit) and **#265** (a split
           table's halves told apart by their groups; a 小計 under a section label is that
@@ -5299,6 +5299,7 @@ Decisions (the user, 2026-11-26):
           drains through the EDINET waves. **Next:** once it lands, re-measure the disputes over
           every filer's newest report (from 27 of 1,993). The 11 reports with duplicate keys are
           classified in the note; E32486 (rows packed into one cell) is open. Skill: #266.
+          [Note](docs/deferred/2026-12-06-reports-the-tagged-split-check-disputes.md).
 - [x] 3. B, one split on every listing (deployment #551, ingest #208): N-PORT issuer fill; CNINFO
       HK list and the `FILERS` fix; sibling extension plus a copy of the filer's history; SEC
       fan-out through `security_filer`.
@@ -5617,7 +5618,7 @@ Decisions (the user, 2026-11-26):
           and run daily in `segment_read_checks` (16:20 UTC); each read `never_read` 0 that day.
           Skills: muffin-ingest#262, muffin-deployment#603.
     - [ ] 2026-12-20: close the note after a day of runs with no `permission denied`, and after
-          the first scheduled `segment_read_checks` (12-19 16:20) passes.
+          the first scheduled `segment_read_checks` (12-19 16:20) passes. [Note](docs/deferred/2026-12-13-segment-control-rows-and-checks-are-not-guarded.md).
 
 ### Phases 7-8 — derived and serving, then retirement — not started
 
