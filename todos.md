@@ -5288,6 +5288,13 @@ Decisions (the user, 2026-11-26):
           year's footnotes (eight by a sentence piece read as a heading, three by an impairment
           item between a year pair): muffin-ingest branch `edinet-footnote-pieces`, gate `edfp`
           running. The other 16 to classify.
+    - [ ] 2026-12-19: **muffin-ingest#264** (footnote pieces, introducing sentences, year
+          pairs, the その他 column beside the segments, a deep header's unit): 27 → 13 disputed in
+          its gates; final gate `edfp3` running. **Follow-up branch `edinet-halves-by-path`** (a
+          split table's halves told apart by their groups): E01670, E01138, E02805 no_anchor
+          2 → 0, E02344's duplicate keys 16 → 0; gate `edhp` (new side only, base = `edfp3`'s new)
+          once `edfp3` frees the node. Then one EDINET bump to 12 after both roll, so held reports
+          are read again once. The 11 reports with duplicate keys are classified in the note.
 - [x] 3. B, one split on every listing (deployment #551, ingest #208): N-PORT issuer fill; CNINFO
       HK list and the `FILERS` fix; sibling extension plus a copy of the filer's history; SEC
       fan-out through `security_filer`.

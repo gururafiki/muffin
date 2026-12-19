@@ -96,12 +96,25 @@ from 82 of 1,660 (4.9%) on 12-06. By shape:
 
 Counted by `note_gate_classify.py` once Taiwan's gate showed the shape: 11 reports of 5 filers hold
 two values under one (axis, member, metric, year) in the running reader. The writer keeps the
-last, so one of each pair is lost and the other may be the wrong figure. Not caused by the branch
-above (base 11, new 11). To classify:
-- E02542 (S100O7HG): two revenue values for 物資関連 (1,228 m and 4,246 m).
-- E34960 (four reports): two operating-income figures per segment, likely a second profit measure
-  read as operating income.
-- E02344 (five reports) and E25665: two assets or capex figures, from regions nested under segments.
+last. Not caused by the branch above (base 11, new 11). Classified from each report's tables:
+
+| Filer | Reports | Cause | Served today |
+|---|---|---|---|
+| E02344 | 5 | regions nested under two businesses, one HTML table per business; the halves share 日本, 米州… so were never joined, and each region was read twice | wrong: one business's region figure. **Fixed on `edinet-halves-by-path`** |
+| E34960 (Sansan) | 4 | segment profit (the company's measure) in the segment table, and 営業利益 per segment in a reconciliation table below it, both read as operating income | the later line: 営業利益, placed where it reconciles. Acceptable: both are the filing's figures, one key holds one |
+| E02542 | 1 | a table of the revenue-recognition change's effect (「以下の金額が減少しております」) read as revenue | right: the segment table comes after it and is kept |
+| E25665 | 1 | a single-segment company's PP&E by region totals ¥7 m in both years, so the prior year's table took the current year's date | right for the current year; the prior year is the previous report's |
+
+**The fix for E02344 (muffin-ingest branch `edinet-halves-by-path`, 2026-12-19).** A wide table
+split by a page break repeats a region or a subtotal under its next group, so `_continues` now
+names each column by its whole header path (a unit or a period left out) rather than its deepest
+cell. It also joins the halves of four of the five "anchor on nothing" filers above: read with the
+branch, no_anchor goes 2 → 0 (E01670, E01138, E02805) and 3 → 1 (E02344), duplicates 16 → 0. E02946
+is a different shape (its tables still anchor on nothing).
+
+**Also seen: E01545's regional segments state external revenue as a `小計` line** under a section
+label 「(1)外部顧客に対する売上高」, with product lines above it. A total-labelled line takes no
+metric, so the split is never read; a section label carrying the metric is a separate rule.
 
 ## Done when
 
