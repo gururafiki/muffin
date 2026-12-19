@@ -112,9 +112,15 @@ cell. It also joins the halves of four of the five "anchor on nothing" filers ab
 branch, no_anchor goes 2 → 0 (E01670, E01138, E02805) and 3 → 1 (E02344), duplicates 16 → 0. E02946
 is a different shape (its tables still anchor on nothing).
 
-**Also seen: E01545's regional segments state external revenue as a `小計` line** under a section
-label 「(1)外部顧客に対する売上高」, with product lines above it. A total-labelled line takes no
-metric, so the split is never read; a section label carrying the metric is a separate rule.
+**The regions-as-segments shape is two shapes.** E01545 and E02213 (a ¥2.9 T automaker and
+finance company) state external revenue as a `小計` line under a figure-less section label
+「外部顧客に対する売上高」, with product or contract-revenue lines between them. A subtotal names
+no metric, so neither business table placed revenue. **Fixed on the same branch** (muffin-ingest#265):
+a row labelled only as a subtotal takes the label of the figure-less row nearest above it when
+that row names a metric; a figure-less row naming none (「その他の項目」) closes the section. Both
+now place their segment revenue. E32486 is different: its rows are packed into one cell each
+(「売上高 外部顧客への売上高 セグメント間の内」 with two figures per cell), so its external
+revenue arrives only as the `計` row. Open.
 
 ## Done when
 
