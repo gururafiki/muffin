@@ -131,6 +131,12 @@ Decided (the user, 2026-12-06): **raw now, history paced.**
   Pass 5 (`uhtdqtyv`) was launched then, so no check-in has to start it, and it queues behind them.
   A backfill queue is creation order within a priority, so the passes still run in sequence.
 
+- **Pass 5 (`uhtdqtyv`)**, 78 of 78 SUCCESS once the seven runs killed by the OOM of 12-14 were
+  re-executed: 6,163 instances answered, 24 server errors, 2 absent, 56 already held, 37,014 left
+  unasked (43,259 named; the counters sum). About six passes remain at ~6,000 a pass.
+- **Pass 6 is `xbpjquiv`**, launched 2026-12-19 11:18 at −2, so the floors and EDINET waves (−1)
+  run first.
+
 ## Done when
 
 `sec_segments.due_by_filer` returns no filing behind version 21, and the reconcile guard is green
