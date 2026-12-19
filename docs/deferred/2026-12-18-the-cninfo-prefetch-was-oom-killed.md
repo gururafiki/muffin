@@ -1,5 +1,7 @@
 # The CNINFO prefetch was OOM-killed beside SEC pass 5
 
+Status: **done 2026-12-19** (see the end).
+
 **Why.** On 2026-12-14 between 19:49 and 20:13 UTC, the code location's memory cgroup (2.5 GB)
 killed six Python processes holding 0.8–1.5 GB of anonymous memory each (`journalctl -k`, "Memory
 cgroup out of memory"). Two backfills were running:
@@ -40,3 +42,10 @@ decodes"), and `max_concurrent_runs: 3` in `stack/dagster/dagster.yaml`.
   400 MB): as Python bytes, then as an Arrow table. Two such runs plus the code server can still
   approach the 2.5 GB cgroup, so step 1 stands: re-execute the three CNINFO runs and watch
   `journalctl -k`.
+
+## Done (2026-12-19)
+
+The three killed CNINFO runs were re-executed (`a5b570ad`, `fd4542ea`, `096441c6`, 10:54-11:00 UTC)
+while the MOPS drain's first stage-1 run (`f339dcbe`, from 10:43) was fetching beside them. All
+three succeeded: 0, 31 and 36 reports answered (0, 32.8 and 93.9 MB), none unasked. `journalctl -k`
+recorded no OOM kill. SEC pass 5's seven killed runs were re-executed on 12-18 and also succeeded.

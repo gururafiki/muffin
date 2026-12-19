@@ -5028,6 +5028,8 @@ Decisions (the user, 2026-11-26):
             pass 5) 7 of 78, to six OOM kills in the code location, 12-14 19:49–20:13. To
             re-execute after the roll:
             [note](docs/deferred/2026-12-18-the-cninfo-prefetch-was-oom-killed.md).
+            **Done 12-19:** the three CNINFO runs re-executed beside the MOPS drain, 67 reports
+            fetched, no OOM kill.
           - **Re-reads:**
             - CNINFO: 39,744 at version 25, 19,000 behind;
             - EDINET: 27,015 at 11, 1,702 behind, with `edinet_reports_due` taking them again
