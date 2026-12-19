@@ -7095,6 +7095,31 @@ muffin-ingest#258 to #261, muffin-deployment#598 to #602, muffin-ui#152. Records
   (~25 GB), whose scans are kept whole for a future OCR reader.
 - **zsh DOES NOT WORD-SPLIT `set -- $var`, a third time.** A monitor parsing check rows that way
   never fired. Use `read -r a b <<< "$var"`.
+- **TWO VALUES UNDER ONE KEY IN ONE REPORT IS ALWAYS A MISREAD, AND THE WRITER HIDES IT.** The
+  first gate over the reports Taiwan's drain held (247) found 21 of 171 reports carrying two
+  values for one (axis, member, metric, year). Asia Cement, Taiwan Cement and Far Eastern New
+  Century print 部門收入 and 部門損益 side by side over one years line, the metric was named from
+  the whole line, and the profit was filed as revenue. The writer dedupes last-wins, so profit
+  would have been served as revenue, and a split count could not see it: the split existed, with
+  the wrong numbers. **A reader gate counts duplicate keys per report**, beside splits gained and
+  lost. Fixed in muffin-ingest#263 before stage 2 had run over the drain.
+- **A RULE WRITTEN FROM THE FAILING CASES WAS TOO BROAD AGAIN, AND THE GATE'S LOST LIST SAID WHERE.**
+  To refuse footnote pieces as headings, the first EDINET rule refused every line opening with a
+  particle. The gate over 28,712 reports lost splits for Minebea Mitsumi, whose geography heading
+  arrives as `(3)外部顧客への売上` / `高` / `の地域別情報`: the heading's own tail opens with `の`.
+  Narrower rules (`…は、`, `…の調整額`, `及び…`, `のれん` alone) cover all eight cases. Same lesson
+  as CNINFO's prose rule of 2026-11-22.
+- **A LOST READ CAN BE AN ACCIDENT THE BASE RELIED ON; RECOVER IT WITH A PRINCIPLED RULE.** E31896
+  and Subaru were read only because a line of prose broke before its full stop and passed for a
+  heading naming the business kind. Refusing the prose lost them. Japan gained what Europe already
+  had: a sentence ending `以下のとおり…。`, joined across its pieces, names the kind of the table
+  below it, and a footnote's numbered item does not.
+- **EDINET's tagged-split disputes, measured over every filer's newest report** rather than the
+  check's daily seventh: 27 of 1,993 (1.35%) on 2026-12-19, from 82 of 1,660 on 12-06. Each shape
+  is in `docs/deferred/2026-12-06-reports-the-tagged-split-check-disputes.md`.
+- **BEFORE RETRYING A FAILED BACKFILL LAUNCH, READ `bulk_actions`.** The webserver's stale
+  connection failed two launches of SEC pass 7 with a `PythonError`. Dagster's `bulk_actions`
+  table (key, status, timestamp) showed neither had created a backfill; the third launch did.
 
 ## Running an OpenSandbox server locally
 

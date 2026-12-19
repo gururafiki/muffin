@@ -92,6 +92,17 @@ from 82 of 1,660 (4.9%) on 12-06. By shape:
 | The business tables anchor on nothing (segments nested in groups, or a total no tag matches) | 5: E01138, E01670, E02344, E02805, E02946 | open |
 | A regions-as-segments table reads and places no revenue, though it sums to the company's revenue (E01545: ¥78,645 m both ways) | 3: E01545, E02213, E32486 | open |
 
+## Keys holding two values (found 2026-12-19)
+
+Counted by `note_gate_classify.py` once Taiwan's gate showed the shape: 11 reports of 5 filers hold
+two values under one (axis, member, metric, year) in the running reader. The writer keeps the
+last, so one of each pair is lost and the other may be the wrong figure. Not caused by the branch
+above (base 11, new 11). To classify:
+- E02542 (S100O7HG): two revenue values for 物資関連 (1,228 m and 4,246 m).
+- E34960 (four reports): two operating-income figures per segment, likely a second profit measure
+  read as operating income.
+- E02344 (five reports) and E25665: two assets or capex figures, from regions nested under segments.
+
 ## Done when
 
 The check's daily disputed rate is down to the reports whose tags and note genuinely differ, and
