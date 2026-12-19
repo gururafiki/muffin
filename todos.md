@@ -5281,6 +5281,11 @@ Decisions (the user, 2026-11-26):
         serve only the prior year (Daiwa House FY2026: its table is `no_anchor`), 12 serve another
         split. Classify, fix the reader, gate, bump EDINET's parser version.
         [Note](docs/deferred/2026-12-06-reports-the-tagged-split-check-disputes.md).
+    - [ ] 2026-12-19: re-measured over every filer's newest report: **27 of 1,993 disputed
+          (1.35%)**, from 82 of 1,660. 11 skip the current year's business table after the prior
+          year's footnotes (eight by a sentence piece read as a heading, three by an impairment
+          item between a year pair): muffin-ingest branch `edinet-footnote-pieces`, gate `edfp`
+          running. The other 16 to classify.
 - [x] 3. B, one split on every listing (deployment #551, ingest #208): N-PORT issuer fill; CNINFO
       HK list and the `FILERS` fix; sibling extension plus a copy of the filer's history; SEC
       fan-out through `security_filer`.
@@ -5572,7 +5577,14 @@ Decisions (the user, 2026-11-26):
              1,500 s run budget); ~35 h of provider time. First run `f339dcbe` SUCCESS: 10 lists,
              129 reports named, 68 fetched (269 MB), 61 left when its time ran out, no refusal,
              so **a second pass is needed** (launch it when `mncylnbt` ends, ~22 h). Then a stage-2 backfill (`mops_segment`, `sql`), the reader gate over every
-             held text report, enable `mops`, floor on;
+             held text report, enable `mops`, floor on.
+             **2026-12-19, first gate over held reports** (41 filers, 247 reports): 21 reports filed
+             segment PROFIT under the revenue key (two metrics over one years line), and every
+             FY2022 miss split `111年`/`度`. Fixed in muffin-ingest#263 (rolled 16:03; 15 gained, 20
+             corrected, none lost), `mops` version 3 in muffin-deployment#604 (deployed 16:20; the 39 read
+             reports are due a re-read). Re-gate over every
+             held report after the drain
+             ([note](docs/deferred/2026-12-18-older-taiwanese-reports-read-no-table.md));
           5. [x] muffin-ui#152: `memberLabel` passes `mops:` through. Deployed 12-18 22:14; Hon
              Hai rendered against live data (products and regions sum to NT$8.10T).
 - [x] 9. Docs, skills, memory (with Phase 6's step 10):

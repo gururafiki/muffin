@@ -78,4 +78,8 @@ its grant.
 - **#261 rolled at 12:05.** The roll killed a MOPS drain run and a `sec_filers` run, which were
   re-executed (`1d40ff35`, `8b5496ed`).
 - **First runs after the change:** the SEC filer wave and the MOPS drain carried on with no
-  `permission denied` (watched from 12:12).
+  `permission denied`: 15 runs watched from 12:12 to 12:45, all SUCCESS.
+- **First scheduled `segment_read_checks`** (16:20, run `5c72d324`): `never_read` 0 for all four
+  lanes, so no ERROR. DART and NSE passed. CNINFO and ESEF failed as WARNs on reports behind the
+  parser (1,036 at CNINFO version 25 and 993 at ESEF version 11, both re-reads still draining),
+  which no alert reads.

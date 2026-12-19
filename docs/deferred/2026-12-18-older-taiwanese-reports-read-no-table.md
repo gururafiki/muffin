@@ -64,6 +64,28 @@ stopping at its first scan (~15 GB, estimated).
    as the 30-company gate did for FY2025.
 4. OCR for the scans is a separate decision; nothing reads them until then.
 
+## The first gate over held reports (2026-12-19)
+
+Run while the drain was fetching: 41 filers, 247 reports, the running reader against a branch.
+
+- **Read:** 172 of 198 FY2020+ reports with text placed a split. 24 reports were scans and 4 had
+  unmapped fonts, all before FY2020 bar one scan.
+- **A defect worse than a miss.** 21 of the 171 reports that place facts carried two values for one
+  key. Asia Cement, Taiwan Cement and Far Eastern New Century print 部門收入 and 部門損益 over one
+  years line, and the profit was filed as revenue beside it. Allis Electric's non-current assets,
+  headed `114.12.31`, ran on as a second revenue split. The writer keeps the last value, so profit
+  would have been served as revenue. Nothing wrong was live: stage 2 had read only 1301, 2308 and
+  2317.
+- **Every FY2022 miss** set `111年` and `度` as two items, so the years header was refused.
+- **Fixed in muffin-ingest#263** (rolled 16:03 UTC), with `mops` version 3 (muffin-deployment#604).
+  The gate: 15 splits gained, 20 corrected, one wrong split removed, none lost.
+- **Still unread:**
+  - Far Eastern New Century FY2020-22 nests external sales, internal transfers and a subtotal
+    under each segment. Its operating income is read; its revenue rows are filed as members at
+    partition 0, which nothing serves.
+  - Allis Electric's segment table sets two years per segment across the page.
+  - The three shapes the sample found (6605, 3715, 6548).
+
 ## Done when
 
 The drain has fetched FY2013 onward for the 529 filers, the reader has been gated over every held
