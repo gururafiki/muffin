@@ -5569,8 +5569,9 @@ Decisions (the user, 2026-11-26):
              muffin-ingest#260 (the unit fallback, 51 -> 58 of 122 gated, rolled 10:41),
              muffin-deployment#601 (volume 300 -> 340 GB, `mops` version 2). **Stage-1 drain
              backfill `mncylnbt`** launched 10:47 over all 529 filers (`mops` pool, priority -1,
-             1,500 s run budget); ~35 h of provider time, and the byte budget may leave a second
-             pass. Then a stage-2 backfill (`mops_segment`, `sql`), the reader gate over every
+             1,500 s run budget); ~35 h of provider time. First run `f339dcbe` SUCCESS: 10 lists,
+             129 reports named, 68 fetched (269 MB), 61 left when its time ran out, no refusal,
+             so **a second pass is needed** (launch it when `mncylnbt` ends, ~22 h). Then a stage-2 backfill (`mops_segment`, `sql`), the reader gate over every
              held text report, enable `mops`, floor on;
           5. [x] muffin-ui#152: `memberLabel` passes `mops:` through. Deployed 12-18 22:14; Hon
              Hai rendered against live data (products and regions sum to NT$8.10T).
