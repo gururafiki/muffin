@@ -135,7 +135,10 @@ Decided (the user, 2026-12-06): **raw now, history paced.**
   re-executed: 6,163 instances answered, 24 server errors, 2 absent, 56 already held, 37,014 left
   unasked (43,259 named; the counters sum). About six passes remain at ~6,000 a pass.
 - **Pass 6 is `xbpjquiv`**, launched 2026-12-19 11:18 at −2, so the floors and EDINET waves (−1)
-  run first.
+  run first. 78 of 78 SUCCESS by ~16:30: 6,256 answered, 4 absent, 23 server errors, 21,915 left
+  unasked (28,198 named; the counters sum). About four passes remain.
+- **Pass 7 is `wazqnfkw`**, launched 2026-12-19 16:37 at −2. The first two launches failed on the
+  webserver's stale connection and created nothing (checked in `bulk_actions` before each retry).
 
 ## Done when
 

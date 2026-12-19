@@ -5269,7 +5269,9 @@ Decisions (the user, 2026-11-26):
         - Pass 5 `uhtdqtyv` launched at −1 behind them, then moved to −2 at 07:55 so that the
           CNINFO floor and the EDINET waves (−1) run first.
         **2026-12-19:** pass 5 done (6,163 answered, 37,014 left; its seven OOM-killed runs
-        re-executed and SUCCESS). Pass 6 `xbpjquiv` launched 11:18 at −2. About six remain.
+        re-executed and SUCCESS). Pass 6 `xbpjquiv` launched 11:18 at −2, 78/78 SUCCESS by 16:30
+        (6,256 answered, 21,915 still unasked). **Pass 7 `wazqnfkw`** launched 16:37 at −2. About
+        four remain; launch pass 8 when it ends.
         [Note](docs/deferred/2026-12-06-every-sec-filing-is-read-again.md).
   - [x] The tagged-against-stored guard (option B)
         ([note](docs/deferred/2026-11-29-edinet-tags-its-business-segments.md)).
