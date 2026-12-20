@@ -54,6 +54,20 @@ reading the report's own pages on the node. None is a reason to have held the st
    `cninfo:商品及其他注：2、2015年度…`. 6 served rows over 6 securities. About 117 reports hold
    prose-shaped members, mostly 2006-2016.
 
+## Decided (the user, 2026-12-20)
+
+- **Cause 1, regional operating segments:** stored as filed, on the operating-segment axis
+  (`cninfo:经营分部`), the rule Japan already uses. The region names get `segment_member` rows as
+  places, so industry classification ignores them.
+- **Cause 2, revenue stated only as components:** each segment's revenue is computed as the sum of
+  its printed components, kept only where the segments add up to the bank's reported revenue, and
+  marked as computed. The components stay stored as printed.
+- **The 1,074 large companies with no regulator lane** (Switzerland, Germany, Saudi Arabia,
+  Australia, Canada…) are taken on after the reader gaps, still in Phase 6c: measure candidate
+  sources per country and bring options.
+- **The user, the same day:** fix the reader gaps now, beside the drains, rather than leaving them
+  as notes.
+
 ## What to do
 
 - For cause 7, read Agricultural Bank's and Bank of Communications' note pages with `probe_note.py`.

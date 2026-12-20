@@ -4782,6 +4782,56 @@ Not on that path, each with its note:
 
 Baseline (2026-11-26): 2,979 large equities ($53.9 T) hold no placed revenue split for FY2023+.
 
+**Reader gaps, fixed now beside the drains (the user, 2026-12-20: "why don't you fix reader gaps
+and instead making deferred notes?").** Measured 2026-12-20 with `market-health`'s segment-yield
+query: **2,101 of 5,906** large equities ($30.65 T) hold no placed revenue split for FY2023+. By the
+regulator holding a filer, and what was read
+([the reader-gap note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)):
+- [ ] SEC (343): 132 hold revenue rows none of which is placed ($1.69 T); 31 hold rows but no
+      revenue (banks); 39 read into no rows; 170 file no annual report with the SEC ($3.25 T, a
+      home-regulator question, below). [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
+      **2026-12-20:** concentration-risk qualifiers (benchmark open, type pinned to geographic),
+      at priority −1 so they YIELD: a figure they qualify takes no part where the filing states a
+      plain one, nor on an axis and period with plain figures. Branch
+      `sec-a-plain-figure-before-a-qualified-one` (muffin-ingest). Gate over 42,896 held instances
+      with the ConcentrationRisk axes, yielding by key only: 230 revenue splits gained, 0 lost,
+      but Markel FY2024 lost Insurance and Reinsurance and IBM FY2019 its regions (a yielding
+      figure joined a plain axis). Axis rule added; re-gate running. Then the axis migration and a
+      targeted re-queue.
+- [ ] ESEF (225): 177 read into no rows ($2.43 T); 17 place other metrics only. [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
+      **2026-12-20:** banks' total income (label rules for 22 phrases, concepts NetBankingIncome,
+      GrossIncome, MargineDiIntermediazione; a concept decides between revenue and total income
+      where a label names either). Gate over 3,697 reports: 74 gain a total-income split, 0 real
+      losses (Elkem's base "revenue split" was wrong; a UK asset manager's segments now revenue,
+      matching its geography total). Mapping `RevenueAndOperatingIncome` to total income was
+      dropped: SCA and De'Longhi tag their revenue with it, and 64 bank reports (DNB) that need it
+      wait for a bank signal from the filing itself. Patch held for branch `esef-bank-total-income`.
+- [ ] NSE (180): 143 read into no rows ($1.34 T); 35 hold no annual filing since mid-2023. [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
+      **2026-12-20:** the results list stops at FY2024; SEBI's Integrated Filing carries every
+      quarter from March 2025 (`in-capmkt` taxonomy). muffin-ingest#268 (rolled 12:16) reads it,
+      muffin-deployment#607 (deployed 12:10) seeds its four axes. Tiny live subset `dbyuzvvb`
+      (RELIANCE, MARUTI, ABB): 3 integrated lists answered, 5 instances fetched and read, 80 rows
+      placed, 2 with no segments. Next: backfill over `grid:nse_filer` and re-measure the 143.
+- [ ] CNINFO (62): 53 read into no rows ($2.35 T), mostly banks. **Decided 2026-12-20:** regional
+      operating segments go on the operating-segment axis as filed; revenue printed only as
+      components is computed and kept where it reconciles, marked as computed
+      ([the China note](docs/deferred/2026-11-27-what-china-s-segment-note-reader-cannot-read-yet.md)).
+      **2026-12-20:** branch `cninfo-bank-notes`: the presented and running-header units, a unit
+      caption over a header, the year in a header's label column, a unit stated once before the
+      note, regional segments (not under a geography heading), letter-spaced totals, 本期数 and
+      上年同期数, rule lines, a table continued under its repeated header, one unnamed table, and
+      a per-share label's unit ignored. Each rule mutation-proven (16 of 16 caught). Gate over 832
+      held reports (744 recent read into no rows or through the note, plus the 88): **115 gain a
+      revenue split, 0 lose, 0 errors**; the 7 changed are corrections. Still to do: computed
+      revenue from components (ABC, PSBC, Chongqing), BoCom's rotated pages, CCB's traditional
+      edition.
+- [ ] EDINET (42): 35 read into no rows; E32486 and E02946's older reports. [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
+- [ ] DART (24): 15 hold revenue rows none of which is placed. [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
+- [ ] Taiwan (151): waits for pass 2 and stage 2. [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
+- [ ] Then, still in 6c: the 1,074 large equities with no regulator lane ($15.24 T: CH, DE, SA, AU,
+      CA, HK, BR, IL, SG…). Measure candidate sources per country and bring options (decided
+      2026-12-20). [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
+
 Decisions (the user, 2026-11-26):
 - **Company key:** the regulator filer, mapped onto every listing (CNINFO's HK list,
   shared LEI issuers, the N-PORT issuer fix).
@@ -5273,8 +5323,9 @@ Decisions (the user, 2026-11-26):
         (6,256 answered, 21,915 still unasked). Pass 7 `wazqnfkw` (16:37–21:44): 4,268 answered,
         17,411 left; its one roll-killed run re-executed (`8a287718`). Pass 8 `pynxbdfz`
         (21:44–12-20 03:12): 78 of 78 SUCCESS, 3,525 answered, 13,891 left.
-        **2026-12-20:** **pass 9 `bcpuhhqa`** launched 06:31 at −2. About four remain; launch
-        pass 10 when it ends.
+        **2026-12-20:** **pass 9 `bcpuhhqa`** (06:31–~18:00): 78 of 78 SUCCESS; 13,895 named =
+        2,856 answered + 11,034 unasked + 3 server errors + 1 transport + 1 absent; stage 2 read
+        2,856, placed 59,726, stamped 2,923. **Pass 10 `vjxdnicf`** launched 18:12 at −2.
         [Note](docs/deferred/2026-12-06-every-sec-filing-is-read-again.md).
   - [x] The tagged-against-stored guard (option B)
         ([note](docs/deferred/2026-11-29-edinet-tags-its-business-segments.md)).
@@ -5314,6 +5365,7 @@ Decisions (the user, 2026-11-26):
           flight, so no run was killed; muffin-deployment#606 (EDINET → 13) deployed 06:32–06:47; migration applied, Dagster not restarted. The
           12-19 v12 re-read had read 12,236 of 28,717 reports; v13 re-queues all of them, so the
           whole re-read uses this reader. **Next:** once it lands, re-measure the disputes.
+          **12-20 18:15:** 11,736 of 28,717 at v13 (41%); 15,980 still at v11 and 1,001 at v12.
           [Note](docs/deferred/2026-12-06-reports-the-tagged-split-check-disputes.md).
 - [x] 3. B, one split on every listing (deployment #551, ingest #208): N-PORT issuer fill; CNINFO
       HK list and the `FILERS` fix; sibling extension plus a copy of the filer's history; SEC
@@ -5611,6 +5663,9 @@ Decisions (the user, 2026-11-26):
              unasked and 8 refused. **Pass 2 `xowvjafh`** launched 12-20 06:30 the same way (all
              529, `mops` pool, −1, 1,500 s budget). Then a stage-2 backfill (`mops_segment`,
              `sql`), the reader gate over every held text report, enable `mops`, floor on.
+             **12-20 18:15:** 42 of 54 runs SUCCESS (~16 min each; 10 queued, 1 running, and the
+             noon roll's killed run re-executed as `6ce8b8e8`): 4,828 reports named = 1,883
+             fetched (8.1 GB) + 1,838 already held + 1,065 unasked + 29 transport + 13 refused.
              **2026-12-19, first gate over held reports** (41 filers, 247 reports): 21 reports filed
              segment PROFIT under the revenue key (two metrics over one years line), and every
              FY2022 miss split `111年`/`度`. Fixed in muffin-ingest#263 (rolled 16:03; 15 gained, 20

@@ -139,6 +139,13 @@ Decided (the user, 2026-12-06): **raw now, history paced.**
   unasked (28,198 named; the counters sum). About four passes remain.
 - **Pass 7 is `wazqnfkw`**, launched 2026-12-19 16:37 at −2. The first two launches failed on the
   webserver's stale connection and created nothing (checked in `bulk_actions` before each retry).
+  It ran 16:37–21:44: 4,268 answered, 17,411 left; its one roll-killed run re-executed.
+- **Pass 8 (`pynxbdfz`, 12-19 21:44–12-20 03:12)**, 78 of 78 SUCCESS: 3,525 answered, 13,891 left.
+- **Pass 9 (`bcpuhhqa`, 12-20 06:31–~18:00)**, 78 of 78 SUCCESS: 13,895 named = 2,856 answered +
+  11,034 unasked + 3 server errors + 1 transport + 1 absent (the counters sum). Stage 2 read 2,856,
+  placed 59,726 facts, stamped 2,923, retracted 34. The answered count falls each pass because the
+  newest filings were read first: what is left is older and larger per filer (8.8 GB this pass).
+- **Pass 10 is `vjxdnicf`**, launched 2026-12-20 18:12 at −2.
 
 ## Done when
 
