@@ -1,7 +1,7 @@
 # Segment control rows are writable by the worker, and four lanes' queues raise no alert
 
 Created 2026-12-13 · Found writing Phase 6c step 9's docs (muffin-deployment#596,
-muffin-ingest#256) · Status: **built 2026-12-19** (muffin-deployment#602, muffin-ingest#261); closes after a day of runs with no permission error
+muffin-ingest#256) · Status: **closed 2026-12-20** (muffin-deployment#602, muffin-ingest#261)
 
 ## Why
 
@@ -83,3 +83,12 @@ its grant.
   lanes, so no ERROR. DART and NSE passed. CNINFO and ESEF failed as WARNs on reports behind the
   parser (1,036 at CNINFO version 25 and 993 at ESEF version 11, both re-reads still draining),
   which no alert reads.
+
+## Closed (2026-12-20)
+
+- **No `permission denied` in 493 Dagster runs** created after the 12:11 deploy (63,277 events
+  searched, every lane: the 00:00 price night, the 03:30 company lane, 132 EDINET runs, the SEC
+  history pass and the MOPS drain), none in `market.refresh_run`, and none from the worker in the
+  database log. The one failed run since was an SEC chunk killed by the 18:14 roll.
+- The first scheduled `segment_read_checks` (12-19 16:20) raised no ERROR: `never_read` 0 for all
+  four lanes.

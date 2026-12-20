@@ -111,6 +111,16 @@ years are under-counted. Each report is counted by its filing year (the accessio
   That is the population an OCR reader would serve.
 - Re-run over every held report after pass 2.
 
+## Drain pass 1 ended, pass 2 launched (2026-12-20)
+
+- **Pass 1 `mncylnbt`** (12-19 10:42 to 12-20 02:00): 53 runs SUCCESS, and the three a roll
+  killed were re-executed. 5,344 reports named over 529 filers, 2,364 fetched (8.4 GB), 39 already
+  held. 2,797 were left unasked when runs reached their 1,500 s budget, 127 failed in transport
+  and 17 were refused. Of the lists, 462 answered, 3 fresh, 8 refused and 56 left unasked.
+- **Pass 2 `xowvjafh`**, launched 12-20 06:30 over all 529 filers (`mops` pool, priority −1,
+  1,500 s budget). A filer whose list is fresh and whose reports are held costs only its list's
+  age check, so this pass asks only what pass 1 left: about 2,940 reports and 64 lists.
+
 ## Done when
 
 The drain has fetched FY2013 onward for the 529 filers, the reader has been gated over every held

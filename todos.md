@@ -5270,8 +5270,11 @@ Decisions (the user, 2026-11-26):
           CNINFO floor and the EDINET waves (−1) run first.
         **2026-12-19:** pass 5 done (6,163 answered, 37,014 left; its seven OOM-killed runs
         re-executed and SUCCESS). Pass 6 `xbpjquiv` launched 11:18 at −2, 78/78 SUCCESS by 16:30
-        (6,256 answered, 21,915 still unasked). **Pass 7 `wazqnfkw`** launched 16:37 at −2. About
-        four remain; launch pass 8 when it ends.
+        (6,256 answered, 21,915 still unasked). Pass 7 `wazqnfkw` (16:37–21:44): 4,268 answered,
+        17,411 left; its one roll-killed run re-executed (`8a287718`). Pass 8 `pynxbdfz`
+        (21:44–12-20 03:12): 78 of 78 SUCCESS, 3,525 answered, 13,891 left.
+        **2026-12-20:** **pass 9 `bcpuhhqa`** launched 06:31 at −2. About four remain; launch
+        pass 10 when it ends.
         [Note](docs/deferred/2026-12-06-every-sec-filing-is-read-again.md).
   - [x] The tagged-against-stored guard (option B)
         ([note](docs/deferred/2026-11-29-edinet-tags-its-business-segments.md)).
@@ -5300,16 +5303,17 @@ Decisions (the user, 2026-11-26):
           every filer's newest report (from 27 of 1,993). The 11 reports with duplicate keys are
           classified in the note; E32486 (rows packed into one cell) is open. Skill: #266.
           [Note](docs/deferred/2026-12-06-reports-the-tagged-split-check-disputes.md).
-    - [ ] 2026-12-19: **muffin-ingest#267**: the product-breakdown shape (E04329, E01652,
-          E31216, E00434). A labelled line decides which way a table is read, a table cut above
-          its figures is stacked, and the product rows a labelled reading overrules are kept on
-          the product axis at their row totals. The per-rule gates (`edlo`, `edst`) lost no split
+    - [x] 2026-12-19: **muffin-ingest#267**: the product-breakdown shape (E04329, E01652,
+          E31216, E00434). A labelled line decides which way a table is read, and a table cut above
+          its figures is stacked. The per-rule gates (`edlo`, `edst`) lost no split
           and moved 276 product figures in six filers off the business axis. Those rows stay
           stored and shown as printed (`segment_note_table`, the 12-07 decision), verified on
           production. Keeping them as product-axis figures was tried and reverted: 10,762 figures
           in 1,435 reports, many of them not products (国内/海外売上高), and duplicate-key reports
-          6 → 15. **Ship at the 2026-12-20 06:23 check-in** (after the night and the company
-          lane), then muffin-deployment branch `edinet-version-13` (EDINET → 13).
+          6 → 15. **Shipped 2026-12-20:** merged (ba0cf23) and rolled 06:29 with nothing in
+          flight, so no run was killed; muffin-deployment#606 (EDINET → 13) deployed 06:32–06:47; migration applied, Dagster not restarted. The
+          12-19 v12 re-read had read 12,236 of 28,717 reports; v13 re-queues all of them, so the
+          whole re-read uses this reader. **Next:** once it lands, re-measure the disputes.
           [Note](docs/deferred/2026-12-06-reports-the-tagged-split-check-disputes.md).
 - [x] 3. B, one split on every listing (deployment #551, ingest #208): N-PORT issuer fill; CNINFO
       HK list and the `FILERS` fix; sibling extension plus a copy of the filer's history; SEC
@@ -5601,8 +5605,12 @@ Decisions (the user, 2026-11-26):
              backfill `mncylnbt`** launched 10:47 over all 529 filers (`mops` pool, priority -1,
              1,500 s run budget); ~35 h of provider time. First run `f339dcbe` SUCCESS: 10 lists,
              129 reports named, 68 fetched (269 MB), 61 left when its time ran out, no refusal,
-             so **a second pass is needed** (launch it when `mncylnbt` ends, ~22 h). Then a stage-2 backfill (`mops_segment`, `sql`), the reader gate over every
-             held text report, enable `mops`, floor on.
+             so a second pass is needed. **Pass 1 ended 12-20 02:00** (53 runs SUCCESS; its three
+             roll-killed runs re-executed): 5,344 reports named, 2,364 fetched (8.4 GB), 2,797 left
+             unasked when runs ran out of time, 127 transport failures, 17 refused; 56 lists
+             unasked and 8 refused. **Pass 2 `xowvjafh`** launched 12-20 06:30 the same way (all
+             529, `mops` pool, −1, 1,500 s budget). Then a stage-2 backfill (`mops_segment`,
+             `sql`), the reader gate over every held text report, enable `mops`, floor on.
              **2026-12-19, first gate over held reports** (41 filers, 247 reports): 21 reports filed
              segment PROFIT under the revenue key (two metrics over one years line), and every
              FY2022 miss split `111年`/`度`. Fixed in muffin-ingest#263 (rolled 16:03; 15 gained, 20
@@ -5617,7 +5625,7 @@ Decisions (the user, 2026-11-26):
       **2026-12-13:** the READMEs (muffin-ingest#256: six regulators; muffin-deployment#596: the
       control tables, and the market schema's writers), the gate skill (muffin-ingest#255), the
       spec's summary since 11-29 and a recorded yield query.
-  - [ ] 2026-12-13: **segment control rows are writable by `ingest_rw`, and CNINFO's, DART's, NSE's
+  - [x] 2026-12-13: **segment control rows are writable by `ingest_rw`, and CNINFO's, DART's, NSE's
         and ESEF's queue checks never alert** (all WARN). List the lanes' write targets, revoke
         the rest as migration 207 does, and raise never-read to ERROR after measuring each queue.
         [Note](docs/deferred/2026-12-13-segment-control-rows-and-checks-are-not-guarded.md).
@@ -5628,8 +5636,8 @@ Decisions (the user, 2026-11-26):
           muffin-ingest#261 (rolled 12:05): the four read checks report never-read as an ERROR
           and run daily in `segment_read_checks` (16:20 UTC); each read `never_read` 0 that day.
           Skills: muffin-ingest#262, muffin-deployment#603.
-    - [ ] 2026-12-20: close the note after a day of runs with no `permission denied`, and after
-          the first scheduled `segment_read_checks` (12-19 16:20) passes. [Note](docs/deferred/2026-12-13-segment-control-rows-and-checks-are-not-guarded.md).
+    - [x] 2026-12-20: closed. No `permission denied` in 493 runs after the deploy, and the first
+          scheduled `segment_read_checks` raised no ERROR. [Note](docs/deferred/2026-12-13-segment-control-rows-and-checks-are-not-guarded.md).
 
 ### Phases 7-8 — derived and serving, then retirement — not started
 
