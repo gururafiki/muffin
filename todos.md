@@ -5304,9 +5304,12 @@ Decisions (the user, 2026-11-26):
           E31216, E00434). A labelled line decides which way a table is read, a table cut above
           its figures is stacked, and the product rows a labelled reading overrules are kept on
           the product axis at their row totals. The per-rule gates (`edlo`, `edst`) lost no split
-          but dropped 276 product figures in six filers, which the last commit keeps; the
-          whole-branch gate `edall` is running. Ship after the 00:00 night and the 03:30 company
-          lane, then muffin-deployment branch `edinet-version-13` (EDINET → 13).
+          and moved 276 product figures in six filers off the business axis. Those rows stay
+          stored and shown as printed (`segment_note_table`, the 12-07 decision), verified on
+          production. Keeping them as product-axis figures was tried and reverted: 10,762 figures
+          in 1,435 reports, many of them not products (国内/海外売上高), and duplicate-key reports
+          6 → 15. **Ship at the 2026-12-20 06:23 check-in** (after the night and the company
+          lane), then muffin-deployment branch `edinet-version-13` (EDINET → 13).
           [Note](docs/deferred/2026-12-06-reports-the-tagged-split-check-disputes.md).
 - [x] 3. B, one split on every listing (deployment #551, ingest #208): N-PORT issuer fill; CNINFO
       HK list and the `FILERS` fix; sibling extension plus a copy of the filer's history; SEC
