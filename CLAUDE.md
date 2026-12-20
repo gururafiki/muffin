@@ -7143,6 +7143,15 @@ muffin-ingest#258 to #261, muffin-deployment#598 to #602, muffin-ui#152. Records
   other revenue above it. A subtotal names no metric, so its business table placed no revenue for
   any year. The row now takes the label of the figure-less row nearest above it when that row
   names a metric.
+- **A FIGURE THAT LEAVES `security_segment` MAY STILL BE KEPT, AS PRINTED.** Four filers set their
+  products down the rows inside their segment columns, and the reading naming more members won, so
+  products were served as the business split (muffin-ingest#267: a row labelled as its metric now
+  decides the reading). The gate then showed 276 product figures gone. They were not lost: every
+  note table is stored as printed in `segment_note_table` since 2026-12-07 and a read table's rows
+  are on the page. Moving them to the product axis "to keep them" added 10,762 figures in 1,435
+  reports, many of them not products (国内売上高/海外売上高 are domestic and overseas revenue), and
+  raised duplicate-key reports from 6 to 15. It was reverted. **Check the printed store before
+  calling a `gone` a loss, and never give a row an axis no line of its table states.**
 
 ## Running an OpenSandbox server locally
 
