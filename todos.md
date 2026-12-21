@@ -4798,6 +4798,19 @@ regulator holding a filer, and what was read
       but Markel FY2024 lost Insurance and Reinsurance and IBM FY2019 its regions (a yielding
       figure joined a plain axis). Axis rule added; re-gate running. Then the axis migration and a
       targeted re-queue.
+      **19:00:** the re-gate still moved Markel FY2024's split: a cross-tab's marginal was summed
+      back by parent AFTER the yielding figures were set aside, so a synthetic `OtherMember` (107m)
+      joined it. Marginals are now built first. The next re-gate moved complete long-lived-asset
+      splits (Rayonier AM: CA, FR, US, other = 1,907m) to the US alone, because a revenue split of
+      concentration countries set the axis's shared split; a yielding bucket now places only
+      itself. Both rules have fixtures that fail without them. muffin-ingest#269; third gate
+      running.
+      **2026-12-21 03:00:** two more rules from the gates. A qualifier that does not yield keeps
+      its figure plain (Trimble's regions under `ConsolidationItemsAxis`, broken by one
+      concentration country beside them). And a cross-tab cell sums back to its parent only with
+      cells of its own kind: PTC's plain Emflaza cell inside `country:US` no longer reconciles to
+      a US total holding a concentration cell. Gate before these: 225 revenue splits gained, 0
+      lost. Fifth gate running on `189ef8d`.
 - [ ] ESEF (225): 177 read into no rows ($2.43 T); 17 place other metrics only. [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
       **2026-12-20:** banks' total income (label rules for 22 phrases, concepts NetBankingIncome,
       GrossIncome, MargineDiIntermediazione; a concept decides between revenue and total income
@@ -4806,6 +4819,25 @@ regulator holding a filer, and what was read
       matching its geography total). Mapping `RevenueAndOperatingIncome` to total income was
       dropped: SCA and De'Longhi tag their revenue with it, and 64 bank reports (DNB) that need it
       wait for a bank signal from the filing itself. Patch held for branch `esef-bank-total-income`.
+      **19:00:** the bank signal is in (`bank_concept`, `bank_signal`: an undimensioned
+      `InterestRevenueExpense` or `FeeAndCommissionIncomeExpense` makes a report a bank's). Gate 3
+      found Nordea's Swedish FY2024 table dated 2023, over its FY2023 report's figures: each
+      segment is two columns (`2024 | 2023 3`) and the reader mixed the years (base had filed PB's
+      2023 operating profit, 2,182m, as 2024). ESEF tables with two years per column group are now
+      read one year at a time (`segment_note._year_tables`): both years read and reconcile to the
+      tagged total income (12,084m and 11,743m). muffin-ingest#270; gate 4 running.
+      **2026-12-21 03:00:** gate 7 (with the two-years rule, the glued-footnote year, a skipped
+      table's twin and the Nordic `per produktgrupp` heading): **35 revenue splits gained, 0 lost,
+      0 duplicate keys** over 3,697 reports. Of 168 facts that left their keys, 120 are still read
+      (banks' operating income now total income, names cleaned of their dates); the rest are the
+      old reader's wrong reads (countries on the segment axis, `the world`, `Riclassifiche`). The
+      88 value changes are mostly the external line now served where the gross one was (Endesa,
+      Enel, ENAV) and a year put right (Nyfosa). Two regressions found and fixed in `695d486`:
+      only the first block that placed a split was read, so Husqvarna's product categories were
+      lost once its divisions block read; and Burberry's gross segment line (£2,462 m) beat its
+      external revenue (£2,461 m) on table order. Securitas keeps its gross line, from the first
+      table, by the first-table rule (a 120m difference; its external line stays printed). Gate 8
+      running.
 - [ ] NSE (180): 143 read into no rows ($1.34 T); 35 hold no annual filing since mid-2023. [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
       **2026-12-20:** the results list stops at FY2024; SEBI's Integrated Filing carries every
       quarter from March 2025 (`in-capmkt` taxonomy). muffin-ingest#268 (rolled 12:16) reads it,
@@ -4825,9 +4857,22 @@ regulator holding a filer, and what was read
       revenue split, 0 lose, 0 errors**; the 7 changed are corrections. Still to do: computed
       revenue from components (ABC, PSBC, Chongqing), BoCom's rotated pages, CCB's traditional
       edition.
+      **19:00:** computed revenue built: a bank's note listing net interest and net fee income
+      (either word order) and no 营业收入 row gets a summed row, marked `computed`; stage 2 keeps
+      it only within 0.5% of the year's stated revenue (`cninfo.keep_computed_revenue`). ABC
+      FY2025 sums to 725,306m and FY2024 to 710,555m. A lone year under the header now names the
+      table's year (ABC's 2024 table had been dated 2025). `security_segment.computed` deployed
+      first (muffin-deployment#608, 19:16), since every writer sends it. muffin-ingest#271; the
+      full gate over 832 held reports running.
+      **2026-12-21:** gate done: **113 gain a revenue split, 0 lose**. #271 green; it rolls with
+      the SEC and ESEF branches once their gates are classified, then the migration bumps
+      `cninfo` to 26.
 - [ ] EDINET (42): 35 read into no rows; E32486 and E02946's older reports. [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
 - [ ] DART (24): 15 hold revenue rows none of which is placed. [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
 - [ ] Taiwan (151): waits for pass 2 and stage 2. [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
+      **2026-12-21 03:07:** pass 2 (`xowvjafh`) completed; stage 2 over all 529 filers launched as
+      `fbxsoxrj` (priority −2). Its outcome counters measure the reader over pass 2's documents,
+      so no separate gate.
 - [ ] Then, still in 6c: the 1,074 large equities with no regulator lane ($15.24 T: CH, DE, SA, AU,
       CA, HK, BR, IL, SG…). Measure candidate sources per country and bring options (decided
       2026-12-20). [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
@@ -5326,6 +5371,12 @@ Decisions (the user, 2026-11-26):
         **2026-12-20:** **pass 9 `bcpuhhqa`** (06:31–~18:00): 78 of 78 SUCCESS; 13,895 named =
         2,856 answered + 11,034 unasked + 3 server errors + 1 transport + 1 absent; stage 2 read
         2,856, placed 59,726, stamped 2,923. **Pass 10 `vjxdnicf`** launched 18:12 at −2.
+        **2026-12-21:** pass 10 (18:12–~21:00) 77 of 78 SUCCESS: 10,296 named = 2,132 answered +
+        8,164 unasked; stage 2 placed 31,915, stamped 2,133, retracted 30. One run (`874837d1`)
+        was OOM-killed writing its 400 MB of instances (1.63 GB RSS) while Taiwan's pass-2 stage 1
+        ran beside it in the same 2.5 GB container; re-executed as `1d22aada`, its memory sampled.
+        Pass 11 (8,932 filings still at v20) waits for the reader-gap roll, so no filing is read
+        by the old reader between the gate and the roll.
         [Note](docs/deferred/2026-12-06-every-sec-filing-is-read-again.md).
   - [x] The tagged-against-stored guard (option B)
         ([note](docs/deferred/2026-11-29-edinet-tags-its-business-segments.md)).

@@ -145,7 +145,12 @@ Decided (the user, 2026-12-06): **raw now, history paced.**
   11,034 unasked + 3 server errors + 1 transport + 1 absent (the counters sum). Stage 2 read 2,856,
   placed 59,726 facts, stamped 2,923, retracted 34. The answered count falls each pass because the
   newest filings were read first: what is left is older and larger per filer (8.8 GB this pass).
-- **Pass 10 is `vjxdnicf`**, launched 2026-12-20 18:12 at −2.
+- **Pass 10 (`vjxdnicf`, 12-20 18:12–~21:00)**, 77 of 78 SUCCESS: 10,296 named = 2,132 answered +
+  8,164 unasked. Stage 2 read 2,132, placed 31,915, stamped 2,133, retracted 30. One run
+  (`874837d1`) was OOM-killed in its write (1.63 GB RSS for a 400 MB byte budget) while Taiwan's
+  pass-2 stage 1 held its own 300 MB in the same 2.5 GB container; re-executed as `1d22aada`.
+- **Pass 11 waits for the reader-gap roll** (8,932 filings still at v20), so the targeted re-queue
+  of the concentration-qualifier fix covers every filing the old reader read.
 
 ## Done when
 
