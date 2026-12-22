@@ -7153,6 +7153,61 @@ muffin-ingest#258 to #261, muffin-deployment#598 to #602, muffin-ui#152. Records
   raised duplicate-key reports from 6 to 15. It was reverted. **Check the printed store before
   calling a `gone` a loss, and never give a row an axis no line of its table states.**
 
+### The reader-gap fixes, and four ways a gate misleads (2026-12-20/21)
+
+muffin-ingest#269 (SEC concentration qualifiers), #270 (European banks and two-year tables), #271
+(Chinese banks), #272 (bounded raw writes); muffin-deployment#609, #610 and the SEC re-queue.
+Records: `todos.md` Phase 6c, reader gaps, and
+`docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md`.
+
+- **A TIE-BREAK THAT FIXES ONE REPORT CAN INVERT A POLICY ACROSS MANY: CLOSENESS PICKS THE GROSS
+  LINE.** Burberry's gross segment line (£2,462 m) beat its external revenue (£2,461 m, tagged) by
+  table order, so the reader was taught to prefer the line whose members add up exactly. The next
+  gate showed why that is wrong: where a table's elimination column is read as a member, the gross
+  line adds up exactly to its printed total, while the external line, summed from rounded figures,
+  misses by a unit. ASSA ABLOY, Aker Solutions and Lerøy then served their gross lines, and Drax
+  lost its 2023 split. Reverted; Burberry keeps the gross line, its external line printed. **Gate
+  every ranking change over the whole held set, and diff it against the previous gate, not only
+  against production**: a gate-to-gate diff over 14 reports is what isolated the cause.
+- **"FIRST BLOCK THAT PLACES A SPLIT" LOST A WHOLE SPLIT ONCE AN EARLIER BLOCK BEGAN TO READ.**
+  Husqvarna files its divisions in the reportable-segments block and its product categories in the
+  operating-segments block. The first block used to fail (two years per column group), so the
+  second was read; fixing the first meant the second was never opened. A later block now adds only
+  the splits the first did not place, keyed as a note keeps its first table's split (Schneider's two
+  identical blocks still yield one). **When a fix makes an earlier fallback stop firing, check
+  what the fallback was reading.**
+- **A CLASSIFIER CAN CALL A QUALIFIER CHANGE A PLACEMENT LOSS.** `note_gate_classify.py` labels a
+  pairing `to_unplaced` when the new fact is unplaced, without checking the old one was placed, and
+  pairs facts ignoring their qualifiers. SEC's 446 "placed to unplaced" moves were figures unplaced
+  in both, whose qualifier had been dropped: where only concentration figures fill an axis they take
+  part and were stored unqualified, so Diodes' two customers read as product lines. Fixed (an
+  unplaced yielding figure keeps its qualifiers); **read the examples of every move category before
+  trusting its name.**
+- **A GATE'S CHANGED LIST COVERS ONLY WHAT RAW HELD WHEN ITS BASE WAS TAKEN.** The SEC base was
+  taken at 18:13 on 12-20 as pass 10 began; pass 10 then read 2,133 filings with the old reader,
+  none of them in the gate. The re-queue is the changed list plus every filing read since the base,
+  and pass 11 was held until after the roll so nothing else is read by the old reader.
+- **ARROW'S BUILDER DOUBLES, SO A TABLE OF EVERY ROW COSTS TWICE THE DATA WHILE IT IS BUILT.**
+  Measured: 300 MB of documents held as rows (376 MB process) peaked at 987 MB once `_table_of` ran
+  over them; written one row group at a time, 496 MB. That is the 1.63 GB at which SEC's instance
+  run (400 MB byte budget, mostly one filer) was OOM-killed beside Taiwan's stage 1, and very likely
+  the unconfirmed cause of the six kills of 2026-12-14. A byte budget is not a memory budget.
+- **`supabase db push` REFUSES A MIGRATION DATED BEFORE THE NEWEST ONE APPLIED, AND CI CANNOT SEE
+  IT.** The ESEF and China migrations were written on 12-20 before #608's `20261220200000`
+  deployed; the deploy of 12-22 failed with nothing applied (`Found local migration files to be
+  inserted before the last migration on remote database`). CI applies the set in order on a fresh
+  database, where the order is fine. Renamed past it (muffin-deployment#612), and `quality.yml` now
+  fails a PR adding a migration not dated after the base branch's newest. **Date a migration when
+  its PR is opened, not when the branch is started.**
+- **`git add -A` AFTER SWITCHING BRANCHES COMMITS THE OTHER BRANCH'S UNTRACKED FILES.** The SEC
+  migration, written untracked on its branch, rode into the ESEF PR when that branch's commit was
+  amended with `-A`. Caught by listing the PR's files. Add named paths, or list a PR's files before
+  calling it ready.
+- **`pkill -f <name>` OVER SSH KILLED ITS OWN COMMAND A FIFTH TIME**: the same remote command named
+  the script's path later (a `sed` target, the relaunch). Kill by an exact anchored pattern
+  (`pgrep -f "^/bin/bash /tmp/x.sh"`) or by container name. **And a monitor matching `*E*`**
+  fired on an unrelated log line holding "QUEUED": match tokens no log can contain.
+
 ## Running an OpenSandbox server locally
 
 - **`docker run -d -p 8080:8080 -v /var/run/docker.sock:/var/run/docker.sock opensandbox/server:latest`.**

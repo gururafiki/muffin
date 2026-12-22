@@ -5118,7 +5118,10 @@ Decisions (the user, 2026-11-26):
               annual segment row to choose among 213 axes. 62-78 s -> 3.8 s, same rows.
               [Note](docs/deferred/2026-12-18-the-segment-classification-reached-its-statement-timeout.md);
             - `nasdaq_earnings_window` timed out on all 29 days on 12-18, after five clean days.
-              Transient; the next window re-reads them.
+              Transient; the next window re-reads them. **Wrong (2026-12-22): it has failed every
+              day since. Nasdaq's Akamai front refuses non-browser TLS fingerprints from any
+              address; a decision is with the user.**
+              [Note](docs/deferred/2026-12-22-nasdaq-refuses-non-browser-clients.md)
           - **Backfills:** `krimwdjf` (CNINFO prefetch) lost 3 of 88 runs and `uhtdqtyv` (SEC
             pass 5) 7 of 78, to six OOM kills in the code location, 12-14 19:49–20:13. To
             re-execute after the roll:
