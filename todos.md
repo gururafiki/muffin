@@ -4868,11 +4868,24 @@ regulator holding a filer, and what was read
       the SEC and ESEF branches once their gates are classified, then the migration bumps
       `cninfo` to 26.
 - [ ] EDINET (42): 35 read into no rows; E32486 and E02946's older reports. [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
+      **2026-12-22:** the v13 re-read has landed (30,655 reports). Tagged-split disputes over every
+      filer's newest report: **2 of 2,133** (E32486, E33868), from 27 of 1,993.
 - [ ] DART (24): 15 hold revenue rows none of which is placed. [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
 - [ ] Taiwan (151): waits for pass 2 and stage 2. [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
       **2026-12-21 03:07:** pass 2 (`xowvjafh`) completed; stage 2 over all 529 filers launched as
       `fbxsoxrj` (priority −2). Its outcome counters measure the reader over pass 2's documents,
       so no separate gate.
+      **2026-12-22:** stage 2 `fbxsoxrj` 53 of 53 SUCCESS: 5,996 annual reports listed, 4,778 read
+      (1,895 with no table: scans and older reports, the OCR note), 1,218 not yet held, 30,991
+      figures placed, 6 units rescaled. **Taiwan's large equities without a split: 156 -> 45.**
+- **2026-12-22, shipped:** muffin-ingest#269–#272 rolled 16:36 (SEC yielding qualifiers, ESEF
+  banks and two-year tables, China's bank notes and computed revenue, raw writes one row group at a
+  time). The first deploy failed: `supabase db push` refused the ESEF and China migrations, dated
+  before #608's; muffin-deployment#612 renamed them and added a CI guard. Deployed 17:19: SEC axes
+  plus a re-queue of 2,638 filings, ESEF at 12, China at 26. Passes launched at −2: SEC pass 11
+  `rnlntxxn`, ESEF `gnawmkbs`, China `jfktfwwe`. Large equities without a placed revenue split:
+  **1,975 of 5,918 ($29.34 T)**, from 2,101 ($30.65 T) on 12-20, before these re-reads land
+  (US 173, IN 168, CN 167, AU 110, CA 104, DE 99, CH 95, HK 85, JP 61, BR 59, SA 51, TW 45).
 - [ ] Then, still in 6c: the 1,074 large equities with no regulator lane ($15.24 T: CH, DE, SA, AU,
       CA, HK, BR, IL, SG…). Measure candidate sources per country and bring options (decided
       2026-12-20). [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)

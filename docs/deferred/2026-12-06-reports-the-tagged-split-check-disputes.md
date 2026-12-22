@@ -144,4 +144,8 @@ each remaining shape is named here.
   `market.segment_note_table`. The v12 re-read had read 12,236 of 28,717 reports when v13
   re-queued them all.
 - **Done when:** the disputes are re-measured over every filer's newest report once the re-read
-  has landed.
+  has landed. **Done 2026-12-22:** with all 30,655 EDINET reports at version 13, the check's own
+  comparison over all 3,423 filers (3,399 newest reports): 2,131 agree, 2 missing, 0 disagree,
+  1,266 untagged. **2 of 2,133 compared are disputed (0.09%)**, from 27 of 1,993. The two are the
+  shapes still open above: E32486 (rows packed into one cell) and E33868 (no unit stated), both
+  carried in the reader-gap list (EDINET).
