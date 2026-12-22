@@ -4844,6 +4844,21 @@ regulator holding a filer, and what was read
       muffin-deployment#607 (deployed 12:10) seeds its four axes. Tiny live subset `dbyuzvvb`
       (RELIANCE, MARUTI, ABB): 3 integrated lists answered, 5 instances fetched and read, 80 rows
       placed, 2 with no segments. Next: backfill over `grid:nse_filer` and re-measure the 143.
+      **2026-12-22:** the grid backfill had run (`fuygfwym`, 12-20) and India stayed at 168. Read
+      from each one's newest instance (`IsCompanyReportingMultisegmentOrSingleSegment`): **140
+      ($1.29 T) state "single segment"** in their own filing, so they have no split; Mazagon Dock
+      files `ExemptedFromSegmentReporting`; 12 hold no instance; 6 banks and insurers. The rest
+      found a reader gap: a standalone filing was always refused, and **55 of 642 filers file
+      standalone only** (Tata Elxsi since FY2016, Gillette India, Bharti Hexacom). A standalone
+      filing is now its year's statement when no consolidated result is listed for the year and the
+      year is outside the consolidated span; gap years between consolidated years stay refused
+      (Reliance FY2022's list holds only a standalone row). Segment names unescaped (`&amp;` had
+      named 160 members `...Amp...`). Gate over every held filing: 0 splits lost, 46 gained over 17
+      filers, 392 filings changed only by the rename. muffin-ingest#275 rolled 21:00, `nse` 22
+      (muffin-deployment#614). Backfill `pefbydbp` (26 of 26): 7,893 filings = 4,721 read + 3,097
+      standalone refused + 75 absent; the 147 newly named filings fetched; 443 standalone filings
+      read as statements; 2,381 `Amp` rows retracted. **India 168 -> 159**, of which 140 state a
+      single segment. Total large equities without a split **1,954 ($27.94 T)**.
 - [ ] CNINFO (62): 53 read into no rows ($2.35 T), mostly banks. **Decided 2026-12-20:** regional
       operating segments go on the operating-segment axis as filed; revenue printed only as
       components is computed and kept where it reconciles, marked as computed
@@ -4871,6 +4886,17 @@ regulator holding a filer, and what was read
       **2026-12-22:** the v13 re-read has landed (30,655 reports). Tagged-split disputes over every
       filer's newest report: **2 of 2,133** (E32486, E33868), from 27 of 1,993.
 - [ ] DART (24): 15 hold revenue rows none of which is placed. [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
+      **2026-12-22:** two shapes. (1) A company filing SEPARATE statements only had every figure
+      refused, because `ConsolidatedAndSeparateFinancialStatementsAxis` is pinned to
+      `ConsolidatedMember` (HPSP: splits reconciling to its separate revenue, 172.96 bn won). Read
+      as the statement now, but only when every held report of the filer for that year is
+      separate-only: a correction can restate only the separate statements of a consolidated year
+      (01084364's FY2020, refiled 2022). Gate over 23,973 held archives: 193 revenue splits gained
+      over 39 filers, 0 lost, 10 collision years refused. muffin-ingest#277 rolled 22:08, `dart`
+      22 (muffin-deployment#615). (2) Still open: the banks and insurers (KB, Shinhan, Hana, Woori,
+      IBK, BNK, Samsung Fire) tag per-segment figures on filer-extension concepts
+      (`entity00688996:OperatingIncomeExpensesBeforeProvisionForCreditLosses…`), so a total income
+      needs measuring across the groups first.
 - [ ] Taiwan (151): waits for pass 2 and stage 2. [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
       **2026-12-21 03:07:** pass 2 (`xowvjafh`) completed; stage 2 over all 529 filers launched as
       `fbxsoxrj` (priority −2). Its outcome counters measure the reader over pass 2's documents,

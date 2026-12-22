@@ -7257,6 +7257,62 @@ fingerprints from 2026-12-18; the user chose another source rather than imperson
   digest, started at the roll. Roll and deploy are separate concurrency groups, so check the pins
   whenever the two meet.
 
+### India's single segments, standalone results, and a registry that refused a manifest (2026-12-22 evening)
+
+muffin-ingest#275 and #276, muffin-deployment#614. Records: `todos.md` Phase 6c, NSE, and
+`docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md`.
+
+- **A GAP CAN BE THE FILING SAYING SO, AND THE FILING SAYS IT IN A TAG.** India stayed at 168 large
+  equities without a split after the Integrated Filing backfill. Each one's newest instance carries
+  `in-capmkt:IsCompanyReportingMultisegmentOrSingleSegment`: **140 ($1.29 T) say "single segment"**
+  (IndiGo, Divi's, HAL, Maruti), and Mazagon Dock files `ExemptedFromSegmentReporting`. Read the
+  filer's own declaration before treating a no-result as a reader gap.
+- **A STANDALONE FILING IS THE STATEMENT OF A COMPANY WITHOUT SUBSIDIARIES, AND A LIST'S SILENCE
+  ABOUT A CONSOLIDATED YEAR IS NOT EVIDENCE OF HAVING NONE.** NSE's lane refused every standalone
+  filing, and 55 of 642 filers file standalone only (Tata Elxsi since FY2016, Gillette India,
+  Bharti Hexacom). The obvious per-year rule ("no consolidated result listed for the year") would
+  have read Reliance's standalone FY2022, the one year its list holds no consolidated row, as its
+  split, without Jio or Retail. The rule that holds: the year must also lie outside the company's
+  consolidated span (before its first or after its last consolidated year), read from every list
+  row, with or without an XBRL link, since Tata Elxsi's consolidated FY2008–FY2015 rows have none.
+  It keeps 441 filer-years of 100 filers and refuses 82 gap years. **Measure the candidate rule's
+  refusals and read them**: the gap years were IOC, DLF and Britannia, all with subsidiaries.
+- **AND THE SAME SHAPE WAS IN THE NEXT READER.** DART pins `ConsolidatedAndSeparateFinancialStatementsAxis`
+  to `ConsolidatedMember`, so a company filing separate statements only had every figure refused
+  (HPSP: geography and product splits reconciling exactly to 172.96 bn won). The per-year check
+  matters here too, and differently: a correction can restate only the separate statements of a
+  year whose original was consolidated (01084364's FY2020, refiled 2022). A separate-only instance
+  is the statement only when every held report of the filer for that year is separate-only, with
+  the year read from the report name, since instances before 2019 state no `xbrli:endDate`. Gate
+  over 23,973 held archives: 193 revenue splits gained over 39 filers, none lost, and exactly the
+  10 collision years refused (muffin-ingest#277, `dart` 22). India went 168 -> 159.
+- **AN XML ENTITY NAMED 160 MEMBERS.** NSE's segment names are XML text, and read raw,
+  `Software development &amp; services` became `nse:SoftwareDevelopmentAmpServicesMember` (2,381
+  rows of 88 companies). Unescape text pulled out of XML by regex.
+- **GHCR REFUSED THREE PUSHES OF ONE COMMIT WITH `unknown blob`, AFTER EVERY LAYER HAD REPORTED
+  `done`.** It had the same runner image, Docker 28.0.4 and containerd v2.4.3 as the successful push
+  an hour earlier, and GitHub reported no incident. Neither tag existed afterwards, so `latest` stayed
+  on the previous image, and a roll would have reported `unchanged`. The image job now builds and
+  loads, runs its checks against that image, and pushes from `main` with retries, the SHA tag before
+  `latest`. Its first two runs were each refused twice and accepted on the third attempt, after
+  60 s, while `latest` went through first time. That fits a registry that had not yet committed the
+  large new layer, which is **unconfirmed**. The old step also pushed before the checks ran, so an
+  image they refused had already become `latest`.
+- **`docker exec -e VAR` WITH `VAR` UNSET IN THE CALLING SHELL UNSETS THE CONTAINER'S OWN VALUE.**
+  The code location already has `INGEST_DATABASE_URL`; passing `-e INGEST_DATABASE_URL` from a
+  node shell that doesn't define it gave `KeyError`. Pass `-e NAME` only after exporting it.
+- **A REDIRECT INSIDE THE REMOTE COMMAND WINS OVER THE HEREDOC.** `ssh host 'docker exec -i … psql …
+  < /dev/null' <<SQL` ran psql on `/dev/null` and printed nothing. Keep `< /dev/null` only where the
+  SQL is in `-c`.
+- **zsh does not split `for r in $R` over a newline-separated list either.** Two run ids went to
+  one re-execution as one word. Use `${(f)R}` or `while read`.
+- **A GATE HARNESS THAT SORTS FACT ROWS CAN CRASH ON A TIE.** Two rows equal up to `parent_member`
+  compare `None` with a string, and the document is recorded as an error on both sides: 66 DART
+  documents in this gate, which read cleanly in production. Sort by text
+  (`key=lambda r: [str(x) for x in r]`); the example harness does now.
+- **`event_logs.run_id like` is a full scan; query a run's events by its full id.** Recorded above
+  for the earnings section; it bit again here.
+
 ## Running an OpenSandbox server locally
 
 - **`docker run -d -p 8080:8080 -v /var/run/docker.sock:/var/run/docker.sock opensandbox/server:latest`.**
