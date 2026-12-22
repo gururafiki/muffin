@@ -5137,8 +5137,14 @@ Decisions (the user, 2026-11-26):
               consensus, a visit after each report for the surprise (Yahoo's `earningsHistory`),
               Yahoo's frozen 1993-2025 history loaded once, the earnings list merged per quarter,
               Nasdaq's lane retired. Spec: `docs/specs/2026-12-22-us-earnings-after-nasdaq.md`.
-              **Next: build it (deployment, then ingest), live tiny runs, schedules on.**
+              **Built 12-22:** muffin-deployment#613 (per-quarter view, deployed), muffin-ingest#273
+              (the three lanes; Nasdaq's defs removed), muffin-ui#153 (labels). **Next: roll, live
+              tiny runs, both schedules RUNNING, then the history load.**
               [Note](docs/deferred/2026-12-22-nasdaq-refuses-non-browser-clients.md)
+            - [ ] 2026-12-22: load Yahoo's frozen earnings history once, by backfill at priority −1
+              ([note](docs/deferred/2026-12-22-the-yahoo-earnings-history-load.md)).
+            - [ ] Deferred (decision 5): the per-quarter earnings list mixes share bases across
+              providers ([note](docs/deferred/2026-12-22-earnings-quarters-sit-on-different-share-bases.md)).
           - **Backfills:** `krimwdjf` (CNINFO prefetch) lost 3 of 88 runs and `uhtdqtyv` (SEC
             pass 5) 7 of 78, to six OOM kills in the code location, 12-14 19:49–20:13. To
             re-execute after the roll:
