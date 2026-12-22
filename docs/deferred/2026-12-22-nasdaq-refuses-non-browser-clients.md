@@ -1,8 +1,12 @@
 # Nasdaq's earnings calendar refuses non-browser clients
 
-**Status: the user chose 2026-12-22 to keep the lane stopped and look for another source.** The
+**Status: decided 2026-12-22, being built.** The user chose another source, then, once the
+options were measured: Alpha Vantage's daily calendar for upcoming dates and consensus; a visit the
+morning after each report for the surprise (Yahoo's `earningsHistory`, which the weekly company lane
+already reads for 10,008 securities); Yahoo's per-ticker history, which stops in mid-2025, loaded
+once for its depth; the stock page's earnings list merged per quarter; the Nasdaq lane retired. The
 `nasdaq_earnings_window` schedule was stopped by hand the same day (instance state: the code still
-declares it RUNNING, so a `resetSchedule` restarts it).
+declares it RUNNING until the retirement ships). Spec: `docs/specs/2026-12-22-us-earnings-after-nasdaq.md`.
 
 ## What happened
 

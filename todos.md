@@ -5133,7 +5133,11 @@ Decisions (the user, 2026-11-26):
             - `nasdaq_earnings_window` timed out on all 29 days on 12-18, after five clean days.
               Transient; the next window re-reads them. **Wrong (2026-12-22): it has failed every
               day since. Nasdaq's Akamai front refuses non-browser TLS fingerprints from any
-              address; a decision is with the user.**
+              address.** Decided 12-22 (the user): Alpha Vantage's daily calendar for dates and
+              consensus, a visit after each report for the surprise (Yahoo's `earningsHistory`),
+              Yahoo's frozen 1993-2025 history loaded once, the earnings list merged per quarter,
+              Nasdaq's lane retired. Spec: `docs/specs/2026-12-22-us-earnings-after-nasdaq.md`.
+              **Next: build it (deployment, then ingest), live tiny runs, schedules on.**
               [Note](docs/deferred/2026-12-22-nasdaq-refuses-non-browser-clients.md)
           - **Backfills:** `krimwdjf` (CNINFO prefetch) lost 3 of 88 runs and `uhtdqtyv` (SEC
             pass 5) 7 of 78, to six OOM kills in the code location, 12-14 19:49–20:13. To
