@@ -1,6 +1,8 @@
 # Nasdaq's earnings calendar refuses non-browser clients
 
-**Status: open, waiting on the user's decision (asked 2026-12-22).**
+**Status: the user chose 2026-12-22 to keep the lane stopped and look for another source.** The
+`nasdaq_earnings_window` schedule was stopped by hand the same day (instance state: the code still
+declares it RUNNING, so a `resetSchedule` restarts it).
 
 ## What happened
 
@@ -40,6 +42,16 @@ ReadTimeout`. The last Nasdaq rows in `market.earnings_calendar` are as of 2026-
    put up and may conflict with its terms; it can also stop working when the fingerprinting
    changes.
 3. Another source for US dates (none keyless measured yet).
+
+## Other sources, measured 2026-12-22 from the node
+
+| Source | What one request gives | Verdict |
+|---|---|---|
+| **Alpha Vantage `EARNINGS_CALENDAR`** (`horizon=3month`, CSV; key `ALPHA_VANTAGE_API_KEY` already on muffin-ingest) | **1,689 upcoming US reports**, 2026-12-22..2027-03-22, **1,353 with an EPS estimate**, fiscal period end, time of day | upcoming dates and consensus for the whole US market at **1 request a day** of the free key's 25 |
+| **Yahoo `v1/finance/visualization`, by ticker** (the endpoint `yfinance.get_earnings_dates` uses; crumb as for quoteSummary) | a company's whole earnings history: AAPL 127 reports since 1993. Over 25 random US companies Nasdaq covered: 20 have rows, **median 84 past reports**, nearly all with estimate, actual and surprise; **0 carry an upcoming date** on 12-22 | the surprise history, deeper than Nasdaq's (~45 quarters); one request a company |
+| Yahoo `visualization`, by date range | 0 rows for 2026-12-15..19; 22 for 2027-01-19..30, none with an estimate | not a calendar |
+| openbb `fmp` calendar (free key) | 2 rows for 2026-12-15..19, 24 for 2027-01-19..30 | the free tier is nearly empty |
+| openbb `seeking_alpha` | 400: a PerimeterX bot wall | refused |
 
 ## Done when
 
