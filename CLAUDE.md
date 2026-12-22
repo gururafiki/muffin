@@ -7208,6 +7208,55 @@ Records: `todos.md` Phase 6c, reader gaps, and
   (`pgrep -f "^/bin/bash /tmp/x.sh"`) or by container name. **And a monitor matching `*E*`**
   fired on an unrelated log line holding "QUEUED": match tokens no log can contain.
 
+### US earnings after Nasdaq (2026-12-22)
+
+muffin-deployment#613, muffin-ingest#273 and #274, muffin-ui#153. Spec:
+`docs/specs/2026-12-22-us-earnings-after-nasdaq.md`. Nasdaq's Akamai front refuses non-browser TLS
+fingerprints from 2026-12-18; the user chose another source rather than impersonating a browser.
+
+- **CHECK THE NEWEST ROW BEFORE CALLING A SOURCE CURRENT.** I put "load Yahoo's per-ticker earnings
+  history and keep it fresh" to the user before reading its newest row. `v1/finance/visualization`
+  stops at 2025-04..06 for every company checked (30), while reaching back to 1993. The decision had
+  to be re-asked, with the measurement: it is now a one-time load under its own source,
+  `yfinance-history`, ranked last. This is "measure what an option depends on before putting it to
+  the user" (2026-10-10) again.
+- **ALPHA VANTAGE'S `EARNINGS_CALENDAR` ANSWERS ANY KEY.** An invalid key and `demo` return a
+  byte-identical 101 KB body, so a 200 there proves nothing about the key. The key is still redacted
+  (`apikey=` in the access-log map), because the next endpoint may care.
+- **AN EARNINGS ORDER IS NOT A STATEMENT ORDER.** `data_source.priority` ranks `alpha-vantage` (90)
+  above `nasdaq` (60), so the edge's 79 retired Alpha Vantage histories would have displaced Nasdaq's
+  quarters, and re-ranking it would reorder statements too. `market.eps_history_precedence` holds the
+  earnings order; a source with no row ranks last rather than vanishing. The list chooses each quarter
+  from one provider (decision 5), and the providers' share bases differ: 75 of 1,212 shared quarters
+  differ by an exact split ratio
+  ([note](docs/deferred/2026-12-22-earnings-quarters-sit-on-different-share-bases.md)).
+- **A LAG LEARNED FROM ONE REPORT IS WORSE THAN A FIXED GUESS.** Dating Yahoo's frozen reports to
+  quarters, the learned lag scored 195 of 249 against 220 for a fixed 7 days, because the test learned
+  from a single report. Leave-one-out over 1,282 Nasdaq-dated reports of 30 companies chose
+  `min(7, min(lags) − 3)`: 1,282 of 1,282, against 1,259 for a fixed 7 (every miss Costco's, whose
+  12-week quarters move the gap). Score a rule the way it will be used.
+- **A VISIT PER SUBJECT IS PARTITIONED BY DAY, BECAUSE DAGSTER RUNS ONLY CONTIGUOUS KEY RANGES.**
+  Yesterday's reporters are scattered over the security grid, so partitioning the after-report visit
+  by security would be one run per company (the 2026-10-06 lesson). It is partitioned by report day.
+- **A JOB MAY NOT SHARE A NAME WITH AN ASSET.** `define_asset_job("yahoo_earnings_history", …)` beside
+  the asset of that name fails the code location with `Conflicting definitions`.
+- **A SENSOR'S FIRST TICK STARTED IN THE DAEMON THE ROLL REPLACED, A THIRD TIME, AND ITS INTERVAL IS
+  24 HOURS.** `us_earnings_history_keys` began at 19:43:02, in the old daemon, and stayed `STARTED`;
+  the new daemon resumes it at its next interval, a day later. The tiny history run used five keys
+  added by hand (`instance.add_dynamic_partitions`, the same mutation the sensor makes).
+- **A RUN NEEDING TWO POOLS WAITS FOR WHICHEVER IS HELD, AND THE LOG MAY NAME THE OTHER.** The history
+  run needs `yfinance` and `sql`; the coordinator logged it "blocked by global concurrency limits"
+  on `yfinance` with zero slots in use, while a China run held `sql`. It started 24 s after that run
+  ended (20:06:54, 20:07:18). Read the run's `.dagster/pool/*` tags, then who holds each pool.
+- **`event_logs.run_id like 'x%'` SCANS THE WHOLE TABLE** and timed out; `left(run_id, 8) in (…)` does
+  too. Query by the full run id, which the index serves.
+- **GHCR answered `unknown blob` to the image push.** A registry-side transient: `gh run rerun --failed`
+  built and pushed the same commit. Read the failed step before treating a red `main` as the code's.
+- **A UI DEPLOY OVERLAPPED THE ROLL AND THE PIN HELD.** muffin-ui's image dispatched `deploy` at 19:38;
+  the roll ran 19:42-19:43 and the deploy ended 19:51. All three Dagster services stayed on the rolled
+  digest, started at the roll. Roll and deploy are separate concurrency groups, so check the pins
+  whenever the two meet.
+
 ## Running an OpenSandbox server locally
 
 - **`docker run -d -p 8080:8080 -v /var/run/docker.sock:/var/run/docker.sock opensandbox/server:latest`.**
