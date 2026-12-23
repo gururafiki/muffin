@@ -50,6 +50,13 @@ So the spine is over its alert line now, before Japan's read lands.
 Raise it to 600 s now, keep the alert (it moves to 400 s with the bound), and redesign only if
 the seven-day peak keeps climbing after Japan's read. Built as muffin-deployment#568.
 
+## Watched, 2026-12-23
+
+The alert fired again: one run took 458 s at 12:16, over its 400 s line (the next longest, 331 s
+at 17:16, was under it). No timeout at 600 s. The median over
+three days is 116 s, and every run over 220 s since 12-19 fell in an hour when a drain or a reader gate
+loaded the node, so the cost is contention, not growth. Left at 600 s under the 2026-11-29 decision.
+
 ## Done when
 
 The spine's slowest daily run sits under two-thirds of its bound with Japan loaded, or the bound or

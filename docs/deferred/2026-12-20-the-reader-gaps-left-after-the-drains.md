@@ -123,8 +123,31 @@ gates over all 30,670 held reports:
   splits (173 reports, Japan Post Bank among them), but needs a table's anchors bounded by the
   period its own heading states (「当連結会計年度（自 2021年４月１日 至 2022年３月31日）」, in 平成
   or 令和 in older reports). Next in this note.
-- Not read yet: 富士フイルム's business table (売上高計 and 研究開発費計 columns) and 中外製薬's (two
+- Not read then (Fujifilm since, below): 富士フイルム's business table (売上高計 and 研究開発費計 columns) and 中外製薬's (two
   revenue components per region).
+
+**EDINET, Japan's banks and Fujifilm's two shapes (2026-12-23, muffin-ingest#283, `edinet` 15).**
+- `OrdinaryIncomeBNK` returns as a bank's revenue. A table under its own period line states that year,
+  so a metric's own tag from another year no longer anchors it. A line that is no full year is ignored,
+  and a day mistyped by up to three takes the tagged one.
+- Fujifilm (E00988): all ten held reports read their business split, as do three of Konami's (E01956).
+- A split only a segment total matches is placed after every table has been read, and only where no
+  consolidated figure placed one (Sansan, E34960).
+- Gate over 30,670 reports: 173 gain a revenue split, none loses one, and nothing placed is unplaced.
+  72,485 figures in 3,142 reports (segment profit, assets, capex, depreciation) go from
+  kept-unplaced to placed, because the segment-totals pass now reads every table and not only those
+  with no revenue split. On 180 of those reports, about 1,120 of 1,136 groups add up to the filing's
+  own tagged segment total for that metric and year.
+- **Known loss:** Shiseido (E00990, S100IA61) prints its FY2018 segments in two halves. Six
+  depreciation figures stored a year late are now dated right, and the other half's two (その他
+  10,586 m, プロフェッショナル 72 m, both unplaced before) are dropped by "the first table to state a
+  split keeps it". They stay in the printed table. Joining the halves is the fix.
+- **Not a misread:** 长江证券 (000783) FY2018. Its regions' 合计 (4,369.2 m) is the company's revenue;
+  its business table states no total and sums to 4,230.3 m. One target per report serves the
+  business lines and keeps the regions unplaced.
+- **Next:** 中外製薬 (E00932). Its regional table states two revenue components a year; a region's
+  revenue is their sum (1,257,941 m = `RevenueIFRS`), and `OtherRevenuesRevenueIFRS` reads as revenue
+  by its name, so a component must never be placed alone. The table has no kind today.
 
 
 ## Done when

@@ -7423,6 +7423,47 @@ seven EDINET rule rows). Record: `docs/deferred/2026-12-20-the-reader-gaps-left-
   whose segment note (「6 分部資料及收入」) is the shape China's note reader reads, in traditional
   characters.
 
+### Japan's banks, Fujifilm's two table shapes, and four versions of one bound (2026-12-23 evening)
+
+muffin-ingest#283, muffin-deployment#621 (`edinet` 15). Record:
+`docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md`, *Progress*.
+
+- **"GAINED 173, LOST 0" WAS TRUE OF EVERY VERSION, AND THREE OF THE FOUR LOST DATA.** The gate's
+  headline counts reports with a revenue split. Beneath it, in turn:
+  - bounding every anchor to the table's stated year unplaced 1,453 segment figures in 289 reports;
+  - the narrower bound still unplaced six regional banks' profit and assets;
+  - the pass that restored the banks dropped Sansan's GAAP operating profit.
+
+  **Read what left, by value, for every report**, not the split count. `early.py` does it in a second
+  over a finished or half-finished gate, and re-running the reader on only the ~30 affected reports
+  takes seconds against the full gate's 20 minutes.
+- **ONLY A FIGURE TAGGED WITH A METRIC'S OWN CONCEPT DATES A TABLE.** Musashino Bank's FY2022 segment
+  revenue (71,422) came within its slack of its FY2021 経常収益 (71,418). A coincidence of value from
+  another year still places a line, dated by the table (the 2026-12-12 rule).
+- **A PERIOD LINE AND A FILING'S TAGS ARE BOTH TYPED BY HAND, AND EACH CATCHES THE OTHER'S SLIPS.**
+  Kitabo tags its prior year a year early under a correct line; E31446 prints a two-year "year";
+  E01165 prints 2月28日 in a leap year; E31167 starts its year on 3月31日. A line that is no fiscal year
+  is ignored, and a day within three of a tagged one is that one. One start typed a day off dropped
+  the segments' profit, because an unmatched line needs its table to state ONE period.
+- **A WEAKER MATCH WAITS UNTIL EVERY TABLE HAS BEEN READ.** Sansan's adjusted segment profit adds up to
+  a segment total, and a later table's GAAP profit to the company's own figure. Placed as the first
+  table was read, the weaker one took the split and "the first table to state a split keeps it"
+  dropped the better one. Second pass of this shape, after `later` (2026-12-07).
+- **ONE COMPANY, TWO TABLE SHAPES OVER TEN YEARS.** 富士フイルム stacks its metrics from FY2023 (each
+  block of segments closed by 「売上高 計」…) and before that sets each segment as a figure-less row
+  over the same rows, under 「オペレーティングセグメント」 without the dot #282's rule named. A group's
+  first row holds no figure, so it reads as the header's last.
+- **A PASS WRITTEN FOR 300 FIGURES MOVED 72,485.** Reading every table against the segment totals was
+  meant for six banks and placed profit, assets, capex and depreciation in 3,142 reports. It was
+  right (about 1,120 of 1,136 sampled groups equal the filing's own segment total for that metric and
+  year), but the size was only noticed because the gate's `to_placed` line was read. Read the moves
+  that look like improvements too.
+- **A TARGETED CHECK MUST WRITE THE GATE'S OWN ROW FORMAT.** Mine wrote values as text, so nothing
+  compared equal: 29 reports looked gutted, and "nothing unplaced" was just as meaningless.
+- **TWO PROCESSES CAN RESUME ONE SESSION, WITH THE SAME PLAN AND THE SAME CHECKOUT.** Both would have
+  merged, rolled and deployed this batch. `ListAgents` shows a peer under your own name; settle who
+  owns the work before any merge, and check GitHub and the node before trusting a handover.
+
 ## Running an OpenSandbox server locally
 
 - **`docker run -d -p 8080:8080 -v /var/run/docker.sock:/var/run/docker.sock opensandbox/server:latest`.**
