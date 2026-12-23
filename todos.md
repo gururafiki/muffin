@@ -4893,10 +4893,25 @@ regulator holding a filer, and what was read
       separate-only: a correction can restate only the separate statements of a consolidated year
       (01084364's FY2020, refiled 2022). Gate over 23,973 held archives: 193 revenue splits gained
       over 39 filers, 0 lost, 10 collision years refused. muffin-ingest#277 rolled 22:08, `dart`
-      22 (muffin-deployment#615). (2) Still open: the banks and insurers (KB, Shinhan, Hana, Woori,
-      IBK, BNK, Samsung Fire) tag per-segment figures on filer-extension concepts
-      (`entity00688996:OperatingIncomeExpensesBeforeProvisionForCreditLosses…`), so a total income
-      needs measuring across the groups first.
+      22 (muffin-deployment#615). (2) The banks: no Korean financial tags its segment note in
+      dimensions before FY2025, and banks tag it line by line on filer extensions. The user's
+      decision (2026-12-22): the bank's own total where it labels one 총영업이익 (Hana), else
+      operating profit + G&A + the credit-loss charge, marked computed, kept only where its own split
+      adds up. muffin-ingest#278 (also DART's gate 32 → 64 MB, reading five FY2025 insurers'
+      reports) and #279 (a cell missing a pinned qualifier is offered the column carrying it: Woori),
+      merged 2026-12-23. Gates: KB, Shinhan, Hana, Woori gain total income; no placed row lost over
+      SEC, DART and NSE. Muffin-deployment#616 (DART 23, and a re-queue of 11 SEC filings) deploys
+      after the roll, then DART's re-read. Not reachable from XBRL: Meritz, KakaoBank, JB, BNK (no
+      segment dimensions), IBK and Samsung Securities (no operating profit per segment).
+      (3) The registry: KRX stock codes can be alphanumeric (83 of 4,029 in `corpCode.xml`,
+      Samsung Epis Holdings `0126Z0`), which the registry parser refused (muffin-ingest#280, merged
+      and rolled 2026-12-23 06:34). Preferred lines are not in DART's registry at all; ISIN digits
+      4-8 are the KRX issuer code every share class shares, so `issuer_sibling_links()` gains a KRX
+      branch (muffin-deployment#617: holes only, refused on two filers or a disagreement with the
+      LEI link; on production 4 links, 0 removed, 0 refused). #616, #617 and #618 deployed
+      2026-12-23 07:39; the DART v23 re-read (`zwmvzmxb`, priority −1) was launched 08:00.
+      **2026-12-23 Next:** when `zwmvzmxb` ends, run the registry asset (alphanumeric codes) and
+      `security_filer_siblings`, then re-measure the 27.
 - [ ] Taiwan (151): waits for pass 2 and stage 2. [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
       **2026-12-21 03:07:** pass 2 (`xowvjafh`) completed; stage 2 over all 529 filers launched as
       `fbxsoxrj` (priority −2). Its outcome counters measure the reader over pass 2's documents,

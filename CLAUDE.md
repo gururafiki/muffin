@@ -7313,6 +7313,58 @@ muffin-ingest#275 and #276, muffin-deployment#614. Records: `todos.md` Phase 6c,
 - **`event_logs.run_id like` is a full scan; query a run's events by its full id.** Recorded above
   for the earnings section; it bit again here.
 
+### Korea's banks, Korean share classes, and a roll that failed queued runs (2026-12-23)
+
+muffin-ingest#278 to #280, muffin-deployment#616 to #618. Records: the reader-gap note
+(`docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md`, *Progress*) and `todos.md`
+Phase 6c, DART.
+
+- **NO KOREAN FINANCIAL TAGS ITS SEGMENT NOTE IN DIMENSIONS BEFORE FY2025.** Every 2023 and 2024
+  report of the 14 financial filers among the 27 Korean gaps reads none, so their history cannot
+  come from XBRL. From FY2025, banks tag the segment income statement line by line, most lines on
+  filer extensions (`entity00688996:…`), so no concept name is shared between filers. DART's
+  calculation linkbase covers only the primary statements (roles DX220000–DX610000), never a
+  note, so nothing states the note's arithmetic either. The user's decision: the bank's own total
+  where it labels one 총영업이익 (Hana, read from `_lab-ko.xml`), else operating profit + G&A + the
+  credit-loss charge, marked computed, kept only where its own split adds up.
+- **A ONE-ELEMENT TUPLE WITHOUT ITS COMMA IS A STRING, AND A TERM DROPPED UNIFORMLY STILL
+  RECONCILES.** `_CREDIT_LOSSES = ("Impairment…")` iterated over characters, so the rebuilt total
+  silently omitted the credit charge for every segment. The split still added up, because the
+  column it was checked against was rebuilt the same way. Pin one member's value against the
+  filing, not only the reconciliation.
+- **AN INHERITED PARTITION SERVES A COMPUTED FIGURE THAT DOES NOT ADD UP.** Shinhan's rebuilt
+  income for five of six segments inherited operating profit's partition and would have been
+  served as a partial split. A computed figure is kept only in a group whose own members reconcile.
+- **"THE FIRST OF EQUALLY RANKED TOTALS" MAKES A TRIMMED FIXTURE ORDER-SENSITIVE.** In DART every
+  fact carries a qualifier, so the plain-target set holds the column and elimination facts too,
+  and document order decides. Woori's trimmed fixture reconciled by accident until the fixtures
+  were re-trimmed in each context's first-use order; then it failed, as production did.
+- **A CELL MISSING A PINNED QUALIFIER IS OFFERED THE COLUMN CARRYING IT, LAST.** Woori tags its
+  segment cells without `SegmentConsolidationItemsAxis=OperatingSegmentsMember` while its column
+  total carries it, so nothing matched. Offered last, the column can rescue a split and never
+  displace an earlier target; gated over SEC, DART and NSE with no placed row lost.
+- **A SUBSTRING FILTER ON MEMBER NAMES DROPPED EVERY REAL SEGMENT.** A probe excluding totals by
+  `"ReportableSegmentsMember" in name` matched inside the filers' extension names
+  (`…MemberOfReportableSegmentsMemberOf…`). Compare whole member names.
+- **KRX STOCK CODES CAN BE ALPHANUMERIC, AND PREFERRED LINES ARE NOT IN DART'S REGISTRY.** 83 of
+  4,029 codes in `corpCode.xml` hold a letter (`0126Z0`). A Korean equity ISIN is KR7, the
+  five-character issuer code KRX assigns, the issue type and a check digit, so digits 4-8 are
+  shared by every share class (KR7009150004 and KR7009151002). That is a regulator's identifier,
+  so it joins the sibling links with the LEI rule's guards: holes only, one filer per code, and
+  refused where the LEI link and the KRX link disagree.
+- **A ROLL FAILS QUEUED RUNS AS WELL AS RUNNING ONES.** During the ~45 s the code location
+  restarts, the daemon keeps dequeuing, and with Dagster's default `max_user_code_failure_retries:
+  0` each launch fails for good ("Could not reach user code server"). The 06:33 roll failed four
+  backfill runs that had never started. Dagster's own fix: `run_coordinator.config.
+  max_user_code_failure_retries` re-queues the run and pauses that location's dequeue for
+  `user_code_failure_retry_delay`. It may sit beside the `concurrency` block.
+- **A DEPLOY THAT CHANGES THE DAGSTER CONFIG KILLS RUNS AND FAILED NONE OF THEM.** The config hash
+  replaces the code location, whose children the runs are. The roll fails what it interrupts; the
+  deploy now fails every run older than the container running (`muffin-fail-orphaned-runs.sh`, the
+  last play). A run that started before that container cannot be alive, so the rule needs no list.
+- **zsh does not split `set -- $r`, a fifth time.** A loop over `"repo number"` pairs passed one
+  word to `gh pr view`. Use separate commands or `read -r`.
+
 ## Running an OpenSandbox server locally
 
 - **`docker run -d -p 8080:8080 -v /var/run/docker.sock:/var/run/docker.sock opensandbox/server:latest`.**
