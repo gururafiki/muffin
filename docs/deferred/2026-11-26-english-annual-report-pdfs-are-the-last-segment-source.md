@@ -24,6 +24,22 @@ those have landed and their yield is known.
 - China's PDF reader (`facets/cn_pdf.py`) and the shared segment-note interpreter
   (`facets/segment_note.py`, Phase 6c step 5) are the parts that could be reused.
 
+## Measured, 2026-12-23: Hong Kong
+
+- **153 large companies ($1.77 T)** trade as `.HK`, hold no split and no filer.
+- **Discovery is a keyless API.** HKEXnews: `search/prefix.do` gives a stock's id, and
+  `search/titleSearchServlet.do` (t1code 40000, t2code 40100, `lang=EN`) its annual reports. 13 of the 14
+  companies sampled across the size range had an English PDF, 2-48 MB, listed for each year asked.
+  COSCO Shipping Ports files an HTML index of parts instead.
+- **The notes are text.** All had a text layer. In 9 of the 11 reports read, the segment table's parts add up to its printed
+  total (Tencent, AIA, CITIC, Swire Pacific, Swire Properties, OOIL, Tingyi, Xinyi Glass, China Re),
+  with `facets/positioned.py` rebuilding the tables from `cn_pdf.page_items` unchanged. Missed: BOC Hong
+  Kong (its note is under another title) and Iluvatar (one segment).
+- The two table shapes are the ones the shared reader knows: segments across with the total last, and
+  members down with years across. The unit is printed over each column.
+- A reader written for these is an English PDF reader, so Australia, Singapore and the others need
+  only their own discovery.
+
 ## What to do
 
 1. After Phase 6c, re-measure the large no-split population by country.

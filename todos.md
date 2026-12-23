@@ -4907,13 +4907,23 @@ regulator holding a filer, and what was read
 - [ ] check 2026-12-26 — **`jzxvctji` (EDINET at 15) has drained**: no full report behind the version,
       market-verify green, and Japan Post Bank (services), Musashino Bank and Fujifilm (business)
       serve a split. [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
-- [ ] **Chugai (E00932)**: a region's revenue is the sum of a year's two components, and the table has
-      no kind; and **Shiseido (E00990)**: join a segment table printed in two halves.
+- [x] **Chugai (E00932)** (2026-12-23): its two revenue columns a year are read as one, regions served
+      FY2018-FY2025. muffin-ingest#285, rolled 22:58; `eejvqxxa` re-reads it.
       [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
-- [ ] **Prune Dagster's event log**: `muffin-dagster-storage-large` fires (19 GB, 2026-12-23), which is
-      when the user decided (2026-11-04) to build it. 90% of its asset events (7.7 M of 8.5 M) are
-      superseded. Prove it on a copy, and show the user the count before the first delete.
+- [ ] **Shiseido (E00990)**: join a segment table printed in two halves.
+      [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
+- [ ] **Austria, Greece, Ireland, Portugal, Luxembourg, Hungary, Poland, Czechia, Cyprus in ESEF** (95 large
+      companies without a split, ~$0.7 T): filings.xbrl.org was down from 22:10 on 2026-12-23. Sample
+      five a country with the reader, add the vocabulary, then the coverage rows.
+      [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
+- [ ] **Prune Dagster's event log**: built and proven on a full copy (muffin-ingest#284, rolled
+      2026-12-23): 6.14 M of 8.51 M events go at 14 days, 0 of 101 assets change state. Waits for the
+      user's go-ahead. Then start the schedule, reword the alert, and delete
+      `/mnt/data/dagster-db-copies/` a week later.
       [note](docs/deferred/2026-12-23-dagster-s-event-log-is-90-percent-superseded.md)
+- [ ] **Dagster's database is in no backup** (the nightly dump covers `postgres` only): add it once the
+      prune has made it small, and prove a restore.
+      [note](docs/deferred/2026-12-23-dagster-s-database-is-in-no-backup.md)
 - [ ] DART (24): 15 hold revenue rows none of which is placed. [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
       **2026-12-22:** two shapes. (1) A company filing SEPARATE statements only had every figure
       refused, because `ConsolidatedAndSeparateFinancialStatementsAxis` is pinned to

@@ -216,6 +216,17 @@ ssh muffin "$G backfill-status --id <backfillId>" < scripts/dagster_gql.py
   killed with `reexecute --runs <full id>,<full id>`: ALL_STEPS keeps the parent's partition range
   and tags, so a backfill's run counts for its backfill again, and an eager run (which a kill
   leaves "handled") is not left until its upstream next updates.
+- **Look for a failed run's child before re-running it.** A retried run keeps its FAILURE status, so a
+  backfill whose five failures had been re-queued the day before read as five failures nobody had
+  touched, and they were queued twice (2026-12-23). List them with their retries:
+  ```sql
+  select left(f.run_id, 8), t.value backfill,
+         (select string_agg(left(c.run_id, 8) || '=' || c.status, ',') from run_tags p
+            join runs c using (run_id) where p.key = 'dagster/parent_run_id' and p.value = f.run_id) retried
+    from runs f join run_tags t using (run_id)
+   where t.key = 'dagster/backfill' and f.status = 'FAILURE'
+     and f.create_timestamp > now() at time zone 'utc' - interval '6 days';
+  ```
 - **A lane fetched through http-cache** (FX spot) can receive the previous day's body. Check
   `docker service logs muffin_http-cache --since 1h` for `STALE`, and check the table, not the run.
 
@@ -286,13 +297,6 @@ Four regulators, each with its own filer grid: `sec_filer` (shared with the SEC 
   CNINFO pass 2 (2026-11-20) read 7,665 reports and left 16,796 of 24,661; DART stage 1 pass 2
   fetched 2,380 archives and left 1,375. Outcome counters sum to their `*_named` or `filings`;
   `failed` must be 0.
-- **A floor or a sensor is no backfill: read it per day.** `scripts/asset_day_counters.sh` sums one
-  asset's counters per day across every run that wrote it:
-  ```bash
-  { echo 'ASSET=raw_cninfo_filings DAYS=6'; cat scripts/asset_day_counters.sh; } | ssh muffin 'bash -s'
-  ```
-  This is how CNINFO's floor was seen stopping on one refused PDF a day (2026-12-04:
-  `report_refused=1 report_unasked=5` of 7 named) and DART's new filers draining at ~400 a day.
 - **Split a no-result counter by the population before scaling.** CNINFO pass 1's `no_table` 643 of
   714 was 0 of 562 Shenzhen reports against 61 of 163 Shanghai: the reader could not read half of
   China. After the composition reader, pass 2's was 809 of 7,665.

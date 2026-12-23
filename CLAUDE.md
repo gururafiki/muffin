@@ -7464,6 +7464,38 @@ muffin-ingest#283, muffin-deployment#621 (`edinet` 15). Record:
   merged, rolled and deployed this batch. `ListAgents` shows a peer under your own name; settle who
   owns the work before any merge, and check GitHub and the node before trusting a handover.
 
+### Dagster's event log is pruned, Chugai's regions, and Hong Kong measured (2026-12-23 night)
+
+muffin-ingest#284 and #285. Notes: `docs/deferred/2026-12-23-dagster-s-event-log-is-90-percent-superseded.md`,
+`2026-12-23-dagster-s-database-is-in-no-backup.md`, `2026-11-26-english-annual-report-pdfs-are-the-last-segment-source.md`.
+
+- **THE NIGHTLY BACKUP HAS NEVER HELD DAGSTER'S DATABASE.** It dumps `postgres` only, so partition
+  status, the grids, sensor cursors and run history exist once. I had written "the nightly dump holds
+  what this deletes" into the prune before reading the script. **Read the backup before relying on it.**
+  A dump of all 19 GB is 599 MB and takes under three minutes.
+- **PRUNE BY "REPLACED", NEVER BY AGE.** A partition's newest materialization and planned event are its
+  status, whatever their age (the prune retired 2026-09-19 deleted them). `dagster_event_log` asks
+  Dagster's own reader which event is newest, and was proven on a full copy of production's 8.5 M
+  events: 6.14 M deleted, 0 of 101 assets changed state.
+- **`max(id) where partition is null` READS A PARTITIONED ASSET'S WHOLE HISTORY.** No Dagster index
+  covers a null partition with an asset key. Only the full-size copy showed it; the tests took
+  milliseconds either way.
+- **DAGSTER'S SQLITE STORAGE HOLDS ONE PROCESS-WIDE LOCK PER OPEN CONNECTION.** Calling
+  `instance.all_asset_keys()` inside `with storage.index_connection()` hangs for ever in a test and
+  works on Postgres. Open a connection per batch. And a global `time.monotonic` patch hangs Dagster's
+  own waits: import the function into the module and patch it there.
+- **BEFORE RE-RUNNING A FAILED RUN, LOOK FOR ITS CHILD.** Five backfill runs read FAILURE and had been
+  re-queued the day before (`dagster/parent_run_id` on the new run). I queued them twice. The query that
+  lists failed runs with their retries is in `muffin-dagster-operations`.
+- **A COLUMN CAN BE A COMPONENT OF REVENUE AND BE TAGGED AS REVENUE.** Chugai splits each region into
+  product sales and other revenue; `OtherRevenuesRevenueIFRS` matches the revenue vocabulary by name. The
+  sum is accepted only where the filing tags it as that year's revenue.
+- **HONG KONG'S REPORTS ARE READABLE TODAY.** HKEXnews lists annual reports by a keyless API, in English,
+  with a text layer. In 9 of 11 sampled reports the segment table's parts add up to its printed total
+  using `cn_pdf.page_items` and `positioned.rebuild` unchanged.
+- **`docker run` WITHOUT `-i` READ NO SCRIPT, a fourth time**, and a mutation harness without the
+  fixtures folder read CAUGHT for every mutant. Its clean run failed too, which is what gave it away.
+
 ## Running an OpenSandbox server locally
 
 - **`docker run -d -p 8080:8080 -v /var/run/docker.sock:/var/run/docker.sock opensandbox/server:latest`.**

@@ -145,10 +145,14 @@ gates over all 30,670 held reports:
 - **Not a misread:** 长江证券 (000783) FY2018. Its regions' 合计 (4,369.2 m) is the company's revenue;
   its business table states no total and sums to 4,230.3 m. One target per report serves the
   business lines and keeps the regions unplaced.
-- **Next:** 中外製薬 (E00932). Its regional table states two revenue components a year; a region's
-  revenue is their sum (1,257,941 m = `RevenueIFRS`), and `OtherRevenuesRevenueIFRS` reads as revenue
-  by its name, so a component must never be placed alone. The table has no kind today.
-
+- **中外製薬 (E00932), 2026-12-23, muffin-ingest#285, rolled 22:58.** Its regions state revenue in two
+  components a year under no heading. A headless table of places whose yearly columns together come to
+  the revenue tagged for that year is read as one figure a region. Gate over 30,670 reports: 28 facts
+  added in its seven reports that carry a note (FY2018-FY2025), nothing else changed. No parser bump:
+  its reports were still at 13, so its own stage-2 run (`eejvqxxa`) reads them. Only one other company
+  held a headless region table with no regions served.
+- **Next:** Shiseido's split table, above. Then re-measure Japan once `jzxvctji` has drained: of the 42
+  large companies left ($743 bn), most are fixed in the reader and only wait for it.
 
 ## Done when
 
