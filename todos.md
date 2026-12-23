@@ -4882,9 +4882,28 @@ regulator holding a filer, and what was read
       **2026-12-21:** gate done: **113 gain a revenue split, 0 lose**. #271 green; it rolls with
       the SEC and ESEF branches once their gates are classified, then the migration bumps
       `cninfo` to 26.
+      **2026-12-23:** brokers' business tables, whole yuan, a region table with no cost column,
+      the older forms' regions, the note beside main tables that split no business, and one year
+      under every column naming a note table's year (production serves 中集集团's 2024 split as
+      FY2025's). Gates: 159 of 1,198 targeted reports gain a split (19 removals, all corrections);
+      971 random reports lose nothing. The random gate found three regressions the targeted one
+      could not. muffin-ingest#281 rolled 19:03, `cninfo` 27 with muffin-deployment#620 (deployed
+      19:19). `jfktfwwe`'s queued chunks now read at 27; the 21 it ran at 26 (525 filers) re-run
+      as `pifafjat` (priority −2), launched 19:22.
 - [ ] EDINET (42): 35 read into no rows; E32486 and E02946's older reports. [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
       **2026-12-22:** the v13 re-read has landed (30,655 reports). Tagged-split disputes over every
       filer's newest report: **2 of 2,133** (E32486, E33868), from 27 of 1,993.
+      **2026-12-23:** US GAAP filers' segment notes (a section of the notes block), revenue less an
+      adjustment column as the last resort, 次のとおり introductions, and seven rule rows.
+      Gate 2 over 30,670 reports: 117 gain a split, none lose (after narrowing 海外計); ESEF
+      unchanged. `OrdinaryIncomeBNK` withdrawn: it dated six banks' splits a year early.
+      muffin-ingest#282 rolled 19:03, `edinet` 14 with muffin-deployment#620 (deployed 19:19);
+      stage-2 re-read `jzxvctji` over `grid:edinet_filer` (priority −1) launched 19:21.
+- [ ] check 2026-12-27 — **Japan's banks: bound a note table's anchors by the period its own
+      heading states** (「当連結会計年度（自 2021年４月１日 至 2022年３月31日）」, 平成/令和 in older
+      reports), then bring back `OrdinaryIncomeBNK`: 27 banks' services and regional splits (173
+      reports, Japan Post Bank among them). Gate over every held report.
+      [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
 - [ ] DART (24): 15 hold revenue rows none of which is placed. [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
       **2026-12-22:** two shapes. (1) A company filing SEPARATE statements only had every figure
       refused, because `ConsolidatedAndSeparateFinancialStatementsAxis` is pinned to
@@ -4930,6 +4949,13 @@ regulator holding a filer, and what was read
 - [ ] Then, still in 6c: the 1,074 large equities with no regulator lane ($15.24 T: CH, DE, SA, AU,
       CA, HK, BR, IL, SG…). Measure candidate sources per country and bring options (decided
       2026-12-20). [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
+      **2026-12-23, measured:** 1,116 large equities ($15.80 T) hold no split and no filer at an
+      enabled regulator (42 of them Taiwanese, under `mops`, still disabled). By primary venue: HK
+      135, AU 103, DE 82, US 82 (no SEC annual filing), CH 71, CA 62, SA 52 ($2.38 T). Sources
+      probed: filings.xbrl.org has FY2024+ reports for AT 15/17, GR 10/12, IE 5/7, HU 2/3,
+      PT 4/7, LU 3/7 (DE, CH none); HKEXnews lists annual reports by stock with JSON and they carry
+      text; ASX's announcement feed answers (unofficial Markit endpoint); Saudi Exchange refuses
+      non-browser clients.
 
 Decisions (the user, 2026-11-26):
 - **Company key:** the regulator filer, mapped onto every listing (CNINFO's HK list,

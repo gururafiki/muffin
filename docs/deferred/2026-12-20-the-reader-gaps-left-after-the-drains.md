@@ -88,6 +88,45 @@ Measured over the 27 Korean large equities still without a split:
     (muffin-deployment#617). On production: 4 links (Samsung Electro-Mechanics, Korea Investment
     Holdings, Amorepacific and LG H&H preferred), 0 removed, 0 refused.
 
+**CNINFO, brokers, whole yuan and the older forms (2026-12-23, muffin-ingest#281, `cninfo` 27).**
+Gated against production over 1,198 targeted reports (brokers, the large gaps, controls) and 971
+random ones:
+- 159 targeted reports gain a revenue split where they had none (82 brokers, 77 gaps); the random
+  sample gains rows in 60 reports and loses none.
+- The 19 reports losing placed rows were each read: broker region names fused with branch counts
+  (`上海市24`) with `合计` counted as a member, CITIC's periods (2002 → 2021-2023), and two targets
+  moving between a company's industry and region splits.
+- **Production dates some note tables by the notes' running header.** 中集集团 (000039) prints one
+  year under every column of its segment table; read as a row, both its tables took
+  `截至2025年12月31日止年度`, and production serves its 2024 split (177.66 bn) as FY2025's. The
+  year line now names each table (FY2025 156.61 bn). The bump re-reads every held report.
+- **Only a random gate found three regressions** the targeted one could not: a rule from 中国石化
+  opened 海汽集团's table on its change columns, a split `分行业或` label stopped 北京医疗's older
+  forms, and 江西铜业's regions belonged to the older forms. Gate a reader change over a random
+  sample as well as over the documents it was written for.
+
+**EDINET, US GAAP filers and the rules the large gaps taught (2026-12-23, muffin-ingest#282,
+`edinet` 14).** A US GAAP filer's segment note is a section of its notes block, and a line labelled
+as revenue may add up to revenue less an adjustment column carrying revenue (Omron, Canon). Two
+gates over all 30,670 held reports:
+- Gate 1 gained 285 revenue splits and lost 2. Every removed fact was traced to one change by
+  switching each off in turn (123 reports), which found four defects of the branch: the derived
+  figure, offered first, pre-empted the segment-total pass (now the last resort); a のれん inside a
+  parenthesis named a goodwill table (京セラ, リコー); 事業セグメント inside Nissan's cash-flow
+  heading named a segment table; and `OrdinaryIncomeBNK` as a revenue concept let six banks'
+  segment lines match ANOTHER year's consolidated 経常収益 within their slack.
+- Gate 2 gained 117 and lost E02322, whose 「海外合計」 is its only overseas line; the subtotal rule
+  now reads 「海外計」 and 「海外小計」 only, and E02322 reads as in production.
+- Kept as corrections: the consolidated column production stored as a segment (five filers),
+  product tables on the business axis (Ricoh and four more), 京セラ's regions as its business.
+- **Japan's banks wait on one more change:** the concept gained 27 banks' services and regional
+  splits (173 reports, Japan Post Bank among them), but needs a table's anchors bounded by the
+  period its own heading states (「当連結会計年度（自 2021年４月１日 至 2022年３月31日）」, in 平成
+  or 令和 in older reports). Next in this note.
+- Not read yet: 富士フイルム's business table (売上高計 and 研究開発費計 columns) and 中外製薬's (two
+  revenue components per region).
+
+
 ## Done when
 
 Each bucket above is either fixed and re-measured, or each remaining company carries a cause read

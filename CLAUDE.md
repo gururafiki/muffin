@@ -7365,6 +7365,64 @@ Phase 6c, DART.
 - **zsh does not split `set -- $r`, a fifth time.** A loop over `"repo number"` pairs passed one
   word to `gh pr view`. Use separate commands or `read -r`.
 
+### China's brokers and older forms, Japan's US GAAP notes, and what two gates found (2026-12-23)
+
+muffin-ingest#281 (CNINFO) and #282 (EDINET), muffin-deployment#620 (`cninfo` 27, `edinet` 14,
+seven EDINET rule rows). Record: `docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md`,
+*Progress*.
+
+- **A GATE OVER THE DOCUMENTS A FIX WAS WRITTEN FOR CANNOT SEE WHAT IT DOES TO THE REST.** The CNINFO
+  branch passed its 1,198 targeted reports (brokers, the large gaps, controls) with every removal a
+  correction. A gate over 971 random reports then found three regressions: a rule written from 中国
+  石化 opened 海汽集团's table on its change columns, a split 「分行业或」 label stopped 北京医疗's
+  older forms, and 江西铜业's regions belonged to the older forms. Gate every reader change over a
+  random sample as well.
+- **A FALLBACK THAT RUNS ONLY WHEN THE PRIMARY READS NOTHING LOSES DATA WHEN THE PRIMARY IMPROVES.**
+  China's segment note was read only where the main tables read nothing; once 爱普's main table
+  began to read (a one-line split), its 经营分部 note stopped being read. The note now runs beside
+  main tables that split no business. Same shape as Husqvarna's second block (12-20).
+- **A NEW RULE'S LOSS CAN EXPOSE A WRONG READ IN PRODUCTION.** The wrapped-figure refusal lost
+  中集集团's note split, and the reason was its year line: `2025` under each of eleven columns,
+  left as a row, so both tables took the notes' running header and production serves **CIMC's 2024
+  split (177.66 bn) as FY2025's**. One year under every column now names the table. Read every lost
+  split down to its document; this one was wrong before it was lost.
+- **SWITCH EACH CHANGE OFF IN TURN OVER EVERY REPORT IT CHANGED.** EDINET's first gate gained 285
+  splits and lost 2, with 604 facts gone in 60 reports. Re-reading the 123 changed reports with the
+  new reader minus one change at a time named a cause for each, and found four defects of the branch:
+  - the derived figure (revenue less an adjustment column), offered first, matched E00024's revenue
+    and stopped the segment-total pass that placed its profit (now the last resort);
+  - a のれん inside a parenthesis named a goodwill table, so 京セラ's and リコー's regions were
+    skipped (リコー's in production too);
+  - 「事業セグメント」 inside Nissan's cash-flow heading named a segment table, and its kind carried
+    onto the regional table after it;
+  - `OrdinaryIncomeBNK` as a revenue concept let six banks' segment lines match ANOTHER year's
+    consolidated 経常収益 within their slack, dating a year's split a year early (withdrawn; it
+    returns once a table's anchors are bounded by the period its heading states).
+
+  "Restores production exactly" misses an interaction, so 22 reports read NONE; reading which
+  axes each combination placed found the bank cause in one run.
+- **A LABEL RULE CANNOT SEE CONTEXT, SO MEASURE WHICH SPELLING MEANS WHAT.** 「海外計」 sits under
+  Kokusai's overseas regions (a subtotal); 「海外合計」 is E02322's only overseas line (a member).
+  `^海外(計|合計|小計)$` lost E02322's split; ablating the rule over the gains showed Kokusai was its
+  only gain, and `^海外(計|小計)$` keeps it and restores E02322.
+- **A VARIABLE NAMED LIKE A PARAMETER SHADOWED IT AND TURNED A WHOLE PASS OFF.** A local `older`
+  inside `parse_segment_page` silenced the older-forms pass for 600676. Lint does not catch it.
+- **THE BASH TOOL DECODES `\uXXXX` IN WHAT I WRITE**, so a mutation pattern written with an escape
+  matched nothing and every mutant "passed". Build such strings by concatenation, and have the
+  harness print how many times its pattern was found.
+- **A MUTATION HARNESS THAT CRASHES MUST RESTORE THE FILE**: put the restore in `finally`.
+- **A WATCHER THAT READS `conclusion` SEES AN EMPTY STRING AS DONE.** `gh pr view --json
+  statusCheckRollup` gives `conclusion: ""` while a check runs, and `.conclusion // .state` keeps
+  it. Watch `.status` until every check reads `COMPLETED`.
+- **SAUDI EXCHANGE REFUSES NON-BROWSER CLIENTS** (Akamai 403 from this machine and the node, on its
+  XBRL renderings and its PDFs alike). Getting past that is the user's decision, as Nasdaq's was.
+- **filings.xbrl.org's filtered count times out for a large country; ask per LEI**, as the lane does.
+  At 8 s pacing 42 of 96 requests ended in SSL resets; at 20 s none did.
+- **HKEXnews answers the node**: `search/prefix.do` gives a stock's id, `titleSearchServlet.do`
+  (t1code 40000, t2code 40100) its annual reports, and Tencent's Chinese report has a text layer
+  whose segment note (「6 分部資料及收入」) is the shape China's note reader reads, in traditional
+  characters.
+
 ## Running an OpenSandbox server locally
 
 - **`docker run -d -p 8080:8080 -v /var/run/docker.sock:/var/run/docker.sock opensandbox/server:latest`.**
