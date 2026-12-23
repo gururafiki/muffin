@@ -4968,10 +4968,9 @@ regulator holding a filer, and what was read
   (US 173, IN 168, CN 167, AU 110, CA 104, DE 99, CH 95, HK 85, JP 61, BR 59, SA 51, TW 45).
 - [ ] **Step 10: Hong Kong's segments from HKEXnews** (approved 2026-12-23, every report since 2007):
       [spec](docs/specs/2026-12-23-hong-kong-segments.md).
-      - [ ] 1. deployment: control rows, `/hkex/` cache location, guard test, data volume +40 GB.
-      - [ ] 2. ingest: `providers/hkex.py`, `facets/hkex.py`, `facets/en_note.py`, `defs/hkex/`; gate over the
-            78 sampled reports.
-      - [ ] 3. live tiny subset, stock pages rendered; 4. enable and drain; 5. gate again over the drain.
+      Steps: (1) deployment: control rows, `/hkex/` cache location, guard test, data volume +40 GB;
+      (2) ingest: provider, `en_note` reader, lane, gated over the 78 sampled reports; (3) live tiny
+      subset, stock pages rendered; (4) enable and drain; (5) gate again over the drain.
       [note](docs/deferred/2026-11-26-english-annual-report-pdfs-are-the-last-segment-source.md)
 - [ ] Then, still in 6c: the 1,074 large equities with no regulator lane ($15.24 T: CH, DE, SA, AU,
       CA, HK, BR, IL, SG…). Measure candidate sources per country and bring options (decided
