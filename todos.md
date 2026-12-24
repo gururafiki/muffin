@@ -4912,6 +4912,11 @@ regulator holding a filer, and what was read
       [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
 - [ ] **Shiseido (E00990)**: join a segment table printed in two halves.
       [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
+- [ ] **SEC: the column that adds up** (2026-12-24): eliminations were stored as segment revenue for Aon,
+      Abbott, 3M, State Street and Nike. Gate over 143,217 filings: 2,425 gain their first split, 32
+      one-line "splits" go. muffin-ingest#288 (rolled 12:27) and muffin-deployment#625, which re-queues
+      14,219 SEC and 318 DART filings and makes 3,394 tagged 6-Ks due. Open: the re-read, then re-measure.
+      [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
 - [ ] **Austria, Greece, Ireland, Portugal, Luxembourg, Hungary, Poland, Czechia, Cyprus in ESEF** (95 large
       companies without a split, ~$0.7 T): filings.xbrl.org was down from 22:10 on 2026-12-23. Sample
       five a country with the reader, add the vocabulary, then the coverage rows.
@@ -4974,6 +4979,19 @@ regulator holding a filer, and what was read
       (2) ingest: provider, `en_note` reader, lane, gated over the 78 sampled reports; (3) live tiny
       subset, stock pages rendered; (4) enable and drain; (5) gate again over the drain.
       [note](docs/deferred/2026-11-26-english-annual-report-pdfs-are-the-last-segment-source.md)
+      **2026-12-24:** (1)-(3) done; reader at version 3 (muffin-ingest#290, #293), lane running by itself
+      (#295, rolled 17:24), 5,886 reports of 444 companies due. Open: the waves drain (~9 of about an
+      hour), then enable `hkex` in `disclosure_source`, render two pages, and re-run the gate.
+      **Version 4** (muffin-ingest#296, muffin-deployment#628): about 25 more companies' statements read
+      right, found by comparing each report with Yahoo and with the next report. Roll, then deploy.
+- [ ] **Taiwan is enabled** (2026-12-24, muffin-deployment#627), its floor daily at 09:35 UTC, 16 reports
+      re-queued for a unit per share (muffin-ingest#292). Open: pass 3's older reports read by stage 2.
+- [ ] **A document's Yahoo figures are in one currency** (muffin-ingest#291, rolled 17:24): re-run
+      `yahoo_statement` over the 83 companies holding several labels, then fetch GFL.TO, ST and VK.PA
+      again, whose newest document is itself converted wrongly.
+- [ ] **1,081 companies are shown under a symbol we do not price** (108 of them US over-the-counter lines,
+      $1.66 T): the user's choice.
+      [note](docs/deferred/2026-12-24-a-thousand-companies-are-shown-under-a-symbol-we-do-not-price.md)
 - [ ] Then, still in 6c: the 1,074 large equities with no regulator lane ($15.24 T: CH, DE, SA, AU,
       CA, HK, BR, IL, SG…). Measure candidate sources per country and bring options (decided
       2026-12-20). [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)

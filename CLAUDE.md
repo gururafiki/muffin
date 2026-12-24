@@ -7496,6 +7496,112 @@ muffin-ingest#284 and #285. Notes: `docs/deferred/2026-12-23-dagster-s-event-log
 - **`docker run` WITHOUT `-i` READ NO SCRIPT, a fourth time**, and a mutation harness without the
   fixtures folder read CAUGHT for every mutant. Its clean run failed too, which is what gave it away.
 
+### A segment split reads the column that adds up (2026-12-24)
+
+muffin-ingest#288 (SEC, DART and NSE share the parser), #287 (Hong Kong), #289 (the event-log prune);
+muffin-deployment#623, #624, #625. Record: the reader-gap note
+(`docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md`, *Progress*).
+
+- **THE FIRST FIGURE FILED FOR A LINE IS A COLUMN OF A TABLE, NOT THE LINE'S VALUE.** The SEC reader
+  took the first figure in document order for each segment. Aon, Abbott, 3M, State Street and Nike
+  file their eliminations just before their external sales, so those were stored and served as the
+  segments' revenue (3M's US region: 47 m of 3,404 m) and the real figures were dropped. The table
+  held the evidence all along: a column is a concept under one set of qualifiers, and the right
+  one's lines add up to that concept's own total.
+- **"NO SPLIT LOST" WAS TRUE OF EVERY VERSION, AND SIX OF THEM WERE WRONG.** The counts said gained 394,
+  lost 1. The list of splits that lost a LINE held GE's products as a chance mix with a subtotal, IBM's
+  and PepsiCo's the same, Intel without its foundry, KeyCorp's 6.2 bn of segment revenue replaced by
+  1.3 bn of fee contracts, CNH's cost of sales down to one line, and five companies whose assets,
+  goodwill or capital expenditure lost complete splits. Read that list after every round.
+- **AMONG FOURTEEN FIGURES SOME PART ADDS UP TO ALMOST ANY TOTAL.** 2^14 subsets against a 0.5%
+  tolerance always hit, and against 0.01% often do. So an exact statement outranks a near one, then
+  the split that accounts for more lines, and a near one never displaces a split already there.
+- **A NEW ANSWER FOR ONE METRIC MUST NOT MOVE THE OTHERS.** One split is shared by every metric on an
+  axis. Finding revenue's pulled the others off the complete ones they had.
+- **READ ONE RESULT PER VOCABULARY ROW BEFORE SHIPPING THE ROW.** The gate said each of 20 labels gained
+  splits. Printing one split per label and company showed single lines served as "100%" (Kimco), Itau's
+  fee income as its revenue, Novartis's royalties (52 m of 54,532 m), and a line of 23 m placed against
+  4,923 m. A fallback now needs two lines that state something, measured by their sum.
+- **A REFUSED READING STILL HOLDS FIGURES.** Refusing the fallback dropped what only it had read
+  (NextEra's one tagged segment, 7,542 m). A rule decides the split, never what is kept.
+- **THE NODE IS THE SLOW PLACE TO RUN A GATE.** Four processes there, beside production's runs, had
+  not finished 50 of 965 files in five minutes. This machine read all 18 GB in about 45 minutes, a
+  gigabyte at a time (`xbrl_gate.sh` in `dagster-pipeline-local-test`).
+- **A FORM MARKED "CARRIES NOTHING" WAS NEVER SAMPLED.** 3,394 tagged 6-Ks of 346 foreign companies were
+  never read. Canadian National files its whole year on one, and its 40-F holds no figure at all; BP,
+  Toronto-Dominion and Scotiabank file their quarters there. 45 fetched and parsed settled it in two
+  minutes. (The untagged 226,340 stay out: the queue takes only `is_xbrl`.)
+- **A DEAD REGISTRATION COUNTS AS A RIVAL UNTIL SOMETHING JUDGES ITS AGE.** PetroChina, Sinopec, China Life
+  and Chalco left the SEC in 2022. "Two filers for one issuer is a question" refused the CNINFO link on
+  their foreign lines, which served FY2022 (~$460 bn). A filer whose newest accounts are over two years
+  older than another's no longer counts.
+- **AN END MARKER LEFT BY AN EARLIER RUN READS AS THIS RUN'S END.** A gate's monitor matched `DONE` in the
+  log of the night before and reported a gate finished that was at 15%. Clear the marker at launch, or
+  wait on the processes.
+- **A UNIT NOTHING STATES IS NOT "FULL AMOUNTS".** Xinyi Glass says "All amounts in Hong Kong dollar
+  thousands" once above its statement, and the Hong Kong reader knew only the plural. Finding no unit,
+  it took the figures as they stood, and 13 years were stored 1,000 times too small. Every split still
+  added up, because the total was misread the same way. 209 gated reports had not shown it; the first
+  three live companies did (muffin-ingest#290). With no unit stated, no figure is stored now, and a gate
+  compares each year with the next report's restatement of it (`hkgate/check.py`'s rule).
+- **A CASE ADDED FOR A MUTATION PROVES NOTHING UNTIL THE MUTATION IS RUN.** #624 claimed seven mutations
+  caught; the seventh was not. The function retracts stray links before it adds the right ones, so the
+  case I had added ended the same under both rules. What the condition protects is a VALID link and its
+  copied filings, which the mutant drops and remakes on every run.
+- **A PROBE THAT BORROWS THE CODE LOCATION'S NETWORK LOSES IT AT THE NEXT ROLL.** `--network container:<id>`
+  points at a container the roll replaces, and every request then fails as "name resolution".
+- **`vacuum full event_logs`** took 6 min 9 s for 5.6 M rows (18.4 -> 7.3 GB), Dagster's writes waiting. A
+  GraphQL launch that dies on a stale connection can leave a `NOT_STARTED` run: report it canceled
+  before launching again.
+
+### Hong Kong's reader, and a worker that ran out of memory (2026-12-24 evening)
+
+muffin-ingest#291 to #295, muffin-deployment#626 and #627. Record:
+`docs/specs/2026-12-23-hong-kong-segments.md`, *As built*.
+
+- **LET A SECOND READING ADD, NEVER REPLACE.** Folding a table's groups, reading pages that never say
+  "segment", and taking each table's own unit each gained reports and each spoiled some that already
+  read. As attempts made only for a kind of split still missing, they took the weak set from 93 to 170
+  of 243 reports with none lost.
+- **A LIST THAT CROSSES TWO SPLITS IS FINER THAN EITHER, SO READ IT LAST.** First Pacific lists its
+  divisions under each kind of sale, before its segment table. Read first, `Sale of goods –
+  Infrastructure` was served as a business line, and every figure added up. Only reading the changed
+  names of a wide comparison (every stored report, old reader against new) showed it; neither gated
+  set held the shape.
+- **A FIRST WRITE NEEDS THE SAME SWAP AS A MERGE.** Merges have written beside the file since
+  2026-11-14; a first write went straight to the final name, so a memory kill left a Parquet file
+  with no footer, and the run meant to collect the partition again failed on it. Every raw write now
+  goes through one helper (`_moved_into_place`).
+- **THREE LANES THAT HOLD DOCUMENTS DID NOT FIT IN 2.5 GB.** Twelve runs were killed in three hours,
+  725 MB to 1.27 GB each, when Hong Kong, Taiwan and the SEC re-read ran together. The bound is
+  `max_concurrent_runs` × the largest run, not one run's budget. Raised to 5 GB; the node's lowest
+  free memory over the week before was 10.5 GB. **Read `dmesg` before starting a third heavy lane.**
+- **ONE DATABASE FOR ALL MUTANTS OF A ROW-WRITING MIGRATION PROVES NOTHING AFTER THE FIRST.** Four of
+  six read CAUGHT for the first mutant's leftover row; only `RESTORE FAILED` on the last line said so.
+  `replay_rows.sh` gives each its own copy.
+- **CHECK WHICH COPY OF A LIBRARY A GATE IMPORTS.** A folder nested one level too deep became a
+  namespace package, and the installed (older) library won: 68 "lost" reports that were not. Print
+  `module.__file__` before reading a gate's result.
+- **A UNIT PER SHARE IS NOT THE NOTE'S UNIT.** `每股盈餘（單位：元）` made Taiwan's segment tables full
+  amounts where they are in thousands: eight reports stored 1,000 times too small, all adding up.
+- **ONE YAHOO DOCUMENT CAN STATE TWO CURRENCIES.** A company that changed its reporting currency has
+  older periods labelled with the old one and converted to the new; the newest period's currency is
+  the document's.
+- **NO CHECK INSIDE A REPORT CAN SEE A STATEMENT MISREAD THE SAME WAY THROUGHOUT.** A split is held to the
+  revenue the reader found, so a wrong unit, a swapped year or a wrong total passes when the parts were
+  read the same way. Dah Sing, Guangzhou R&F and Huabao were 1,000 times too small, and Far East Horizon
+  was held to one of three revenue lines (7.7 of 36.0 bn). Two checks from OUTSIDE the report found
+  about 25 such companies in two minutes, over 4,263 reports:
+  - Yahoo's revenue for the same company and year (it reaches back ~4 years);
+  - the prior-year figure in the NEXT report (it reaches every year held).
+
+  Sort the disagreements by ratio: 0.001 is a unit, 0.1 to 0.3 one line of the revenue. Most of the rest
+  were real (disposals, IFRS 17, gross gaming revenue). Script: `pdf_gate_checks.py` in
+  `dagster-pipeline-local-test`.
+- **TWO REFERENCE SETS OF 452 REPORTS PASSED A CHANGE THAT BROKE CK HUTCHISON AND BANK OF EAST ASIA.** The
+  sets were chosen for the reader's misses, so they hold few companies that already read well. Read every
+  stored document with both versions before shipping, and read each loss.
+
 ## Running an OpenSandbox server locally
 
 - **`docker run -d -p 8080:8080 -v /var/run/docker.sock:/var/run/docker.sock opensandbox/server:latest`.**

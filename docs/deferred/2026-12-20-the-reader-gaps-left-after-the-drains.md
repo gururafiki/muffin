@@ -154,6 +154,38 @@ gates over all 30,670 held reports:
 - **Next:** Shiseido's split table, above. Then re-measure Japan once `jzxvctji` has drained: of the 42
   large companies left ($743 bn), most are fixed in the reader and only wait for it.
 
+**SEC, the column that adds up (2026-12-24, muffin-ingest#288, muffin-deployment#625).** The parser
+took the first figure a filing states for each segment. A filing tags several columns for the same
+segments, so Aon, Abbott, 3M, State Street and Nike had their ELIMINATIONS stored and served as
+revenue, and the real figures dropped. General Dynamics' FY2009 was served at twice its revenue.
+- **The rule:** a column is a concept under one set of qualifiers, and the one read is the one whose
+  lines add up to that concept's own total for the company. What it displaces is kept, unplaced.
+- **Gate over every held instance (143,217 filings):** 2,425 gain their first revenue split (216
+  filers) and 32 filings of nine filers lose a split of ONE line (Rocket, OppFi, NextEra's one tagged
+  segment), whose figure is kept, unplaced; 14,063 read differently. 7,925 revenue splits that reached no total, or a
+  smaller one, now reach the company's. Korea: 297 of 23,025 differ, 144 splits gained, none lost
+  (Hanwha and POSCO International move to the company's total). India: none of 7,812 differ.
+- **US banks with no split** (SIC 6000-6199) get net interest plus noninterest income by segment, marked
+  computed, only where it adds up: the rule the user set for Korea's banks on 2026-12-22 (Truist,
+  First Citizens, Western Alliance, Valley National).
+- **19 more revenue labels as fallbacks**, each measured on a named company (Itau, Equity Residential,
+  Unum, Fairfax, AngloGold, Hanover). A fallback needs two lines that state something, and together a
+  quarter of the company's revenue.
+- **Large SEC companies without a split: 237 ($3.21 T) -> 193 ($2.18 T).** What is left, read from the filings:
+  one segment only (Ulta, Burlington, VICI, Tower), insurers that state premiums by segment and not
+  revenue (Arch, Everest, RenaissanceRe: premiums are not revenue, decided 2026-11-26), and banks that
+  tag no segment total (BBVA states net interest only; Lloyds and Bradesco nothing that adds up).
+- **Known coincidence:** Eversource Q2 2018 serves four lines with its water business twice, because
+  they come to its revenue exactly.
+- **Three filer axes** (Gap's regions, ZIM's revenue types, Pampa's businesses): 22 filings change, 15 gain.
+- **6-Ks carry segments.** `filing_form` said they carry none, and nobody had fetched one. Of 45 companies
+  sampled, 16 place a revenue split from a tagged 6-K: Canadian National's full year (its 40-F holds no
+  figure), and BP's, TD's, Scotiabank's and TELUS's quarters. 3,394 tagged 6-Ks of 346 companies are due.
+- **A registration a company left no longer hides the one it kept** (muffin-deployment#624): PetroChina, Sinopec,
+  China Life and Chalco left the SEC in 2022, and "two filers for one issuer" refused their foreign lines the
+  CNINFO link. 4 links, ~$460 bn.
+- **Still open:** half-year periods are not typed by the SEC parser (BAT, ING, BBVA).
+
 ## Done when
 
 Each bucket above is either fixed and re-measured, or each remaining company carries a cause read

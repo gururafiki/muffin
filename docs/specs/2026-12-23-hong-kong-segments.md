@@ -191,3 +191,41 @@ None new.
 4. Enable, drain, floor on.
 5. Gate again over the whole drain; second parser version.
 6. Docs, note for what stays unread.
+
+## As built
+
+**2026-12-24.** muffin-deployment#623 (deployed 11:11 UTC, volume 340 -> 380 GB online) and
+muffin-ingest#287 (rolled 11:52).
+
+| Step | Run | Result |
+|---|---|---|
+| Registry | `00baf648` | 531 Hong Kong equities; 453 mapped, 78 already another regulator's |
+| Lists, 2007-2026 | `ndzdyhyl` | 33,936 reports of the whole market in 20 requests; 6,093 rows ours, 120 filed in several files, 28 not annual reports; **5,961 filings of 447 companies**, 2007-06-28 to 2026-12-22 |
+
+`new_hkex_filers` ticked as the image rolled, before the registry had run, and its interval is six hours; the
+453 keys were added by hand, with the mutation the sensor makes.
+
+**The reader, against every stored report.** The first live companies showed what 209 sampled reports had
+not, so each later version was compared with the one before over everything held:
+
+| Change | Found by | Effect |
+|---|---|---|
+| A unit in words ("All amounts in Hong Kong dollar thousands"); no unit found stores nothing (muffin-ingest#290) | Xinyi Glass, 13 years stored 1,000 times too small and all adding up | a unit is never assumed |
+| Grouped tables, revenue notes on pages that never say "segment", section tabs in the text, reversed text, units per table (#293) | 243 reports of 69 companies the first reader read badly | 93 -> 170 with a split, none lost |
+| A list crossing two splits is read last (#293) | First Pacific, whose divisions were served as `Sale of goods – Infrastructure` | its own two divisions |
+
+Over 1,373 stored reports, 0 errors and 91% with a business split; over the 385 both versions read, 27
+gained and 0 lost one.
+
+**What the reader does not read, and why:**
+- an infographic instead of a table (China Resources Beer 2023);
+- two pages printed side by side (CK Asset and CKI FY2024);
+- consolidated columns beside the company's own (Hainan Meilan);
+- a parent line above its parts (AsiaInfo).
+
+**The lane runs by itself** since muffin-ingest#295 (rolled 2026-12-24 17:24): the day's list on weekdays at
+15:10 UTC, and `hkex_reports_due` in waves of five chunks at priority −2. `segment_parser` `hkex` 3
+(muffin-deployment#627).
+
+**Two first writes were cut off by memory kills** (03633, 03998) and failed every run over them. Every raw write is
+now moved into place (#294), and the worker has 5 GB.
