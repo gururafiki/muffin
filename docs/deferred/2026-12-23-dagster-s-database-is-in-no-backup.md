@@ -1,6 +1,7 @@
 # Dagster's own database is in no backup
 
-Created 2026-12-23 · Found while building the event-log prune · Status: **open**
+Created 2026-12-23 · Found while building the event-log prune · Status: **dumped nightly since 2026-12-24;
+a restore is still to be proven**
 
 ## Why
 
@@ -25,12 +26,17 @@ It was too large to dump nightly: 19 GB, 90% of it superseded events
 - **The bucket holds 60 GB**: 33 nightly dumps of ~2 GB. OCI's free allowance is 20 GB, so ~40 GB is
   billed (~$1 a month at $0.0255 a GB). 30 more dumps of 200 MB add ~6 GB; 7 add ~1.4 GB.
 
+## Done
+
+The nightly script dumps `dagster` as its own object (muffin-deployment#622). The first, taken before the
+prune, is `dagster/dagster-2026-12-24T03-00-01Z.dump`: 573 MB, uploaded 03:09:37 UTC.
+
 ## What to do
 
-1. After the first prune, add `dagster` to the nightly script as its own object, kept 7 days: it is
-   operational state, and an old copy of it is worth little.
-2. Prove a restore: load a dump into a throwaway Postgres and read partition counts through Dagster.
+Prove a restore, from 2026-12-25 on, when the dump holds the pruned 9 GB: download it from the bucket on the
+node, `pg_restore` it into a throwaway Postgres (`docker rm -fv` afterwards), and compare partition counts
+by asset with production's (`select asset_key, dagster_event_type, count(distinct partition), max(id)`).
 
 ## Done when
 
-A nightly or weekly dump of `dagster` lands in the bucket, and one has been restored.
+One nightly dump has been restored from the bucket and its counts match.

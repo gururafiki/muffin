@@ -4916,14 +4916,16 @@ regulator holding a filer, and what was read
       companies without a split, ~$0.7 T): filings.xbrl.org was down from 22:10 on 2026-12-23. Sample
       five a country with the reader, add the vocabulary, then the coverage rows.
       [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
-- [ ] **Prune Dagster's event log**: built and proven on a full copy (muffin-ingest#284, rolled
-      2026-12-23): 6.14 M of 8.51 M events go at 14 days, 0 of 101 assets change state. Waits for the
-      user's go-ahead. Then start the schedule, reword the alert, and delete
-      `/mnt/data/dagster-db-copies/` a week later.
+- [x] **Prune Dagster's event log** (2026-12-24): 6,225,776 superseded events deleted in three passes, then
+      compacted: 20.5 GB -> 9.3 GB, and all 407,658 partitions keep their status. The daily schedule
+      starts with muffin-ingest#289; the alert is 15 GB (muffin-deployment#624).
       [note](docs/deferred/2026-12-23-dagster-s-event-log-is-90-percent-superseded.md)
-- [ ] **Dagster's database is in no backup** (the nightly dump covers `postgres` only): add it once the
-      prune has made it small, and prove a restore.
+- [ ] check 2026-12-25 — **the first scheduled prune** (04:40 UTC): `finished=True`, about one day's events
+      deleted. [note](docs/deferred/2026-12-23-dagster-s-event-log-is-90-percent-superseded.md)
+- [ ] check 2026-12-25 — **prove a restore of Dagster's nightly dump** (in the bucket since 2026-12-24).
       [note](docs/deferred/2026-12-23-dagster-s-database-is-in-no-backup.md)
+- [ ] 2026-12-31 — delete `/mnt/data/dagster-db-copies/` (the copy taken before the prune).
+      [note](docs/deferred/2026-12-23-dagster-s-event-log-is-90-percent-superseded.md)
 - [ ] DART (24): 15 hold revenue rows none of which is placed. [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
       **2026-12-22:** two shapes. (1) A company filing SEPARATE statements only had every figure
       refused, because `ConsolidatedAndSeparateFinancialStatementsAxis` is pinned to

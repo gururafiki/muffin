@@ -1,7 +1,8 @@
 # Dagster's event log is 90% superseded events
 
 Created 2026-12-23 · Found when `muffin-dagster-storage-large` fired · Status: **built and proven
-(muffin-ingest#284, rolled 22:58); the first delete waits for the user's go-ahead**
+(muffin-ingest#284, rolled 22:58); first delete and compaction done 2026-12-24; closes once the
+daily schedule has run (muffin-ingest#289) and the safety copy is deleted (2026-12-31)**
 
 ## Why
 
@@ -51,14 +52,35 @@ history (93 s a pass over the state, before the change), so it is asked only of 
 **A safety copy exists:** `/mnt/data/dagster-db-copies/dagster-2026-12-23.dump` (`pg_dump -Fc`, 599 MB).
 Delete it a week after the first delete.
 
+## Done on 2026-12-24 (the user's decision the day before: 14 days, and shrink the file)
+
+After the 03:00 dump, which holds Dagster's database since 2026-12-23, and after the price night:
+
+| Pass | Deleted | Seconds |
+|---|---|---|
+| `e339877d` | 3,439,820 | 1,111 |
+| `c081baeb` | 1,915,471 | 1,093 |
+| `452b273f` | 870,485 (`finished=True`) | 604 |
+
+Then `vacuum full event_logs`: 6 min 9 s, 11:32 to 11:38 UTC, with Dagster's writes waiting. The database
+went from 20.49 GB to 9.31 GB, the table from 18.43 GB to 7.25 GB. Compared before and after, by asset and event
+type: 407,658 partitions with a materialization then, 407,661 now; no asset lost a partition and none
+has an older newest event. Sensors and the SEC wave carried on; no run failed.
+
+- Three launches died on the webserver's stale database connection (CLAUDE.md, 2026-10-26). Two of them
+  left a run record that was never queued (`NOT_STARTED`), which was reported as canceled.
+- What is left is 5.6 M events: 1.18 M materializations, 1.23 M planned events, and ~3.2 M of step and engine
+  events nothing prunes. They average 0.6 KB, so they are the smaller half.
+
 ## What to do
 
-1. **Show the user the production count, then run the first delete**, outside 00:00-03:30.
-2. Deleted rows free space for reuse, not on disk. `vacuum full event_logs` gives it back under an
-   exclusive lock (Dagster waits for minutes); otherwise the file stops growing at ~19 GB and the
-   alert's 20 GB line has to move.
-3. Start `dagster_event_log_daily` in code, and rewrite the alert's text, which still says "build it".
+1. Merge and roll muffin-ingest#289, which starts `dagster_event_log_daily` (04:40 UTC), and read its first
+   scheduled run on 2026-12-25: `deleted` near one day's events (~200,000) and `finished=True`.
+2. The alert's limit is 15 GB and its text says what to check (muffin-deployment#624).
+3. Delete `/mnt/data/dagster-db-copies/` on 2026-12-31.
+4. Prove a restore from the nightly dump
+   ([note](2026-12-23-dagster-s-database-is-in-no-backup.md)).
 
 ## Done when
 
-The database stops growing, the grid check holds after a scheduled run, and the alert is quiet.
+The database stays under the alert after a week of scheduled runs, and the safety copy is gone.
