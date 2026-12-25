@@ -7679,6 +7679,28 @@ muffin-ingest#298. Record: the reader-gap note
 - **THE UNIT IS IN THE TAGS.** `decimals: -6` on a report's facts says its figures are in millions, where no
   table prints one.
 
+### Two hourly jobs, one slot, and three savings that were cache (2026-12-25)
+
+muffin-deployment#631, muffin-ingest#299. Notes: `docs/deferred/2026-11-28-the-segment-spine-refresh-nears-its-bound.md`
+and `docs/deferred/2026-09-16-sql-pool-run-granularity-blocks-every-lane.md`.
+
+- **RUN A TIMING TWICE, BOTH WAYS ROUND, BEFORE CALLING IT A SAVING.** Three candidates looked good and
+  were the cache: the second of two queries over one index took 0.7 s because the first had just read it
+  (17 s cold), and a probe per security was no faster than the read it replaced once both were warm.
+  `explain (analyze, buffers)` settles it: compare pages read, not milliseconds. The two that held read
+  8 and 48 times fewer.
+- **A LOOKUP PER SERVED ROW IS THE FIRST THING TO SEEK IN A SLOW WHOLE-VIEW READ, a sixth time.** Three
+  LATERALs over 72,355 rows were 115 s of 150. Folding them into the pivot (`array_agg … filter`) kept
+  every row and column, and the single-company read got faster too.
+- **A NOTE THAT SAYS "CONTENTION, NOT GROWTH" WAS HALF RIGHT.** The peaks were contention; the MEDIAN had
+  doubled in three weeks. Read both before leaving a job at its limit.
+- **DAGSTER ADDS AN ASSET'S CHECKS TO EVERY RUN THAT MATERIALISES IT**, backfills included. A check meant
+  for once a day ran 165 times in three days, for more hours than the asset it checks.
+- **THE `sql` SLOT WAS HELD 61 HOURS IN THREE DAYS, 10 OF THEM WRITING TO THE DATABASE.** Rank the steps by
+  total hours, network and checks included, before blaming the queue.
+- **MEASURE A SAVING ON A RANDOM DRAW.** Sixteen reports from an ordered folder said 43%; 300 at random
+  said 16%.
+
 ## Running an OpenSandbox server locally
 
 - **`docker run -d -p 8080:8080 -v /var/run/docker.sock:/var/run/docker.sock opensandbox/server:latest`.**

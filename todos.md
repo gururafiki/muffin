@@ -5003,6 +5003,20 @@ regulator holding a filer, and what was read
       `esef` 13 bump, then a stage-2 re-read over `grid:esef_filer`. Then read BBVA, Orange, Mapfre
       and Airbus as served. Expected: 620 companies with a split, from 541, and none for Hikma.
       [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
+- [ ] **Two hourly database jobs walk towards their limits** (muffin-deployment#631, 2026-12-25): merge
+      after #630, deploy, then read `cron.job_run_details`: the spine refresh was 155 s at the median
+      and the universe sample 90 s. Expected about 30 s and 45 s, and `muffin-cron-headroom` quiet.
+      [note](docs/deferred/2026-11-28-the-segment-spine-refresh-nears-its-bound.md)
+- [ ] **The `sql` slot is held 21 hours a day** (2026-12-25): muffin-ingest#299 removes three causes at the
+      next roll. The layout is the user's decision.
+      [note](docs/deferred/2026-09-16-sql-pool-run-granularity-blocks-every-lane.md)
+- [ ] check 2026-12-27 — **after #299**: the mean of a `cninfo` run (was 8.2 min) and of an `edinet` one
+      (1.5), and the hours `sql` was held a day. Same note.
+- [ ] **orjson has a critical advisory with no fixed release** (GHSA-x24x-6cph-g679, up to 3.13.0, writing
+      JSON past its buffer; 2026-12-25). It comes with `edgartools`, whose code only READS the SEC's
+      answers with it (`loads`); the critical flaw is in writing (`dumps`), a high one in reading.
+      Upgrade when 3.13.1 or later exists. `filelock` 4.3.0 is ready in muffin-ingest#238 and #239,
+      left for the user to merge.
 - [ ] **1,081 companies are shown under a symbol we do not price** (108 of them US over-the-counter lines,
       $1.66 T): the user's choice.
       [note](docs/deferred/2026-12-24-a-thousand-companies-are-shown-under-a-symbol-we-do-not-price.md)

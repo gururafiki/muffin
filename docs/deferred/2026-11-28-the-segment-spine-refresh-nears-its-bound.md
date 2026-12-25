@@ -57,6 +57,19 @@ at 17:16, was under it). No timeout at 600 s. The median over
 three days is 116 s, and every run over 220 s since 12-19 fell in an hour when a drain or a reader gate
 loaded the node, so the cost is contention, not growth. Left at 600 s under the 2026-11-29 decision.
 
+## The cost was the view's shape, 2026-12-25
+
+The seven-day peak is not climbing (482 s in the week to 12-18, 458 s since), but the median nearly
+doubled in three weeks, 82 s to 155 s, so 12-23's "contention, not growth" was half the answer. Profiled
+on production, 149.7 s for the whole read:
+- **115 s in three lookups per served row** (assets, long-lived assets, goodwill), 217,000 of them;
+- 27 s ranking the table by filing twice.
+
+muffin-deployment#631 reads the table once: **26.7 s, and the same 72,355 rows** (none gone, none added).
+It is a change to the view alone, not the redesign (an incremental table) that stays on hold.
+`muffin-universe` had the same trouble: 68-93 s of its ~130 were one `count(distinct …)` over every
+segment row, now asked by key.
+
 ## Done when
 
 The spine's slowest daily run sits under two-thirds of its bound with Japan loaded, or the bound or

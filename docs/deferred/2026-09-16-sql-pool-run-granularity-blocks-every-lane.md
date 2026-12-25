@@ -1,9 +1,61 @@
 # One long run holds the shared `sql` pool and queues every other lane behind it
 
-Created 2026-09-16 · Status: **CLOSED 2026-09-26.** The heartbeat fix was verified 2026-09-19
+Created 2026-09-16 · Status: **REOPENED 2026-12-25** (the slot was held 21.4 of 24 hours; see the
+next section). Closed 2026-09-26: the heartbeat fix was verified 2026-09-19
 (waits 111 s -> 3-7 s). The lanes' fix, `dagster/priority: 1` (muffin-ingest#78), was verified on
 the 2026-09-26 night: FX waited **29 s** and indices **70 s** behind the price runs, against
 6,185 s and 6,069 s on 09-23 and 09-24. The pool stays at run granularity, as decided 2026-09-25.
+
+## Measured again, 2026-12-25: the slot is full, and mostly not with SQL
+
+The segment lanes did not exist when this was decided. In the 24 hours to 2026-12-25 01:30 UTC one run
+or another held `sql` for **21.4 hours**. Hours held by lane over three days:
+
+| Runs holding `sql` | Runs | Hours | Mean | What the time is |
+|---|---|---|---|---|
+| China's segments (`cninfo`) | 117 | 15.9 | 8.2 min | reading PDFs, one core (13.8 h) |
+| Korea's segments (`dart`) | 444 | 13.5 | 1.8 min | slow downloads in the same run (9.9 h) |
+| prices and company data (`yfinance`) | 375 | 12.1 | 1.9 min | Yahoo requests and their writes |
+| SEC lanes | 261 | 7.1 | 1.6 min | parsing and writes |
+| Japan's segments (`edinet`) | 164 | 4.1 | 1.5 min | half of it one asset check |
+| stage 2 alone | 597 | 3.3 | 0.3 min | writes |
+| Hong Kong's segments (`hkex`) | 30 | 3.0 | 6.0 min | reading PDFs |
+
+**What the slot was held for**, over the same three days (60.7 hours of runs):
+
+| | Hours |
+|---|---|
+| network steps, in a run that also writes | 24.4 |
+| reading PDFs (China, Hong Kong, Taiwan) | 15.5 |
+| **writing to the database** | **9.9** |
+| asset checks | 4.3 |
+| starting runs and between steps | 6.6 |
+
+The queue at 01:32 held about 35 hours of slot time, so about two days beside the daily lanes.
+
+**Three causes removed first, none of them a change to the pools** (muffin-ingest#299):
+- China's reader placed every character of the same ninety pages twice, once for each table form, in
+  the reports the first form does not read: 16% of its time over 300 reports drawn at random, with
+  no report read differently;
+- China, Taiwan and Hong Kong read reports one at a time; two at a time took 52 s for 24 reports
+  against 75 s;
+- Japan's tagged-split check read a seventh of the grid's archives on EVERY run (47 s beside 11 s of
+  the run's own work) where it is meant to run once a day.
+
+**The layout is the user's decision.** The options, on these numbers:
+1. **Hold a pool only while its step runs (`granularity: op`), and give the PDF readers a pool of their
+   own** (recommended). The slot is then held for the ~14 hours of writes and checks in three days, not
+   61. Price nights shorten, because one run can fetch while another writes. What it changes:
+   - a run waiting for a pool keeps one of the three run slots and its own time limit, so no step on
+     `sql` may be long, which is why the PDF readers need their own pool;
+   - SEC's lanes stay on `sql`: `sec_segment` and `sec_filer_facts` write the same filing rows, and two
+     at once can deadlock;
+   - every provider pool must be checked to still serialise its lane, since a run no longer holds it
+     from end to end.
+2. **Only the PDF readers' own pool**, at run granularity. Frees ~20 hours of the 61; Korea's and Yahoo's
+   downloads still hold the slot.
+3. **Leave it**, now that #299 should remove about a quarter of the segment lanes' time (an estimate
+   from the figures above, to be measured on 2026-12-27). Bulk re-reads then take days, and nothing nightly is late (`dagster/priority`).
 
 ## Verified (2026-09-19)
 
