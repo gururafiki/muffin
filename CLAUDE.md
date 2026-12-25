@@ -7602,6 +7602,76 @@ muffin-ingest#291 to #295, muffin-deployment#626 and #627. Record:
   sets were chosen for the reader's misses, so they hold few companies that already read well. Read every
   stored document with both versions before shipping, and read each loss.
 
+### Half a percent is a whole line, and a year end that was a signing date (2026-12-24 night)
+
+muffin-ingest#296 and #297, muffin-deployment#628 and #629. Record: the reader-gap note
+(`docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md`, *Progress*) and the Hong Kong
+spec's *As built*.
+
+- **HALF A PERCENT OF A LARGE TOTAL IS A WHOLE LINE OF IT.** The segment parser took the largest set of
+  lines within 0.5% of the filing's total, and the first among equals. Tesla's 2025 revenue was served
+  without `Services and other` (12,530 m): a second count of its energy sales came within 0.25%. HP's
+  regions held the US in EMEA's place. An exact sum now decides, and a line too many is dropped only
+  where rounding cannot explain it. Over 3,598 SEC filings, 3,261 revenue splits add up that did not.
+- **THE SAME RULE HAD FOUR PLACES, AND FIXING ONE SHOWED THE NEXT.** Which lines, which of several
+  stated totals (Commercial Metals' four lines are its revenue exactly, and near its three segments'
+  total, offered first), revenue against a split another metric gave it, and the other metrics.
+- **A BETTER ANSWER FOR ONE METRIC BROKE 186 OTHERS.** Cost, assets and profit follow revenue's split,
+  so a line revenue dropped left them too. Splitting the gate's result by metric showed it; "revenue
+  improved, nothing lost" did not. Letting any metric that adds up keep its own split then moved 10% of
+  the filings that should not move, Apple's among them. The rule that holds is narrow: only where
+  exactness changed revenue's split.
+- **MEASURE THE FILINGS THAT SHOULD NOT CHANGE.** 1,643 of the 3,598 were such a control, and they are
+  what refused the broad version above.
+- **THE NEWEST DATE ON A STATEMENT IS OFTEN THE DAY IT WAS SIGNED.** Hong Kong's reader took it for the
+  year end in 51 of 4,323 reports: CK Infrastructure's 2025 figures were filed under 2026, Link's under
+  July, First Pacific's 2020 report under 2022, when its supply agreements end. Every figure was right
+  and every split added up. **A year end must come before the report's publication, by one to seven
+  months**: one query over the stored rows shows it.
+- **THREE FULL READS FOUND TEN COMPANIES TWO REFERENCE SETS HAD PASSED**, one read per fix: Rusal, CLP,
+  VTech, Guotai Junan, IMAX China, XD, Yongda, Yuexiu Property and others. Each fix was right for its
+  company and touched a rule others stood on. Read everything held after EVERY change to a shared rule,
+  and compare the FIGURES, not the axis and date they are filed under: keyed on those, a corrected date
+  reads as a loss.
+- **AN ERROR IN ONE REPORT LOOKS LIKE A SPLIT LOST.** Three of Yuexiu's reports raised, and the
+  comparison said `LOST`. The gate counts errors apart; read that number first.
+- **WHEN A TEST HARNESS CHANGES, ITS FIRST RESULT IS ABOUT THE HARNESS.** Passing the publication date
+  in from the file name failed on every file named otherwise, and "193 of 209 lost" was the harness.
+- **SEC WRITES A SHARE CLASS WITH A DASH, OUR TICKERS WITH A SLASH.** Ten share classes had no CIK and no
+  SEC data (Petrobras preferred, HEICO A, both Brown-Forman lines). Berkshire's fix of 2026-09-06 had
+  matched the corrected listing symbol, which these never got.
+
+### A split that added up and was wrong, and a rule no report needed (2026-12-25)
+
+muffin-ingest#298. Record: the reader-gap note
+(`docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md`, *Progress*).
+
+- **"NOTHING CORRECT LOST" SAYS NOTHING ABOUT THE SPLITS GAINED.** Epiroc prints North America's sum,
+  17,795, on the line that names `Sydamerika`, so every region got its neighbour's revenue and they
+  added up to the total. It sat among the gains of eight full comparisons, and I had recorded it as
+  handled. A unit test over the real page found it. **Give a known wrong shape its own check over every
+  gained split, with a control that must fire**: `shift.py` names Epiroc on the old reading, and
+  nothing on the new.
+- **WHEN A TEST DISAGREES WITH THE READER, OPEN THE PAGE.** I first rewrote both failing expectations. The
+  printed table settled it in a minute: the reader was wrong on Epiroc, and had never read Randstad.
+- **A MUTATION RUN OVER A FAILING CLEAN RUN CERTIFIES EVERYTHING**, the third time this file says so: 19 of
+  20 read "caught" by the same broken test. The harness now refuses to start unless the clean run passes.
+- **A RULE NO HELD REPORT NEEDS IS TESTED BY NONE.** "No block's own total displaces a tagged split" changes
+  0 of 3,697 reports today, though Bekaert needed it while the pass was being written. Kept, because it is
+  what makes the last pass a last resort, with a two-block report built so the two readings disagree.
+- **A LABEL ADDED TO EVERY PASS DISPLACES BETTER SPLITS.** Insurance revenue read in the main pass cost KBC and
+  AXA their real segments. New vocabulary goes into the last pass, after every block and table.
+- **A RULE RIGHT FOR EUROPE COST HONG KONG 17 REPORTS.** "Members that are all income lines are no split"
+  is true of a bank's income statement, and `Finance lease income` against `Advisory fee income` IS a
+  lessor's business; `The PRC (excluding Hong Kong and Taiwan)` matched a bridge word. Gate every
+  reader that shares the function, after the LAST change as well as the first.
+- **A NEW SPLIT WITH ONE MEMBER IS WORTH OPENING.** Seven appeared; one led to Hikma, whose `Core results`
+  production had been serving as 100% of its revenue for three years of reports.
+- **"THE ONES THAT DIFFER ARE RESTATEMENTS" IS A GUESS UNTIL EACH IS OPENED.** 32 gained splits disagreed with
+  another report of the same company. Acciona's was its own 2024 report, tagged a year early.
+- **THE UNIT IS IN THE TAGS.** `decimals: -6` on a report's facts says its figures are in millions, where no
+  table prints one.
+
 ## Running an OpenSandbox server locally
 
 - **`docker run -d -p 8080:8080 -v /var/run/docker.sock:/var/run/docker.sock opensandbox/server:latest`.**

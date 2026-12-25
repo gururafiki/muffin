@@ -151,7 +151,7 @@ gates over all 30,670 held reports:
   added in its seven reports that carry a note (FY2018-FY2025), nothing else changed. No parser bump:
   its reports were still at 13, so its own stage-2 run (`eejvqxxa`) reads them. Only one other company
   held a headless region table with no regions served.
-- **Next:** Shiseido's split table, above. Then re-measure Japan once `jzxvctji` has drained: of the 42
+- **Next:** re-measure Japan once `jzxvctji` has drained: of the 42
   large companies left ($743 bn), most are fixed in the reader and only wait for it.
 
 **SEC, the column that adds up (2026-12-24, muffin-ingest#288, muffin-deployment#625).** The parser
@@ -185,6 +185,40 @@ revenue, and the real figures dropped. General Dynamics' FY2009 was served at tw
   China Life and Chalco left the SEC in 2022, and "two filers for one issuer" refused their foreign lines the
   CNINFO link. 4 links, ~$460 bn.
 - **Still open:** half-year periods are not typed by the SEC parser (BAT, ING, BBVA).
+
+**An exact sum before a near one (2026-12-24, muffin-ingest#297, muffin-deployment#628).** The parser SEC,
+DART and NSE share took the largest set of lines within 0.5% of the filing's total. On a large company
+that is a whole line: Tesla's 2025 revenue was served without `Services and other` (12.5 bn), and HP's
+regions held the US in EMEA's place. A set that adds up exactly now wins, and so does the total it adds
+up to. Over 3,598 SEC filings, 3,261 revenue splits (about 500 companies) add up exactly that did not, 342
+splits of other metrics gain a line, none is lost, and one is worse. #628 re-queues about 11,000 SEC, 767
+DART and 5 NSE filings, and 44 single ones of China, Japan and Europe.
+
+**Ten share classes had no SEC data (muffin-deployment#629).** SEC writes `PBR-A`, our tickers `PBR/A`. The
+CIK map now compares them written one way: Petrobras's and HEICO's second lines, Lennar B, Brown-Forman A
+and B, Moog A, U-Haul B, Greif B, Biglari A, Crawford A.
+
+**Europe: a table's own total (2026-12-25, muffin-ingest#298).** The reader placed a split only where its
+lines add up to a figure the filing tags. Banks, insurers and several exporters split one they never tag.
+- Over all 3,697 held reports: companies with a split 541 -> 602, 562 revenue splits gained and 8 lost,
+  none of them a real split (below). Large companies with none for FY2023+: 198 of 540 ($2.81 T) ->
+  **145 ($1.42 T)**.
+- What it added: a last pass over the lines a table adds up itself; parts folded into their subtotals;
+  four more page layouts; the unit from the precision the report's own tags state.
+- **What it stopped serving:** a split made only of the sides of a bridge. Hikma's `Core results` and
+  `Reported results`, columns of its smallest division, were served as 100% of its revenue. The figures
+  are kept, unplaced. In Europe only: in Hong Kong income types are a lessor's business lines.
+- Checked against each company's other reports: 359 of the gained splits agree within 3%, 171 have
+  nothing to compare with, 32 differ. The ones opened are restatements and disposals (Elkem, Energean,
+  Sampo's two bases), and one is an error of the filer's, below.
+- **Acciona's 2024 report tags every fact a year early**, so its figures are filed as FY2023 and FY2022.
+  Its page shows FY2025, which is right. The file name gives it away, and cannot decide: Atrium's 2021
+  report has the same mismatch with correct tags. One report of 3,697, left.
+- **Left, large, read from their reports:** Investor and other holding companies state none; Intesa's
+  note is flat text; Unipol's and Mapfre's tables are split across two pages; Wärtsilä's headers wrap.
+  Not opened since: CaixaBank, Orange, Monte dei Paschi, 3i, Repsol, Aviva, H&M, Mediobanca, NN.
+
+**Shiseido, closed.** Two unplaced depreciation figures of one FY2018 report, shown as printed.
 
 ## Done when
 

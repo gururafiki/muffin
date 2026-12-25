@@ -4910,7 +4910,8 @@ regulator holding a filer, and what was read
 - [x] **Chugai (E00932)** (2026-12-23): its two revenue columns a year are read as one, regions served
       FY2018-FY2025. muffin-ingest#285, rolled 22:58; `eejvqxxa` re-reads it.
       [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
-- [ ] **Shiseido (E00990)**: join a segment table printed in two halves.
+- [x] **Shiseido (E00990)**: closed 2026-12-24 without a change. What the reader misses is two unplaced
+      depreciation figures of one FY2018 report, and its page shows them in the table as printed.
       [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
 - [ ] **SEC: the column that adds up** (2026-12-24): eliminations were stored as segment revenue for Aon,
       Abbott, 3M, State Street and Nike. Gate over 143,217 filings: 2,425 gain their first split, 32
@@ -4989,6 +4990,19 @@ regulator holding a filer, and what was read
 - [ ] **A document's Yahoo figures are in one currency** (muffin-ingest#291, rolled 17:24): re-run
       `yahoo_statement` over the 83 companies holding several labels, then fetch GFL.TO, ST and VK.PA
       again, whose newest document is itself converted wrongly.
+- **2026-12-24 20:08, measured:** 1,871 of 5,921 large equities ($25.97 T) hold no split, from 1,975 on
+  12-22. By filer: none 918 ($13.5 T), SEC 293, ESEF 186, NSE 152, HKEX 119 (its re-read has not run),
+  Taiwan 43, CNINFO 36, EDINET 29, DART 21. The query is in `market-health`.
+- [x] **DART's registry with letters in the stock codes** (2026-12-24 19:57): 2,126 of 2,143 Korean equities
+      mapped (70 links changed), then the sibling links (1 new, 15 refused).
+      [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
+- **2026-12-24: filings.xbrl.org's front end is overloaded** (connects, then drops after 5 s, from the node
+  and from here alike), so it is not a block on us. The version-12 re-read no longer needs it: `gnawmkbs`
+  was cancelled and `pqtdmtsv` reads the stored reports only.
+- [ ] **Europe, a table's own total** (muffin-ingest#298, 2026-12-25): merge, roll after ~06:00 UTC, then the
+      `esef` 13 bump, then a stage-2 re-read over `grid:esef_filer`. Then read BBVA, BNP, Sampo and
+      Airbus as served. Expected: 602 companies with a split, from 541, and none for Hikma.
+      [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
 - [ ] **1,081 companies are shown under a symbol we do not price** (108 of them US over-the-counter lines,
       $1.66 T): the user's choice.
       [note](docs/deferred/2026-12-24-a-thousand-companies-are-shown-under-a-symbol-we-do-not-price.md)

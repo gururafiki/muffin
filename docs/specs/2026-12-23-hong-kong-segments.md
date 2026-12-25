@@ -213,15 +213,26 @@ not, so each later version was compared with the one before over everything held
 | A unit in words ("All amounts in Hong Kong dollar thousands"); no unit found stores nothing (muffin-ingest#290) | Xinyi Glass, 13 years stored 1,000 times too small and all adding up | a unit is never assumed |
 | Grouped tables, revenue notes on pages that never say "segment", section tabs in the text, reversed text, units per table (#293) | 243 reports of 69 companies the first reader read badly | 93 -> 170 with a split, none lost |
 | A list crossing two splits is read last (#293) | First Pacific, whose divisions were served as `Sale of goods – Infrastructure` | its own two divisions |
+| The year end is the day the statement says the period ended, else a month end, always before the report's publication (#296) | CK Infrastructure's 2025 figures filed under 2026, Link's March year under July | 51 of 4,323 reports were filed under a wrong date |
+| A statement is read from its text where no column holds it; a line of one kind of figure is no total of another (#296) | CLP, VTech, Rusal, Far East Horizon, Guangzhou R&F, Huabao | units and revenue lines corrected |
+| A line over its parts totals them; the revenue note no longer takes its kind from the segment note's last sentence (#296) | Rusal, AsiaInfo, Tianli, and most product splits gained that day | 24 of the 194 reports with a statement and no split |
 
-Over 1,373 stored reports, 0 errors and 91% with a business split; over the 385 both versions read, 27
-gained and 0 lost one.
+**Version 4 (muffin-ingest#296, rolled 2026-12-24 23:06), over every report held:** 5,015 reports of 447
+companies, 0 errors. 4,709 reports hold a split (3,773 by business) and so do 438 companies. Over the 4,325
+that version 3 also read: 3,922 -> 4,074 with a split; 299 gain a product split, 162 a business one, 37 a
+geographic one. One loses its split: Sun Art FY2019, goods against rent under a broken label.
+Year ends: 4,987 fit the publication date, 21 are reports really published late, and two are wrong
+(CLP 2008, Henderson Land's 18 months to December 2009).
 
 **What the reader does not read, and why:**
 - an infographic instead of a table (China Resources Beer 2023);
 - two pages printed side by side (CK Asset and CKI FY2024);
-- consolidated columns beside the company's own (Hainan Meilan);
-- a parent line above its parts (AsiaInfo).
+- a font whose characters do not decode (Dongyue 2017, China State Construction 2020, most of Arta);
+- columns named one letter-block above another (Vitasoy 2015 and 2016), and Giordano's regions down the
+  rows beside `Sales` and `profit`.
+
+Most of the other 306 have nothing to read: one segment and one kind of sale (China Lilang, Pacific
+Basin, MGM China), or no revenue yet (CStone, Everest).
 
 **The lane runs by itself** since muffin-ingest#295 (rolled 2026-12-24 17:24): the day's list on weekdays at
 15:10 UTC, and `hkex_reports_due` in waves of five chunks at priority −2. `segment_parser` `hkex` 3

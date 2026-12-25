@@ -323,6 +323,12 @@ ssh muffin 'python3 /tmp/claude-gate/nordic/note_gate_classify.py /tmp/claude-ga
   lost 0" for four versions of one change, and three of them dropped or unplaced figures. A targeted
   re-read of the ~30 reports it names takes seconds against the gate's 20-40 minutes, but must write
   the gate's own row format (values as rounded floats), or nothing compares equal.
+- **READ THE GAINS, NOT ONLY THE LOSSES.** A gained split that adds up can still name every part wrongly:
+  Epiroc prints each region's sum on the line that names the next region, and it sat among the gains of
+  eight comparisons (2026-12-25). `note_gate_shifted.py <base> <new> <raw_esef_filings dir>` finds that
+  shape. Prove it fires on a reading known to be wrong before believing an empty list, and read new
+  splits with ONE member: that is how Hikma's `Core results`, 100% of its revenue, was found.
+- **Run mutations only over a clean run that passes**, or one broken test "catches" every mutant.
 - **A year move is judged by the filer's other reports**: `note_gate_classify.py` counts the new
   dates another report states with the same member, metric and value, against the old ones.
 - **Counts of splits gained and lost are not the verdict; the dating is.** A change of period type
@@ -372,8 +378,8 @@ containers with the branch's library on `PYTHONPATH`; their vocabularies differ,
 ### A reader of PDFs, and two checks from outside the report
 
 `scripts/pdf_gate.py` reads every stored Hong Kong report with one copy of the library, and
-`scripts/pdf_gate_checks.py` compares two such readings, then each report's revenue with Yahoo's and
-with the prior-year figure of the NEXT report. On this machine, 4,300 reports take about an hour with
+`scripts/pdf_gate_checks.py` compares two such readings, then each report's year end with the day it
+was published, and its revenue with Yahoo's and with the prior-year figure of the NEXT report. On this machine, 4,300 reports take about an hour with
 six processes; pull the files eight companies at a time.
 
 - **A split that adds up says nothing about the statement it is held to.** Dah Sing Financial,
@@ -382,6 +388,9 @@ six processes; pull the files eight companies at a time.
   in two minutes (2026-12-24).
 - **A reference set chosen for the reader's misses holds few companies it reads well.** 452 reports
   passed a change that broke CK Hutchison and Bank of East Asia. Read everything held with both
-  versions before shipping, and read each LOST and FEWER line: about half are corrections.
+  versions before shipping, and read each LOST and GONE line: most are corrections, and three rounds
+  of it found eight companies that two reference sets had passed (2026-12-24).
+- **A year end is checked against the publication date.** The shipped reader took the day a statement
+  was signed, or a later contract's, in 51 of 4,323 reports, and every figure in them was right.
 - **Run the checks while the reading goes on.** The first 200 reports had already shown all three
   defects of that change.

@@ -52,3 +52,25 @@ those have landed and their yield is known.
 ## Done when
 
 The user has decided whether and where to build option G, on measured yield.
+
+## 2026-12-24: what comes after Hong Kong, measured
+
+Companies without a split for FY2023 or later, by the exchange we price them on (large = over $2 bn):
+
+| Exchange | Without a split | Large | Large, $T | A source for all of them |
+|---|---|---|---|---|
+| Switzerland (`.SW`) | 129 of 142 | 90 | 2.80 | none found: each company's own site |
+| Saudi Arabia (`.SR`) | 122 of 122 | 52 | 2.38 | Saudi Exchange refuses non-browser clients |
+| Germany (`.DE`) | 148 of 152 | 101 | 2.27 | none found: filings.xbrl.org holds no German report |
+| **Australia (`.AX`)** | **295 of 306** | **111** | **1.36** | **ASX lists a company's announcements by year, no key, back to 1998; the PDFs download** |
+| Canada (`.TO`) | 146 of 240 | 100 | 1.01 | SEDAR+, not tested |
+
+**Australia is readable today.** Tonight's Hong Kong reader, unchanged, on four FY2025 reports fetched from ASX:
+- Wesfarmers: eight segments (45,576 m) and nine kinds of revenue (45,700 m), right;
+- Woolworths: five segments, right, before eliminations; Goodman: regions and kinds of income, right;
+- Telstra: no statement found;
+- every currency was wrong: `$m` is read as US dollars or, in one, euros. It needs its own unit rule.
+
+Two of the six sampled companies (CSL, Brambles) name their report otherwise in the list. Not measured:
+sizes and years for the whole market. The four PDFs were 13-39 MB.
+SGX's list of financial reports also answers without a key (13,733 items); Bursa Malaysia redirects.
