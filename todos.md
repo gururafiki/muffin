@@ -5000,8 +5000,8 @@ regulator holding a filer, and what was read
   and from here alike), so it is not a block on us. The version-12 re-read no longer needs it: `gnawmkbs`
   was cancelled and `pqtdmtsv` reads the stored reports only.
 - [ ] **Europe, a table's own total** (muffin-ingest#298, 2026-12-25): merge, roll after ~06:00 UTC, then the
-      `esef` 13 bump, then a stage-2 re-read over `grid:esef_filer`. Then read BBVA, BNP, Sampo and
-      Airbus as served. Expected: 602 companies with a split, from 541, and none for Hikma.
+      `esef` 13 bump, then a stage-2 re-read over `grid:esef_filer`. Then read BBVA, Orange, Mapfre
+      and Airbus as served. Expected: 620 companies with a split, from 541, and none for Hikma.
       [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
 - [ ] **1,081 companies are shown under a symbol we do not price** (108 of them US over-the-counter lines,
       $1.66 T): the user's choice.

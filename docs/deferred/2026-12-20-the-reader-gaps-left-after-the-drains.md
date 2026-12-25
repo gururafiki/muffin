@@ -200,23 +200,28 @@ and B, Moog A, U-Haul B, Greif B, Biglari A, Crawford A.
 
 **Europe: a table's own total (2026-12-25, muffin-ingest#298).** The reader placed a split only where its
 lines add up to a figure the filing tags. Banks, insurers and several exporters split one they never tag.
-- Over all 3,697 held reports: companies with a split 541 -> 602, 562 revenue splits gained and 8 lost,
+- Over all 3,697 held reports: companies with a split 541 -> 620, 677 revenue splits gained and 8 lost,
   none of them a real split (below). Large companies with none for FY2023+: 198 of 540 ($2.81 T) ->
-  **145 ($1.42 T)**.
+  **131 ($1.17 T)**.
 - What it added: a last pass over the lines a table adds up itself; parts folded into their subtotals;
-  four more page layouts; the unit from the precision the report's own tags state.
+  a table set across two facing pages (Orange, Mapfre, Unipol); four more page layouts; years behind a
+  caption or a heading; each report's own words for revenue; the unit from the tags' precision.
 - **What it stopped serving:** a split made only of the sides of a bridge. Hikma's `Core results` and
   `Reported results`, columns of its smallest division, were served as 100% of its revenue. The figures
   are kept, unplaced. In Europe only: in Hong Kong income types are a lessor's business lines.
-- Checked against each company's other reports: 359 of the gained splits agree within 3%, 171 have
-  nothing to compare with, 32 differ. The ones opened are restatements and disposals (Elkem, Energean,
+- Checked against each company's other reports: 423 of the gained splits agree within 3%, 210 have
+  nothing to compare with, 44 differ. The ones opened are restatements and disposals (Elkem, Energean,
   Sampo's two bases), and one is an error of the filer's, below.
 - **Acciona's 2024 report tags every fact a year early**, so its figures are filed as FY2023 and FY2022.
   Its page shows FY2025, which is right. The file name gives it away, and cannot decide: Atrium's 2021
   report has the same mismatch with correct tags. One report of 3,697, left.
-- **Left, large, read from their reports:** Investor and other holding companies state none; Intesa's
-  note is flat text; Unipol's and Mapfre's tables are split across two pages; Wärtsilä's headers wrap.
-  Not opened since: CaixaBank, Orange, Monte dei Paschi, 3i, Repsol, Aviva, H&M, Mediobanca, NN.
+- **Left, large, read from their reports:**
+  - state no revenue by business: Investor, 3i, Ipsen, Technoprobe, Legal & General, NN (results only);
+  - text with no table: Intesa, Saipem, Moncler, Aker BP, Vår Energi, SpareBank 1 Sør-Norge;
+  - a page whose digits are set one by one: H&M, Credito Emiliano;
+  - one table per segment, named by its heading: IMCD (the only company held with that shape);
+  - Evolution's countries, three to a row; Wärtsilä's wrapped headers; SOL's merged columns;
+  - no segment-note block tagged in the newest report: Monte dei Paschi, Aviva, Mediobanca, Orion.
 
 **Shiseido, closed.** Two unplaced depreciation figures of one FY2018 report, shown as printed.
 

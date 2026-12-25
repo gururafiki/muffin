@@ -7667,7 +7667,14 @@ muffin-ingest#298. Record: the reader-gap note
   reader that shares the function, after the LAST change as well as the first.
 - **A NEW SPLIT WITH ONE MEMBER IS WORTH OPENING.** Seven appeared; one led to Hikma, whose `Core results`
   production had been serving as 100% of its revenue for three years of reports.
-- **"THE ONES THAT DIFFER ARE RESTATEMENTS" IS A GUESS UNTIL EACH IS OPENED.** 32 gained splits disagreed with
+- **LIST THE LINES THAT ADD UP AND WERE REFUSED, WITH THE REASON.** `why.py` printed them for every company
+  without a split, and an evening of guessing became an hour of small causes: a word (`ingresos
+  ordinarios`), a caption over the years, a row number read as a figure, a table split across two facing
+  pages (Orange, Mapfre, Unipol: $80 bn). 602 companies became 620, and 14 such lines are left.
+- **A TIE-BREAK CHOSEN FOR ONE COMPANY IS A RULE FOR ALL.** "Prefer the line with no negative member" was
+  right for Repsol and gave UniCredit its interest and fees as businesses. The label (`Clientes`,
+  external) is what distinguished them.
+- **"THE ONES THAT DIFFER ARE RESTATEMENTS" IS A GUESS UNTIL EACH IS OPENED.** 44 gained splits disagreed with
   another report of the same company. Acciona's was its own 2024 report, tagged a year early.
 - **THE UNIT IS IN THE TAGS.** `decimals: -6` on a report's facts says its figures are in millions, where no
   table prints one.
