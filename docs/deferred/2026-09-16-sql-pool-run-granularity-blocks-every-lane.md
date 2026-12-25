@@ -42,7 +42,8 @@ The queue at 01:32 held about 35 hours of slot time, so about two days beside th
 - Japan's tagged-split check read a seventh of the grid's archives on EVERY run (47 s beside 11 s of
   the run's own work) where it is meant to run once a day.
 
-**The layout is the user's decision.** The options, on these numbers:
+**DECIDED (the user, 2026-12-25): option 1**, a pool held only while its step runs, and the PDF readers in
+a pool of their own. The options were, on these numbers:
 1. **Hold a pool only while its step runs (`granularity: op`), and give the PDF readers a pool of their
    own** (recommended). The slot is then held for the ~14 hours of writes and checks in three days, not
    61. Price nights shorten, because one run can fetch while another writes. What it changes:

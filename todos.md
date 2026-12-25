@@ -5010,7 +5010,8 @@ regulator holding a filer, and what was read
       and the universe sample 90 s. Expected about 30 s and 45 s, and `muffin-cron-headroom` quiet.
       [note](docs/deferred/2026-11-28-the-segment-spine-refresh-nears-its-bound.md)
 - [ ] **The `sql` slot is held 21 hours a day** (2026-12-25): muffin-ingest#299 removes three causes
-      (rolled 2026-12-25 03:03). The layout is the user's decision.
+      (rolled 2026-12-25 03:03). **Decided 2026-12-25: a pool is held only while its step runs
+      (`granularity: op`), and the PDF readers get a pool of their own.** To build.
       [note](docs/deferred/2026-09-16-sql-pool-run-granularity-blocks-every-lane.md)
 - [ ] check 2026-12-27 — **after #299**: the mean of a `cninfo` run (was 8.2 min) and of an `edinet` one
       (1.5), and the hours `sql` was held a day.
@@ -5019,8 +5020,12 @@ regulator holding a filer, and what was read
       `filelock` 4.3.0 is in (muffin-ingest#238, #239, merged and rolled 2026-12-25).
       [note](docs/deferred/2026-12-25-orjson-has-no-fixed-release.md)
 - [ ] **1,081 companies are shown under a symbol we do not price** (108 of them US over-the-counter lines,
-      $1.66 T): the user's choice.
+      $1.66 T). **Decided 2026-12-25: show the one we price, for all**, Futu corrected first. To build.
       [note](docs/deferred/2026-12-24-a-thousand-companies-are-shown-under-a-symbol-we-do-not-price.md)
+- [ ] **Insurers' premiums by segment, as a split of their own** (decided 2026-12-25): 8 companies, reader,
+      database and app. [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
+- [ ] **Australia is the next source** (decided 2026-12-25): 111 large companies, $1.36 T, from the ASX.
+      [note](docs/deferred/2026-11-26-english-annual-report-pdfs-are-the-last-segment-source.md)
 - [ ] Then, still in 6c: the 1,074 large equities with no regulator lane ($15.24 T: CH, DE, SA, AU,
       CA, HK, BR, IL, SG…). Measure candidate sources per country and bring options (decided
       2026-12-20). [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)

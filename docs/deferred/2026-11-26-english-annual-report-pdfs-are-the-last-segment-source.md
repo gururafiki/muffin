@@ -74,3 +74,6 @@ Companies without a split for FY2023 or later, by the exchange we price them on 
 Two of the six sampled companies (CSL, Brambles) name their report otherwise in the list. Not measured:
 sizes and years for the whole market. The four PDFs were 13-39 MB.
 SGX's list of financial reports also answers without a key (13,733 items); Bursa Malaysia redirects.
+
+**Decided (the user, 2026-12-25): Australia is next.** Switzerland and Germany (no central source), Canada
+(untested) and stopping were the other options.

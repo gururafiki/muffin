@@ -229,3 +229,7 @@ lines add up to a figure the filing tags. Banks, insurers and several exporters 
 
 Each bucket above is either fixed and re-measured, or each remaining company carries a cause read
 from its own filing (it states no split, it is unreadable, or a shape not read by decision).
+
+**Premiums, decided (the user, 2026-12-25):** an insurer that states premiums by segment and not revenue
+(Arch, Everest, RenaissanceRe and five more, about $78 bn) shows them as a split of its own, labelled
+`Premiums`, never mixed with or compared to revenue. The 2026-11-26 decision ("premiums are not revenue") stands.

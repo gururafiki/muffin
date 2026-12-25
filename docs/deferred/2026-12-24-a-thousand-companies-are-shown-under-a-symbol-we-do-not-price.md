@@ -1,7 +1,7 @@
 # A thousand companies are shown under a symbol we do not price
 
-Created 2026-12-24 · Found while reading Tencent's page for Hong Kong's lane · Status: **open, a decision
-for the user**
+Created 2026-12-24 · Found while reading Tencent's page for Hong Kong's lane · Status: **DECIDED
+2026-12-25: option 1, show the symbol we price, for all of them**; Futu's symbol is corrected first
 
 ## Why it is deferred
 
