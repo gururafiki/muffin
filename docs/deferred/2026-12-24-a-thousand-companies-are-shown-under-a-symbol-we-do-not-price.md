@@ -55,4 +55,4 @@ muffin-deployment#632 and muffin-ui#156, deployed 11:04-11:18 UTC.
 
 Found on the way: ten companies priced on a secondary home line nobody trades (Chubb `AEX.SW`, Garmin
 `GRMN.SW`), corrected in muffin-deployment#634; and nine companies held twice
-([note](2026-12-25-nine-companies-are-held-twice.md)).
+([note](2026-12-25-some-companies-are-held-twice.md)).

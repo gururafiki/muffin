@@ -2,6 +2,31 @@
 
 Status: **decided 2026-10-25 (the user): options 2 and 3, and accept the Thai foreign boards as unpriceable.** Provider-verified spelling candidates (`/`→`-`, a share-class hyphen, the country's other venues such as `.V` and `.CN`), adopted only when Yahoo answers; and a dead home line priced from the primary listing abroad. TPEx comes first, under its own note.
 
+## 2026-12-25: option 3 is built, and it was larger than the note
+
+The note counted 7 companies whose home line is dead. Counting companies with **no** line at home as well,
+109 companies worth $4.3tn were shown and priced on a US over-the-counter line (`EADSF` for Airbus,
+`IDCBF` for ICBC). OpenFIGI's stored answers named the right line for 102 of them.
+
+- **68 are H-shares.** China's venues are Shanghai and Shenzhen, so the ladder refused every Hong Kong line.
+  67 of them trade $3.7bn a day in Hong Kong and $4.2m a day over the counter.
+- **Four countries had no venue:** Czechia, Hungary, Iceland, Romania (37 companies; Yahoo prices all four).
+- **The rest trade abroad:** Airbus in Paris, argenx in Brussels, Campari in Milan, DCC in London.
+
+Built in muffin-ingest#302 and muffin-deployment#635: after the home venues, the ladder tries
+`market.abroad_venue` in order, and a company whose home line died takes its US exchange listing first
+(Garmin, Ferrovial). London's `0XXX` and Milan's `1XXX` tickers are those venues' copies of foreign lines and
+are never taken. `yahoo_chart.listing` now spells tickers as Yahoo does (`HPS/A` is `HPS-A.TO`), which is
+option 2's first half.
+
+**Checked before shipping:** every pick was asked of Yahoo's chart (446 lines). All answer except the 16
+Thai foreign boards (accepted), two rights lines, and two Budapest lines Yahoo renamed in 2024, which are
+pinned by hand.
+
+**Left:** Zurich is not on the list, because SIX copies foreign lines under their own tickers and
+OpenFIGI's answer for Teva names only the Swiss copy (Cosmo Pharmaceuticals, $1.0bn, stays over the
+counter). State Bank of India's GDR has no better line on Yahoo.
+
 ## Why
 
 Stage 3b (muffin-ingest#100) went live on 2026-10-05. It lets the symbology ladder replace a symbol

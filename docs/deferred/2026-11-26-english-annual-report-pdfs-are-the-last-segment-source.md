@@ -77,3 +77,10 @@ SGX's list of financial reports also answers without a key (13,733 items); Bursa
 
 **Decided (the user, 2026-12-25): Australia is next.** Switzerland and Germany (no central source), Canada
 (untested) and stopping were the other options.
+
+**Held the same day.** Every ASX document opens behind a page that allows private and personal use, and asks
+for written permission for commercial use, which it says includes collecting and redistributing. The
+recommendation above did not say so. HKEX's terms forbid automated access altogether. Both are the
+user's decision: [note](2026-12-25-two-exchanges-sites-restrict-automated-use.md).
+**Before any other country is offered, its site's terms are read first**, Canada's SEDAR+ and Singapore's
+SGX included.

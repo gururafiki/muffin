@@ -5005,13 +5005,15 @@ regulator holding a filer, and what was read
       the stage-2 re-read is backfill `irgsmnqf` (47 runs, priority -1). When it ends, read BBVA, Orange, Mapfre
       and Airbus as served. Expected: 620 companies with a split, from 541, and none for Hikma.
       [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
-- [ ] **Two hourly database jobs walk towards their limits** (muffin-deployment#631, deployed 2026-12-25
-      03:18): read `cron.job_run_details`: the spine refresh was 155 s at the median
-      and the universe sample 90 s. Expected about 30 s and 45 s, and `muffin-cron-headroom` quiet.
+- [x] **Two hourly database jobs walked towards their limits** (muffin-deployment#631): over the ten hours
+      after it, the spine refresh takes 31 s at the median (was 155) and the universe sample 50 s
+      (was 90). `muffin-cron-headroom` reads a 24-hour peak, so it clears on 2026-12-26.
       [note](docs/deferred/2026-11-28-the-segment-spine-refresh-nears-its-bound.md)
-- [ ] **The `sql` slot is held 21 hours a day** (2026-12-25): muffin-ingest#299 removes three causes
-      (rolled 2026-12-25 03:03). **Decided 2026-12-25: a pool is held only while its step runs
-      (`granularity: op`), and the PDF readers get a pool of their own.** To build.
+- [x] **The `sql` slot was held 21 hours a day**: a pool is held only while its step runs since
+      2026-12-25 11:33 (muffin-ingest#300, muffin-deployment#633), and the PDF readers have their own.
+      The first hour showed what that leaves open: three CNINFO runs held every run slot, two of
+      them waiting for the reader. Background runs are limited to two of four (muffin-deployment#635,
+      muffin-ingest#302).
       [note](docs/deferred/2026-09-16-sql-pool-run-granularity-blocks-every-lane.md)
 - [ ] check 2026-12-27 — **after #299**: the mean of a `cninfo` run (was 8.2 min) and of an `edinet` one
       (1.5), and the hours `sql` was held a day.
@@ -5022,12 +5024,23 @@ regulator holding a filer, and what was read
 - [x] **1,081 companies are shown under a symbol we do not price**: shown under the one we price since
       2026-12-25 11:18 (muffin-deployment#632, muffin-ui#156); old tickers lead to their company.
       [note](docs/deferred/2026-12-24-a-thousand-companies-are-shown-under-a-symbol-we-do-not-price.md)
-- [ ] **Nine companies are held twice, and thirteen share-buyback lines are held as companies** (2026-12-25):
-      a decision. [note](docs/deferred/2026-12-25-nine-companies-are-held-twice.md)
+- [ ] **109 companies worth $4.3tn are priced on US over-the-counter lines** (2026-12-25): Airbus, ICBC, every
+      large H-share. Built: muffin-ingest#302, muffin-deployment#635. After the roll, replay
+      `security_symbology` for the 164 companies the rule changes, then check their symbols.
+      [note](docs/deferred/2026-10-05-what-the-dead-symbol-repair-cannot-reach.md)
+- [ ] check 2026-12-27 — **the re-priced companies**: each has a price history under its new symbol and a
+      market cap (`security_price_span`, `security_market_cap_usd`), and the H-shares carry their
+      A-share's segments (CNINFO's Hong Kong list links them by `.HK` symbol).
+      [note](docs/deferred/2026-10-05-what-the-dead-symbol-repair-cannot-reach.md)
+- [ ] **31 companies are held twice, and thirteen share-buyback lines are held as companies** (2026-12-25):
+      a decision; every promoted company that enters a tracked fund adds one. [note](docs/deferred/2026-12-25-some-companies-are-held-twice.md)
 - [ ] **ASX's and HKEX's terms restrict automated use** (2026-12-25): the user's decision for both. Hong
       Kong's downloads are paused. [note](docs/deferred/2026-12-25-two-exchanges-sites-restrict-automated-use.md)
-- [ ] **Insurers' premiums by segment, as a split of their own** (decided 2026-12-25): 8 companies, reader,
-      database and app. [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
+- [ ] **Insurers' premiums by segment, as a split of their own**: reader, database and app live 2026-12-25
+      11:50 (muffin-ingest#301, muffin-deployment#634, muffin-ui#157). About 6,000 filings of 121 insurers
+      are being read again (backfill `dhiivzqh`, 116 runs). When it ends, read Progressive,
+      Travelers, Arch and Chubb in `security_segment_premiums` and on their pages; expected about
+      60 companies. [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
 - [ ] **Australia is the next source** (decided 2026-12-25): 111 large companies, $1.36 T, from the ASX.
       **Held 2026-12-25**: the ASX allows private use only, which the recommendation did not say.
       [note](docs/deferred/2026-11-26-english-annual-report-pdfs-are-the-last-segment-source.md)

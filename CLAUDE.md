@@ -7701,6 +7701,53 @@ and `docs/deferred/2026-09-16-sql-pool-run-granularity-blocks-every-lane.md`.
 - **MEASURE A SAVING ON A RANDOM DRAW.** Sixteen reports from an ordered folder said 43%; 300 at random
   said 16%.
 
+### Tickers, slots, premiums, and a site whose terms nobody had read (2026-12-25)
+
+muffin-ingest#300 to #302, muffin-deployment#632 to #635, muffin-ui#156 to #158. Notes:
+`docs/deferred/2026-12-25-two-exchanges-sites-restrict-automated-use.md`, `2026-12-25-some-companies-are-held-twice.md`.
+
+- **READ A SITE'S TERMS BEFORE MEASURING IT, AND PUT THEM IN THE OPTION.** I recommended Australia as "no key, back
+  to 1998" and the user chose it. Every ASX document opens behind a page that allows private use only and
+  names collecting and redistributing as commercial. HKEX's terms forbid scripted access and databases,
+  and 5,946 reports were already downloaded. "It answers without a key" says nothing about permission.
+  Pressing "Agree" is the user's to do.
+- **A POOL PER STEP MAKES TWO POOLS FOR ONE PROVIDER REAL.** FX's `yahoo` and the price lane's `yfinance` never ran
+  together only because every run also waited for `sql`. Before loosening a lock, list what it was
+  protecting by accident.
+- **DAGSTER NEVER FREES A KILLED RUN'S SLOT UNLESS TOLD TO.** Driven on a toy instance both ways: 25 s with
+  `run_monitoring.free_slots_after_run_end_seconds`, never without it. A toy Dagster (`dagster dev`, three
+  assets, a log file) answers a scheduling question in under a minute; reading the source had not.
+- **HOLDING LESS PER STEP LETS WAITING RUNS FILL THE NEXT LIMIT UP.** With pools held per step, a run starts as soon
+  as its FIRST step can. Three CNINFO runs downloaded for 15 s each and then queued for the one PDF
+  reader, holding all three run slots while 116 runs of higher priority waited. Priority orders the
+  queue, not what has started. The toy I had driven had one run of each kind, so it could not show
+  this. Two background runs at a time is the cap, on a tag of our own (`muffin/background`): Dagster's
+  `.dagster/pool/*` tags are stored, and invisible to `tag_concurrency_limits`.
+- **A LIMIT COUNTED FROM THE RUN'S START INCLUDES ITS WAITING** once slots are held per step. A limit is the work
+  plus an allowance, and a step must not spend that allowance holding its slot (`lib/runtime.py`).
+- **A LOCAL TICKER CAN BE A FAMOUS ONE ELSEWHERE.** Boeing's page served BAE Systems (`BA` in London), Caterpillar's
+  Catapult Sports, SAP's Sappi, for four months: the curated rows had been linked to any security with
+  that symbol. Link by ISIN. Found by listing, for each curated row, both names side by side.
+- **A COMPANY'S HOME LINE IS NOT ALWAYS WHERE IT TRADES.** Chubb, Garmin, Arm and Bunge were priced on Swiss and
+  London lines with no trades, so they had no market cap. The tell was one query: a US ticker, and no
+  market cap on the priced line.
+- **ONE ODD SYMBOL WAS 109 COMPANIES.** Airbus showed as `EADSF`. Asking how many others did found every large
+  Chinese bank's Hong Kong share on an over-the-counter line trading a thousandth of what Hong Kong does,
+  while the raw OpenFIGI answers had named the right line since November. The ladder knew only a
+  company's own country's venues, and China's are Shanghai and Shenzhen.
+- **A VENUE LISTS ITS OWN COPIES OF FOREIGN COMPANIES.** London's `0QLD`, Milan's `1FRE`, SIX under the original
+  ticker. A rule that takes "a line in London" needs to know which lines are London's.
+- **ASK THE PROVIDER ABOUT EVERY SYMBOL A RULE WOULD ADOPT, BEFORE IT ADOPTS ONE.** 446 chart requests took twelve
+  minutes and found two Budapest lines Yahoo had renamed: one would have served a July 2024 close as today's.
+- **MEASURE THE WHOLE POPULATION A RULE COULD SERVE, NOT THE CASES THAT ASKED FOR IT.** Premiums were wanted for eight
+  insurers with no split. Reading all 121 showed Travelers and AIG need them too, although they have a
+  regional revenue split, and that turned "a fallback when nothing is placed" into "a figure of its own,
+  read apart". Read apart, it can change nothing else, which 1,384 reports then confirmed.
+- **A COLUMN'S NAME DOES NOT SAY IT IS THE ONE IN USE.** `market.security.market_cap` is empty for every company
+  promoted since October; the app reads `security_fundamentals`. I reported 4,150 companies without a
+  market cap before checking what the page serves.
+- **zsh's `echo` ate `\t` in a psql script a third time.** Build psql files in Python.
+
 ## Running an OpenSandbox server locally
 
 - **`docker run -d -p 8080:8080 -v /var/run/docker.sock:/var/run/docker.sock opensandbox/server:latest`.**

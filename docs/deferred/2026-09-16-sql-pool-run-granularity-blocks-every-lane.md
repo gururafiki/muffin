@@ -1,10 +1,18 @@
 # One long run holds the shared `sql` pool and queues every other lane behind it
 
-Created 2026-09-16 · Status: **REOPENED 2026-12-25** (the slot was held 21.4 of 24 hours; see the
-next section). Closed 2026-09-26: the heartbeat fix was verified 2026-09-19
-(waits 111 s -> 3-7 s). The lanes' fix, `dagster/priority: 1` (muffin-ingest#78), was verified on
-the 2026-09-26 night: FX waited **29 s** and indices **70 s** behind the price runs, against
-6,185 s and 6,069 s on 09-23 and 09-24. The pool stays at run granularity, as decided 2026-09-25.
+Created 2026-09-16 · Status: **BUILT 2026-12-25, to be measured 2026-12-27.** Reopened that day because the
+slot was held 21.4 of 24 hours (next section). Since 11:33 UTC a pool is held only by the step that
+names it, and the PDF readers have a pool of their own (muffin-ingest#300, muffin-deployment#633).
+
+**What the first hour showed.** Three lanes worked at once at first. Then three CNINFO runs filled all three
+run slots: each had downloaded for 15 seconds, and two of them waited for the one PDF reader while 116
+runs of higher priority were queued. A run keeps its run slot while its next step waits. So background
+runs carry `muffin/background`, and two of them may be in flight, of four (muffin-ingest#302,
+muffin-deployment#635), driven on a toy instance with and without the limit.
+
+Closed the first time on 2026-09-26: the heartbeat fix was verified 2026-09-19 (waits 111 s -> 3-7 s).
+The lanes' fix, `dagster/priority: 1` (muffin-ingest#78), was verified on the 2026-09-26 night: FX waited
+**29 s** and indices **70 s** behind the price runs, against 6,185 s and 6,069 s on 09-23 and 09-24.
 
 ## Measured again, 2026-12-25: the slot is full, and mostly not with SQL
 

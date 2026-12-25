@@ -233,3 +233,15 @@ from its own filing (it states no split, it is unreadable, or a shape not read b
 **Premiums, decided (the user, 2026-12-25):** an insurer that states premiums by segment and not revenue
 (Arch, Everest, RenaissanceRe and five more, about $78 bn) shows them as a split of its own, labelled
 `Premiums`, never mixed with or compared to revenue. The 2026-11-26 decision ("premiums are not revenue") stands.
+
+**Built the same day, for every insurer rather than eight** (muffin-ingest#301, muffin-deployment#634,
+muffin-ui#157). All 121 insurers filing with the SEC were read, not only those without a split:
+- 60 companies state premiums by segment that add up to their total in their newest annual report,
+  Progressive ($133 bn), Travelers, AIG, Arch, Everest, RenaissanceRe and Chubb among them. Travelers and AIG
+  have a revenue split by region, and state their businesses in premiums alone;
+- premiums are read apart from everything else, so no other figure can change, and over 1,384 annual
+  reports none did;
+- they have their own view (`security_segment_premiums`) and their own section on the page.
+
+Not read: premiums WRITTEN, which some small insurers state by product and not earned (Palomar, Bowhead,
+Root). They are another figure, and mixing the two under one label would mislead.
