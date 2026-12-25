@@ -5019,12 +5019,17 @@ regulator holding a filer, and what was read
 - [ ] **orjson has a critical advisory with no fixed release** (2026-12-25): upgrade when one exists.
       `filelock` 4.3.0 is in (muffin-ingest#238, #239, merged and rolled 2026-12-25).
       [note](docs/deferred/2026-12-25-orjson-has-no-fixed-release.md)
-- [ ] **1,081 companies are shown under a symbol we do not price** (108 of them US over-the-counter lines,
-      $1.66 T). **Decided 2026-12-25: show the one we price, for all**, Futu corrected first. To build.
+- [x] **1,081 companies are shown under a symbol we do not price**: shown under the one we price since
+      2026-12-25 11:18 (muffin-deployment#632, muffin-ui#156); old tickers lead to their company.
       [note](docs/deferred/2026-12-24-a-thousand-companies-are-shown-under-a-symbol-we-do-not-price.md)
+- [ ] **Nine companies are held twice, and thirteen share-buyback lines are held as companies** (2026-12-25):
+      a decision. [note](docs/deferred/2026-12-25-nine-companies-are-held-twice.md)
+- [ ] **ASX's and HKEX's terms restrict automated use** (2026-12-25): the user's decision for both. Hong
+      Kong's downloads are paused. [note](docs/deferred/2026-12-25-two-exchanges-sites-restrict-automated-use.md)
 - [ ] **Insurers' premiums by segment, as a split of their own** (decided 2026-12-25): 8 companies, reader,
       database and app. [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
 - [ ] **Australia is the next source** (decided 2026-12-25): 111 large companies, $1.36 T, from the ASX.
+      **Held 2026-12-25**: the ASX allows private use only, which the recommendation did not say.
       [note](docs/deferred/2026-11-26-english-annual-report-pdfs-are-the-last-segment-source.md)
 - [ ] Then, still in 6c: the 1,074 large equities with no regulator lane ($15.24 T: CH, DE, SA, AU,
       CA, HK, BR, IL, SG…). Measure candidate sources per country and bring options (decided
