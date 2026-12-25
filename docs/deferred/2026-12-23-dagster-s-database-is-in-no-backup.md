@@ -1,7 +1,7 @@
 # Dagster's own database is in no backup
 
-Created 2026-12-23 · Found while building the event-log prune · Status: **dumped nightly since 2026-12-24;
-a restore is still to be proven**
+Created 2026-12-23 · Found while building the event-log prune · Status: **CLOSED 2026-12-25: dumped
+nightly since 2026-12-24, and a restore is proven**
 
 ## Why
 
@@ -31,7 +31,19 @@ It was too large to dump nightly: 19 GB, 90% of it superseded events
 The nightly script dumps `dagster` as its own object (muffin-deployment#622). The first, taken before the
 prune, is `dagster/dagster-2026-12-24T03-00-01Z.dump`: 573 MB, uploaded 03:09:37 UTC.
 
-## What to do
+## Proven, 2026-12-25
+
+The night's dump (`dagster-2026-12-25T03-00-01Z.dump`, 337 MB) was downloaded from the bucket and restored
+into a throwaway `postgres:17-alpine` on the node: `pg_restore` exit 0, 7,856 MB, in 10 min 36 s at low
+priority. Counted the same way on both sides, **421 of 422 lines are identical**: every asset's
+materializations by partition (409,790 partitions over 107 assets), the grids (46,796 keys), finished
+runs (49,434), asset keys, instigators and checks. The one that differs is a check that finished
+after the snapshot (27 evaluations against 26).
+
+Restored with `-O -x` (no owners, no grants), since the throwaway server has none of the roles. A real
+restore uses the command in `muffin-db-backup.sh`, with the Dagster services stopped.
+
+## What was to do
 
 Prove a restore, from 2026-12-25 on, when the dump holds the pruned 9 GB: download it from the bucket on the
 node, `pg_restore` it into a throwaway Postgres (`docker rm -fv` afterwards), and compare partition counts

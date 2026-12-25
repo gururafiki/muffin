@@ -16,8 +16,8 @@ version. muffin-ingest locks 3.12.0.
 - **Two are in reading (`loads`)**, which `edgartools` uses on the SEC's answers: the wrong object key after
   a hash collision, and a use-after-free on a released `memoryview` (it passes `bytes`). So the exposure
   is an SEC answer crafted to collide.
-- `filelock` 4.3.0 (low and medium advisories, brought in by Dagster) is ready and green in muffin-ingest#238
-  and #239. Merging them is left to the user.
+- `filelock` 4.3.0 (low and medium advisories, brought in by Dagster) was merged at the user's word and
+  rolled on 2026-12-25 (muffin-ingest#238, #239).
 
 ## What to do
 

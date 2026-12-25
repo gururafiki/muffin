@@ -4928,7 +4928,7 @@ regulator holding a filer, and what was read
       [note](docs/deferred/2026-12-23-dagster-s-event-log-is-90-percent-superseded.md)
 - [ ] check 2026-12-25 — **the first scheduled prune** (04:40 UTC): `finished=True`, about one day's events
       deleted. [note](docs/deferred/2026-12-23-dagster-s-event-log-is-90-percent-superseded.md)
-- [ ] check 2026-12-25 — **prove a restore of Dagster's nightly dump** (in the bucket since 2026-12-24).
+- [x] **DONE 2026-12-25: 421 of 422 counts identical, 337 MB restored in 11 minutes.** check 2026-12-25 — **prove a restore of Dagster's nightly dump** (in the bucket since 2026-12-24).
       [note](docs/deferred/2026-12-23-dagster-s-database-is-in-no-backup.md)
 - [ ] 2026-12-31 — delete `/mnt/data/dagster-db-copies/` (the copy taken before the prune).
       [note](docs/deferred/2026-12-23-dagster-s-event-log-is-90-percent-superseded.md)
@@ -4989,10 +4989,9 @@ regulator holding a filer, and what was read
       re-queued for a unit per share (muffin-ingest#292). Open: pass 3's older reports read by stage 2
       (4,775 of 6,009 read on 2026-12-25).
       [note](docs/deferred/2026-12-18-older-taiwanese-reports-read-no-table.md)
-- [ ] **A document's Yahoo figures are in one currency** (muffin-ingest#291, rolled 17:24): re-run
-      `yahoo_statement` over the 83 companies holding several labels (done: 5 are left on 2026-12-25),
-      then fetch GFL.TO, ST, 1691.HK, 152.HK, BANPU-R.BK and VK.PA again, whose newest document is
-      itself mixed. [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
+- [x] **A document's Yahoo figures are in one currency** (muffin-ingest#291, rolled 17:24): re-run
+      `yahoo_statement` over the 83 companies holding several labels, and GFL.TO, ST, 1691.HK, 152.HK and VK.PA fetched again
+      (2026-12-25): each is in one currency. BANPU-R.BK keeps two, from two documents, each right. [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
 - **2026-12-24 20:08, measured:** 1,871 of 5,921 large equities ($25.97 T) hold no split, from 1,975 on
   12-22. By filer: none 918 ($13.5 T), SEC 293, ESEF 186, NSE 152, HKEX 119 (its re-read has not run),
   Taiwan 43, CNINFO 36, EDINET 29, DART 21. The query is in `market-health`.
@@ -5002,22 +5001,22 @@ regulator holding a filer, and what was read
 - **2026-12-24: filings.xbrl.org's front end is overloaded** (connects, then drops after 5 s, from the node
   and from here alike), so it is not a block on us. The version-12 re-read no longer needs it: `gnawmkbs`
   was cancelled and `pqtdmtsv` reads the stored reports only.
-- [ ] **Europe, a table's own total** (muffin-ingest#298, 2026-12-25): merge, roll after ~06:00 UTC, then the
-      `esef` 13 bump, then a stage-2 re-read over `grid:esef_filer`. Then read BBVA, Orange, Mapfre
+- [ ] **Europe, a table's own total** (muffin-ingest#298): rolled 2026-12-25 03:03, `esef` 13 deployed 03:18,
+      the stage-2 re-read is backfill `irgsmnqf` (47 runs, priority -1). When it ends, read BBVA, Orange, Mapfre
       and Airbus as served. Expected: 620 companies with a split, from 541, and none for Hikma.
       [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
-- [ ] **Two hourly database jobs walk towards their limits** (muffin-deployment#631, 2026-12-25): merge
-      after #630, deploy, then read `cron.job_run_details`: the spine refresh was 155 s at the median
+- [ ] **Two hourly database jobs walk towards their limits** (muffin-deployment#631, deployed 2026-12-25
+      03:18): read `cron.job_run_details`: the spine refresh was 155 s at the median
       and the universe sample 90 s. Expected about 30 s and 45 s, and `muffin-cron-headroom` quiet.
       [note](docs/deferred/2026-11-28-the-segment-spine-refresh-nears-its-bound.md)
-- [ ] **The `sql` slot is held 21 hours a day** (2026-12-25): muffin-ingest#299 removes three causes at the
-      next roll. The layout is the user's decision.
+- [ ] **The `sql` slot is held 21 hours a day** (2026-12-25): muffin-ingest#299 removes three causes
+      (rolled 2026-12-25 03:03). The layout is the user's decision.
       [note](docs/deferred/2026-09-16-sql-pool-run-granularity-blocks-every-lane.md)
 - [ ] check 2026-12-27 — **after #299**: the mean of a `cninfo` run (was 8.2 min) and of an `edinet` one
       (1.5), and the hours `sql` was held a day.
       [note](docs/deferred/2026-09-16-sql-pool-run-granularity-blocks-every-lane.md)
 - [ ] **orjson has a critical advisory with no fixed release** (2026-12-25): upgrade when one exists.
-      `filelock` 4.3.0 is ready in muffin-ingest#238 and #239, left for the user to merge.
+      `filelock` 4.3.0 is in (muffin-ingest#238, #239, merged and rolled 2026-12-25).
       [note](docs/deferred/2026-12-25-orjson-has-no-fixed-release.md)
 - [ ] **1,081 companies are shown under a symbol we do not price** (108 of them US over-the-counter lines,
       $1.66 T): the user's choice.
