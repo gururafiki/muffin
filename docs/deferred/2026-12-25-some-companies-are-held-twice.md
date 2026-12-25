@@ -1,8 +1,25 @@
 # Thirty-one companies are held twice, and a dozen share-buyback lines are held as companies
 
-Created 2026-12-25 · Found while checking that no ticker names two companies · Status: OPEN, a decision
+Created 2026-12-25 · Found while checking that no ticker names two companies · Status: **DECIDED
+by the user the same day; built, the first merge waits for the user to see what moves**
 
-## Why it is deferred
+## Decided and built, 2026-12-25
+
+- **The thirteen buyback lines are gone** (muffin-deployment#637), and `market.second_line` keeps the 26 the
+  directory lists out of the weekly wave and of the app's search. Three more are held and were not in the
+  thirteen: Holcim's `HOLNE`, Valiant's `VATNE`, and Calida's `CALNE`, whose own line is not held.
+- **Merge each pair, and a new pair of one share class by itself.** The functions are live and uncalled
+  (muffin-deployment#638); the daily asset waits in muffin-ingest#303.
+  - All 31 were run on production and undone: 14 seconds, no company served twice, no pair left.
+  - The survivor is the record whose symbol is the company's line. A Korean company's `.KS` copy has as many
+    bars as its real `.KQ` line, so length alone would choose wrongly.
+  - What does not move: 29,318 daily prices of other lines (Taseko in New York, Johnson Matthey over the
+    counter), counted in `market.security_merge.other_line`. Their raw files stay on disk.
+- **Found on the way:** 4,006 companies added from the directory had their local ticker stored as a US ticker,
+  and three took a namesake's SEC number by it (abrdn Property as Agora, Arbuthnot as ARB IOT, Alternative
+  Income REIT as reAlpha). Fixed in #637. Nothing had been collected under those numbers.
+
+## Why it was deferred
 
 Merging two records deletes one, which needs the user's yes. For 25 of the pairs the identity question is
 already settled: the user decided on 2026-09-26 that a company is its OpenFIGI share class, and both records

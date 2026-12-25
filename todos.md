@@ -5032,18 +5032,19 @@ regulator holding a filer, and what was read
       market cap (`security_price_span`, `security_market_cap_usd`), and the H-shares carry their
       A-share's segments (CNINFO's Hong Kong list links them by `.HK` symbol).
       [note](docs/deferred/2026-10-05-what-the-dead-symbol-repair-cannot-reach.md)
-- [ ] **31 companies are held twice, and thirteen share-buyback lines are held as companies** (2026-12-25):
-      a decision; every promoted company that enters a tracked fund adds one. [note](docs/deferred/2026-12-25-some-companies-are-held-twice.md)
-- [ ] **ASX's and HKEX's terms restrict automated use** (2026-12-25): the user's decision for both. Hong
-      Kong's downloads are paused. [note](docs/deferred/2026-12-25-two-exchanges-sites-restrict-automated-use.md)
+- [ ] **31 companies are held twice** (2026-12-25): decided (merge, and new pairs by themselves), built and
+      live but uncalled (muffin-deployment#638); muffin-ingest#303 waits for the user to see what moves. The
+      thirteen buyback lines are gone (#637). [note](docs/deferred/2026-12-25-some-companies-are-held-twice.md)
+- [ ] **Read the terms of CNINFO, NSE India and Yahoo** (2026-12-25): their pages did not open. Decided for the
+      two that were read: Hong Kong goes on, Australia is left. [note](docs/deferred/2026-12-25-two-exchanges-sites-restrict-automated-use.md)
 - [ ] **Insurers' premiums by segment, as a split of their own**: reader, database and app live 2026-12-25
       11:50 (muffin-ingest#301, muffin-deployment#634, muffin-ui#157). About 6,000 filings of 121 insurers
       are being read again (backfill `dhiivzqh`, 116 runs). When it ends, read Progressive,
       Travelers, Arch and Chubb in `security_segment_premiums` and on their pages; expected about
       60 companies. [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
-- [ ] **Australia is the next source** (decided 2026-12-25): 111 large companies, $1.36 T, from the ASX.
-      **Held 2026-12-25**: the ASX allows private use only, which the recommendation did not say.
-      [note](docs/deferred/2026-11-26-english-annual-report-pdfs-are-the-last-segment-source.md)
+- [ ] **The next market** (2026-12-25): Australia is left out by the user. Brazil's regulator is the one source found
+      with an open licence; all eleven reports opened state their segments.
+      [note](docs/deferred/2026-12-25-which-market-comes-next.md)
 - [ ] Then, still in 6c: the 1,074 large equities with no regulator lane ($15.24 T: CH, DE, SA, AU,
       CA, HK, BR, IL, SG…). Measure candidate sources per country and bring options (decided
       2026-12-20). [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)

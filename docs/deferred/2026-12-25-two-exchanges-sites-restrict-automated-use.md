@@ -1,7 +1,15 @@
 # Two exchanges' sites restrict automated use, and one of them is a source we already read
 
-Created 2026-12-25 · Found when planning Australia · Status: **OPEN, the user's decision**. Hong Kong's
-downloads are paused; nothing is deleted
+Created 2026-12-25 · Found when planning Australia · Status: **DECIDED by the user, 2026-12-25; the terms of
+CNINFO, NSE India and Yahoo are still unread**
+
+## Decided, 2026-12-25
+
+- **Hong Kong: go on.** The user judges the use acceptable and takes responsibility for HKEX's terms.
+  `hkex_report_list_daily` and `hkex_reports_due` have been running again since ~13:20 UTC, and `hkex` is an
+  enabled source (muffin-deployment#637).
+- **Australia: leave it.** No request goes to ASX. The next market is chosen from sites whose terms were
+  read first ([the next market](2026-12-25-which-market-comes-next.md)).
 
 ## Why it is deferred
 
@@ -42,7 +50,7 @@ asks HKEXnews nothing, so only the automatic waves are affected.
 - EDINET and DART are official APIs with a key issued to us, SEC EDGAR is public, and filings.xbrl.org is an
   open index.
 
-## Options, for each of the two
+## The options that were put to the user
 
 1. **Ask for permission** in writing (info@asx.com.au, info@hkex.com.hk), and wait.
 2. **Go on**, if the user judges the use to be private and personal and accepts the terms themselves. HKEX's
