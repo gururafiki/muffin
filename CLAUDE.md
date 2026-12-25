@@ -7703,7 +7703,7 @@ and `docs/deferred/2026-09-16-sql-pool-run-granularity-blocks-every-lane.md`.
 
 ### Tickers, slots, premiums, and a site whose terms nobody had read (2026-12-25)
 
-muffin-ingest#300 to #302, muffin-deployment#632 to #635, muffin-ui#156 to #158. Notes:
+muffin-ingest#300 to #302, muffin-deployment#632 to #636, muffin-ui#156 to #158. Notes:
 `docs/deferred/2026-12-25-two-exchanges-sites-restrict-automated-use.md`, `2026-12-25-some-companies-are-held-twice.md`.
 
 - **READ A SITE'S TERMS BEFORE MEASURING IT, AND PUT THEM IN THE OPTION.** I recommended Australia as "no key, back
@@ -7723,6 +7723,12 @@ muffin-ingest#300 to #302, muffin-deployment#632 to #635, muffin-ui#156 to #158.
   queue, not what has started. The toy I had driven had one run of each kind, so it could not show
   this. Two background runs at a time is the cap, on a tag of our own (`muffin/background`): Dagster's
   `.dagster/pool/*` tags are stored, and invisible to `tag_concurrency_limits`.
+- **AND A JOB WITH ONE STEP IS STARVED BY JOBS WITH TWO.** Held per step, a pool is checked only for a run's FIRST
+  step. SEC runs started on the free `sec` pool and then lined up for `sql`; runs whose only step needs
+  `sql` were held back while anyone was in that line. 7 of 64 at priority 1 got through in 30 minutes,
+  and the half-hourly metrics waited 40. `op_granularity_run_buffer: 3` lets them start and wait inside.
+  The second toy missed it too, until the late jobs arrived AFTER the line had formed. **After changing
+  how a queue works, watch every kind of job in it for an hour, not only the kind the change was for.**
 - **A LIMIT COUNTED FROM THE RUN'S START INCLUDES ITS WAITING** once slots are held per step. A limit is the work
   plus an allowance, and a step must not spend that allowance holding its slot (`lib/runtime.py`).
 - **A LOCAL TICKER CAN BE A FAMOUS ONE ELSEWHERE.** Boeing's page served BAE Systems (`BA` in London), Caterpillar's
@@ -7737,7 +7743,7 @@ muffin-ingest#300 to #302, muffin-deployment#632 to #635, muffin-ui#156 to #158.
   company's own country's venues, and China's are Shanghai and Shenzhen.
 - **A VENUE LISTS ITS OWN COPIES OF FOREIGN COMPANIES.** London's `0QLD`, Milan's `1FRE`, SIX under the original
   ticker. A rule that takes "a line in London" needs to know which lines are London's.
-- **ASK THE PROVIDER ABOUT EVERY SYMBOL A RULE WOULD ADOPT, BEFORE IT ADOPTS ONE.** 446 chart requests took twelve
+- **ASK THE PROVIDER ABOUT EVERY SYMBOL A RULE WOULD ADOPT, BEFORE IT ADOPTS ONE.** 463 chart requests took thirteen
   minutes and found two Budapest lines Yahoo had renamed: one would have served a July 2024 close as today's.
 - **MEASURE THE WHOLE POPULATION A RULE COULD SERVE, NOT THE CASES THAT ASKED FOR IT.** Premiums were wanted for eight
   insurers with no split. Reading all 121 showed Travelers and AIG need them too, although they have a

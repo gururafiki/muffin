@@ -10,6 +10,11 @@ runs of higher priority were queued. A run keeps its run slot while its next ste
 runs carry `muffin/background`, and two of them may be in flight, of four (muffin-ingest#302,
 muffin-deployment#635), driven on a toy instance with and without the limit.
 
+**And the second hour.** A run whose first step needs `sql` was held back while SEC runs, which start on
+their own pool, kept the line for `sql` full: 7 of 64 symbology runs at the highest priority got through in
+30 minutes, and `derived_security_metrics` waited from 12:04. `op_granularity_run_buffer: 3`
+(muffin-deployment#636) lets a run start and wait inside itself, so priority decides again.
+
 Closed the first time on 2026-09-26: the heartbeat fix was verified 2026-09-19 (waits 111 s -> 3-7 s).
 The lanes' fix, `dagster/priority: 1` (muffin-ingest#78), was verified on the 2026-09-26 night: FX waited
 **29 s** and indices **70 s** behind the price runs, against 6,185 s and 6,069 s on 09-23 and 09-24.

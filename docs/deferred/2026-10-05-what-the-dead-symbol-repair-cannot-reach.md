@@ -19,9 +19,9 @@ Built in muffin-ingest#302 and muffin-deployment#635: after the home venues, the
 are never taken. `yahoo_chart.listing` now spells tickers as Yahoo does (`HPS/A` is `HPS-A.TO`), which is
 option 2's first half.
 
-**Checked before shipping:** every pick was asked of Yahoo's chart (446 lines). All answer except the 16
-Thai foreign boards (accepted), two rights lines, and two Budapest lines Yahoo renamed in 2024, which are
-pinned by hand.
+**Checked before the roll:** every symbol the rule adopts was asked of Yahoo's chart (463 lines with the
+alternatives). All answer except the 16 Thai foreign boards (accepted), two rights lines, Evraz and
+Luxfer (neither trades any more), and two Budapest lines Yahoo renamed in 2024, which are pinned by hand.
 
 **Left:** Zurich is not on the list, because SIX copies foreign lines under their own tickers and
 OpenFIGI's answer for Teva names only the Swiss copy (Cosmo Pharmaceuticals, $1.0bn, stays over the
