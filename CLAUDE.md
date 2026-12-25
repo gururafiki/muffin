@@ -7688,7 +7688,7 @@ and `docs/deferred/2026-09-16-sql-pool-run-granularity-blocks-every-lane.md`.
   were the cache: the second of two queries over one index took 0.7 s because the first had just read it
   (17 s cold), and a probe per security was no faster than the read it replaced once both were warm.
   `explain (analyze, buffers)` settles it: compare pages read, not milliseconds. The two that held read
-  8 and 48 times fewer.
+  12 and 14 times fewer.
 - **A LOOKUP PER SERVED ROW IS THE FIRST THING TO SEEK IN A SLOW WHOLE-VIEW READ, a sixth time.** Three
   LATERALs over 72,355 rows were 115 s of 150. Folding them into the pivot (`array_agg … filter`) kept
   every row and column, and the single-company read got faster too.
