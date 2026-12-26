@@ -117,3 +117,17 @@ An answer that is not a ZIP is asked again up to three times and is never record
 
 - `memberLabel` passes `cvm:` names through; the section names CVM and the licence.
 - `providers.json` gains `cvm`; the segment guard gains the regulator.
+
+## 9. As built (2026-12-26)
+
+- **Shipped:** muffin-ingest#305 (the lane) and #307 (its schedules on), muffin-deployment#641 (rules and
+  control rows) and #642 (the source enabled), muffin-ui#159 (the section names CVM and the licence).
+- **The register** maps 110 securities to 106 companies. 16 more are read from another regulator, and 17
+  are not in the register under a code we hold.
+- **The lists** of 2010 to 2026 name 1,514 annual reports of those companies, 75 to 111 a year.
+- **The first five** (WEG, Natura, Lojas Renner, Banco do Brasil, Localiza): 5 of 5 reports read, 165 rows,
+  130 placed, 0 failed, and every split equals the total the company filed. The run took 335 seconds.
+- **The history** is read by `cvm_reports_due`, four runs of five companies at a time behind everything
+  else. A report takes CVM 40 to 110 seconds to serve, so 1,514 of them are one to two days of requests.
+- **What the shared reader learned for it** (and Hong Kong gained): a line printed over its parts is one line,
+  a year printed once in the header belongs to the rows under it, and expenses by nature are no revenue.

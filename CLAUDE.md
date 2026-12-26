@@ -7790,6 +7790,35 @@ muffin-deployment#639 to #641; muffin-ui#159. Spec: `docs/specs/2026-12-25-brazi
   branches survived because they were pushed. Commit and push as you go, and keep a harness in the skill.
 - **A REBASE ACROSS A DELIBERATE REMOVAL REMOVES IT AGAIN.** The rule I had taken out of one branch vanished from
   the branch that needed it, with no conflict. The tests caught it. Run them before starting a long comparison.
+- **"IT ADDS UP EXACTLY" IS NO PROOF WHEN OUR OWN SUMS MAY STAND IN FOR A LINE.** Teva states its FY2025
+  revenue in four lines. Three of its medicines, summed over some of its segments, came to 678 m, which is
+  also its licences, so the split served was products, distribution, other and three medicines. Among dozens
+  of sums one always fits.
+- **AND THE FIRST RULE FOR IT WAS RIGHT FOR TEVA AND WRONG FOR TEN OTHERS.** "Some of our sums are left out" took
+  H&R Block from ten lines to two, and Trinity, Newpark and Walmart likewise. What separates them is the row:
+  Teva's generics stand in the same row as the medicines and are more than the licences, so those are no part
+  of them. The way to find out: re-read the filings the rule CHANGED with the version before it, and read each.
+- **READ A TABLE'S TOTAL ROWS OFF THE TABLE, NOT OFF THE REVENUE.** The first rule looked for rows that came to
+  the revenue, and broke on companies whose segments do not (National Fuel Gas, after hedges). The rows that
+  add up others, line by line, say so themselves, and need several more digits of agreement than lines to
+  rule out chance.
+- **A FILING CAN BE SERVED AT TWICE ITS REVENUE FOR YEARS WITH NOTHING FAILING.** Coeur Mining and Hecla cross
+  their mines with metals and state the total as a row. Both read exactly double, and the reconcile check
+  counts over-coverage only as a share of thousands of splits.
+- **OF TWO KINDS A HEADING NAMES, THE LATER WORD WINS, SO A SKIP RULE MUST START WHERE ITS RIVAL DOES.**
+  `Expenses by nature` matched "expenses" and lost to the product rule's "by nature". A lookbehind puts both at
+  the same word.
+- **A TABLE'S OWN SECTION TITLES PUSH ITS HEADING OUT OF REACH.** Swire's costs were taken as a list of revenue
+  because five sub-headings stood between them and `Expenses by Nature`.
+- **EVERY CHANGE TO HOW A HEADER IS READ NEEDED THE WHOLE COMPARISON AGAIN: SIX ROUNDS.** Each round's fix was
+  right for its company and wrong for one no test held. What made it bearable: save the production side once
+  (`OLD=`), re-read only what differed first (`ONLY=`), then everything.
+- **CHECK THE LISTING BEFORE CALLING A REGRESSION.** Mine matched renamed lines by value, so two lines of zero
+  swapped names on paper and a dozen companies looked wrong that were not.
+- **A DASHBOARD THAT EXPLAINS ITSELF GOES STALE IN ITS EXPLANATION.** The coverage page said for two months that
+  business lines come "from SEC filings and nowhere else", and labelled eight other regulators' companies "no
+  segment source exists". Search the dashboards' TEXT when a source is added, not only their queries.
+- **TWO COMPARISONS AT ONCE FILLED THIS COMPUTER'S SWAP** (load 57). One here, the other on the node.
 
 ## Running an OpenSandbox server locally
 

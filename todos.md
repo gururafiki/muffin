@@ -5043,9 +5043,13 @@ regulator holding a filer, and what was read
       Travelers, Arch and Chubb in `security_segment_premiums` and on their pages; expected about
       60 companies. [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
 - [ ] **Brazil, from its regulator CVM** (the user's choice, 2026-12-25; its data is under an open licence):
-      database muffin-deployment#641 (merged 2026-12-26, not deployed), lane muffin-ingest#305, app
-      muffin-ui#159. Then a tiny subset live, the schedules, the backfill (1,629 reports, ~19 GB, ~22 h),
-      and `disclosure_source` enabled. [spec](docs/specs/2026-12-25-brazil-segments.md),
+      **live 2026-12-26 17:07 UTC** (muffin-ingest#305 and #307, muffin-deployment#641, muffin-ui#159).
+      First five companies read, every split equal to the filed total; 1,514 reports of 2010 to 2026
+      listed. `cvm_reports_due` reads the history by itself, one to two days.
+      - [ ] muffin-deployment#642 (the source counted in coverage, the coverage page's texts) deploys.
+      - [ ] check 2026-12-28: `every_cvm_report_was_read`, the counters of a few runs, the share of
+        reports with a split by year (scans before 2014 read into nothing), and one company's page.
+      [spec](docs/specs/2026-12-25-brazil-segments.md),
       [note](docs/deferred/2026-12-25-which-market-comes-next.md)
 - [ ] **Brazil's audited statements are in the files the segment lane fetches** (2026-12-26): three years a
       report, where we hold Yahoo's.
