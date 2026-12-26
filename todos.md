@@ -4904,9 +4904,8 @@ regulator holding a filer, and what was read
       none loses one; 72,485 segment figures in 3,142 reports placed. muffin-ingest#283 rolled 21:39,
       `edinet` 15 with muffin-deployment#621. `jzxvctji` had not started, so it re-reads at 15.
       [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
-- [ ] check 2026-12-26 — **`jzxvctji` (EDINET at 15) has drained**: no full report behind the version,
-      market-verify green, and Japan Post Bank (services), Musashino Bank and Fujifilm (business)
-      serve a split. [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
+- [x] check 2026-12-26 — **`jzxvctji` (EDINET at 15) has drained**: 0 of 30,703 reports behind the version;
+      Japan Post Bank, Musashino Bank and Fujifilm serve FY2026 splits that add up. [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
 - [x] **Chugai (E00932)** (2026-12-23): its two revenue columns a year are read as one, regions served
       FY2018-FY2025. muffin-ingest#285, rolled 22:58; `eejvqxxa` re-reads it.
       [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
@@ -5001,9 +5000,9 @@ regulator holding a filer, and what was read
 - **2026-12-24: filings.xbrl.org's front end is overloaded** (connects, then drops after 5 s, from the node
   and from here alike), so it is not a block on us. The version-12 re-read no longer needs it: `gnawmkbs`
   was cancelled and `pqtdmtsv` reads the stored reports only.
-- [ ] **Europe, a table's own total** (muffin-ingest#298): rolled 2026-12-25 03:03, `esef` 13 deployed 03:18,
-      the stage-2 re-read is backfill `irgsmnqf` (47 runs, priority -1). When it ends, read BBVA, Orange, Mapfre
-      and Airbus as served. Expected: 620 companies with a split, from 541, and none for Hikma.
+- [x] **Europe, a table's own total** (muffin-ingest#298): rolled 2026-12-25 03:03, `esef` 13 deployed 03:18,
+      re-read by `irgsmnqf`. Checked 2026-12-26: 615 companies serve a split (from 541), BBVA, Orange, Mapfre
+      and Airbus among them, and Hikma's wrong one is gone.
       [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
 - [x] **Two hourly database jobs walked towards their limits** (muffin-deployment#631): over the ten hours
       after it, the spine refresh takes 31 s at the median (was 155) and the universe sample 50 s
@@ -5037,7 +5036,8 @@ regulator holding a filer, and what was read
       buyback lines are gone (muffin-deployment#637). [note](docs/deferred/2026-12-25-some-companies-are-held-twice.md)
 - [ ] **Read the terms of CNINFO, NSE India and Yahoo** (2026-12-25): their pages did not open. Decided for the
       two that were read: Hong Kong goes on, Australia is left. [note](docs/deferred/2026-12-25-two-exchanges-sites-restrict-automated-use.md)
-- [ ] **Insurers' premiums by segment, as a split of their own**: reader, database and app live 2026-12-25
+- [x] **Insurers' premiums by segment, as a split of their own** (done 2026-12-26: the re-read ended, and 72
+      companies serve one, Progressive, Travelers, Arch and Chubb among them): reader, database and app live 2026-12-25
       11:50 (muffin-ingest#301, muffin-deployment#634, muffin-ui#157). About 6,000 filings of 121 insurers
       are being read again (backfill `dhiivzqh`, 116 runs). When it ends, read Progressive,
       Travelers, Arch and Chubb in `security_segment_premiums` and on their pages; expected about
