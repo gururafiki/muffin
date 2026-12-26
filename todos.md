@@ -5051,6 +5051,24 @@ regulator holding a filer, and what was read
         reports with a split by year (scans before 2014 read into nothing), and one company's page.
       [spec](docs/specs/2026-12-25-brazil-segments.md),
       [note](docs/deferred/2026-12-25-which-market-comes-next.md)
+- [x] **Every reader's comparison read, and all live** (2026-12-26, 22:14 to 23:49 UTC):
+  - [x] SEC and Korea, sums over a grid (muffin-ingest#306, muffin-deployment#645): 1,429 American filings that
+        did not add up now do; 4,426 re-queued, and 152 more for years a newer filing gave up (#646).
+  - [x] Europe's revenue notes (muffin-ingest#309, muffin-deployment#644, `esef` 14).
+  - [x] Hong Kong (muffin-ingest#308, muffin-deployment#648, `hkex` 5): 951 of 5,952 reports differ, 208 gain
+        a split. Its re-read started by itself at 23:41.
+  - [x] Brazil reads with the same rule (`cvm` 2).
+  - [x] A regulator counts while the company files with it (muffin-deployment#648).
+  - [x] New fund filings were not queued from 2026-12-16 (muffin-ingest#312); an alert for a sensor that only
+        fails (muffin-deployment#647).
+- [ ] **Taiwan's re-reads** (muffin-ingest#310, muffin-deployment#646): `aupalmwl` (13 financial holding
+      companies, fresh lists) and `ikcpepzh` (the whole grid, 2,409 reports due), both launched 23:50.
+      [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
+- [ ] check 2026-12-27 — the re-reads' counters, Cathay's and Fubon's pages, and `new_nport_filings` (a tick at
+      00:06 that succeeds). [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
+- [ ] **China's reports by year, unit and layout** (branch `china-s-reports-by-year`): the comparison over
+      ~8,000 stored reports runs on the node since 23:54; then the PR and the re-read.
+      [note](docs/deferred/2026-12-26-china-s-reports-by-year-unit-and-layout.md)
 - [ ] **Brazil's audited statements are in the files the segment lane fetches** (2026-12-26): three years a
       report, where we hold Yahoo's.
       [note](docs/deferred/2026-12-26-brazil-s-audited-statements-are-in-the-same-files.md)

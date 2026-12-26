@@ -7820,6 +7820,48 @@ muffin-deployment#639 to #641; muffin-ui#159. Spec: `docs/specs/2026-12-25-brazi
   segment source exists". Search the dashboards' TEXT when a source is added, not only their queries.
 - **TWO COMPARISONS AT ONCE FILLED THIS COMPUTER'S SWAP** (load 57). One here, the other on the node.
 
+### Four readers in one evening, and what only an outside figure can show (2026-12-26, night)
+
+muffin-ingest#306 (SEC, Korea), #308 (Hong Kong), #309 (Europe), #310 (Taiwan), #311, #312;
+muffin-deployment#642 to #648. China's reader follows (branch `china-s-reports-by-year`).
+
+- **A SPLIT THAT ADDS UP TO ITSELF PROVES NOTHING. HOLD IT AGAINST A FIGURE FROM OUTSIDE THE TABLE.**
+  - Sinopec's total row was taken for a line: the split came to exactly twice its revenue, and added up.
+  - 346 Chinese company-years, in 257 companies, were stored a thousand or ten thousand times off, most too
+    LARGE (figures in yuan under a line saying ten thousands). Each reconciled. Comparing every stored total
+    with the same company's median found them in one minute, after months of checks that could not.
+  - The report states its own revenue in yuan in its key figures, so it settles the unit even for years no
+    provider covers (`cn_pdf.stated_revenue`).
+- **A SEARCH FOR "REPORTS THAT READ INTO NOTHING" ALSO FINDS THOSE WHOSE ROWS A NEWER REPORT TOOK OVER.** A
+  report states last year too, and `security_segment` has no accession in its key. Run the current reader over
+  a sample of them before counting a gain. Here the gain was real: one layout, common for 2012 to 2014, that
+  the reader never knew (about 2,600 reports).
+- **A FILING THAT IS ITSELF DUE MUST NOT TURN AN OLDER ONE AWAY.** Rows are never taken from a newer filing. If
+  that filing is about to be read again and gives the year up, nobody writes it. A re-read needs both: the
+  older one no longer blocked (#311), and re-queued.
+- **ONE REFUSED REQUEST IN 74 DISCARDED THE OTHER 73 ANSWERS, FOR TEN DAYS.** The sensor for new fund filings
+  failed on 34 of 40 ticks. A failed tick launches no run, so no alert saw it. There is one now (a sensor or
+  schedule whose every evaluation failed for 60 hours). In a loop over subjects, catch per subject.
+- **A NEAR MIXTURE MUST NEVER REPLACE OR JOIN LINES THAT ADD UP.** Kingboard's list of kinds of income took its
+  segments' place because it held one line on when revenue is recognised. Such a list is read last, and only
+  for a split still missing: the company then keeps its segments and gains the list as products.
+- **EACH RULE WAS RIGHT FOR ITS COMPANY, AND ONLY THE COMPARISON OVER EVERYTHING SHOWED WHAT IT BROKE.** Six
+  rounds for Hong Kong. To check a late change cheaply, find in the SAVED results which reports hold the shape
+  it touches (2 of 5,000), instead of reading all of them again.
+- **A RULE THE TESTS CANNOT CATCH MAY DO NOTHING.** Removing one changed none of 239 reports, so it went.
+- **RUN THE WHOLE SCHEMA SUITE, NOT THE NEW TEST.** Two older tests failed in CI for a rule added: one re-runs
+  an old migration, one counts rows.
+- **A FIXTURE COPIED WITHOUT ITS NEIGHBOURS MAKES EVERY FAULT "CAUGHT".** The clean copy failed too. Read the
+  clean run first, a sixth time.
+- **PAGE NUMBERS AND DASHES CAN COUNT AS COLUMNS** (Taiwan): `智能產品` became `品`. And characters lose their
+  places when lines are joined, so join by place, not by text.
+- **A DEAD REGISTRATION COUNTED AS A SOURCE FOR EVER.** 25 companies were under the SEC on annual reports years
+  old. A regulator counts while the newest annual report is within three years.
+- **THE COVER IS NOT ALWAYS THIS YEAR'S.** A stale header or last year's mention misdated some 640 Chinese
+  reports. Hold the year against the day of publication.
+- **A DEPLOY CAN FAIL ON SOMEONE ELSE'S SITE**: a package index was down for an hour. Read which step failed
+  before looking for a cause in the change.
+
 ## Running an OpenSandbox server locally
 
 - **`docker run -d -p 8080:8080 -v /var/run/docker.sock:/var/run/docker.sock opensandbox/server:latest`.**
