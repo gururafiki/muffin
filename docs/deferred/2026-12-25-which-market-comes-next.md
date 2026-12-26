@@ -1,7 +1,8 @@
 # Which market comes next, after Australia was left out
 
 Created 2026-12-25 · Asked for by the user: another market, **with its site's terms read first** ·
-Status: OPEN, a decision
+Status: **DECIDED 2026-12-25: Brazil** (the user, knowing the licence and the size).
+Spec: [2026-12-25-brazil-segments.md](../specs/2026-12-25-brazil-segments.md)
 
 ## Why it is deferred
 
@@ -46,11 +47,12 @@ reports in bulk is not confirmed.
 
 ## What to do
 
-1. Decide the next market with the user.
-2. If Brazil: plan it as Hong Kong was planned (registry from the CVM code and CNPJ, reports by year, the
-   position reader with Portuguese vocabulary), and gate the reader over all large companies first.
+1. ~~Decide the next market with the user.~~ Brazil.
+2. ~~If Brazil: plan it as Hong Kong was planned (registry from the CVM code and CNPJ, reports by year, the
+   position reader with Portuguese vocabulary), and gate the reader over all large companies first.~~ The spec.
 3. Look at ESAP again in July 2027.
 
 ## Done when
 
-The user has chosen, and the choice has a spec in `docs/specs/`.
+The user has chosen, and the choice has a spec in `docs/specs/`. **Both true since 2026-12-25.** What stays
+open is step 3, which has its own line in `todos.md`.

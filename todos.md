@@ -5032,9 +5032,9 @@ regulator holding a filer, and what was read
       market cap (`security_price_span`, `security_market_cap_usd`), and the H-shares carry their
       A-share's segments (CNINFO's Hong Kong list links them by `.HK` symbol).
       [note](docs/deferred/2026-10-05-what-the-dead-symbol-repair-cannot-reach.md)
-- [ ] **31 companies are held twice** (2026-12-25): decided (merge, and new pairs by themselves), built and
-      live but uncalled (muffin-deployment#638); muffin-ingest#303 waits for the user to see what moves. The
-      thirteen buyback lines are gone (#637). [note](docs/deferred/2026-12-25-some-companies-are-held-twice.md)
+- [x] **31 companies were held twice** (2026-12-25): merged 2026-12-25 with the user's yes, and a daily job
+      merges new pairs of one share class (muffin-ingest#303, first run 2026-12-26: none left). The
+      buyback lines are gone (muffin-deployment#637). [note](docs/deferred/2026-12-25-some-companies-are-held-twice.md)
 - [ ] **Read the terms of CNINFO, NSE India and Yahoo** (2026-12-25): their pages did not open. Decided for the
       two that were read: Hong Kong goes on, Australia is left. [note](docs/deferred/2026-12-25-two-exchanges-sites-restrict-automated-use.md)
 - [ ] **Insurers' premiums by segment, as a split of their own**: reader, database and app live 2026-12-25
@@ -5042,8 +5042,16 @@ regulator holding a filer, and what was read
       are being read again (backfill `dhiivzqh`, 116 runs). When it ends, read Progressive,
       Travelers, Arch and Chubb in `security_segment_premiums` and on their pages; expected about
       60 companies. [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
-- [ ] **The next market** (2026-12-25): Australia is left out by the user. Brazil's regulator is the one source found
-      with an open licence; all eleven reports opened state their segments.
+- [ ] **Brazil, from its regulator CVM** (the user's choice, 2026-12-25; its data is under an open licence):
+      database muffin-deployment#641 (merged 2026-12-26, not deployed), lane muffin-ingest#305, app
+      muffin-ui#159. Then a tiny subset live, the schedules, the backfill (1,629 reports, ~19 GB, ~22 h),
+      and `disclosure_source` enabled. [spec](docs/specs/2026-12-25-brazil-segments.md),
+      [note](docs/deferred/2026-12-25-which-market-comes-next.md)
+- [ ] **Brazil's audited statements are in the files the segment lane fetches** (2026-12-26): three years a
+      report, where we hold Yahoo's.
+      [note](docs/deferred/2026-12-26-brazil-s-audited-statements-are-in-the-same-files.md)
+- [ ] check 2027-07-12 — **the EU's single access point (ESAP)** opens to the public on 2027-07-10: see whether it
+      gives German annual reports in bulk (100 large companies, $2.34tn, hold no split).
       [note](docs/deferred/2026-12-25-which-market-comes-next.md)
 - [ ] Then, still in 6c: the 1,074 large equities with no regulator lane ($15.24 T: CH, DE, SA, AU,
       CA, HK, BR, IL, SG…). Measure candidate sources per country and bring options (decided

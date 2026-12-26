@@ -7754,6 +7754,43 @@ muffin-ingest#300 to #302, muffin-deployment#632 to #636, muffin-ui#156 to #158.
   market cap before checking what the page serves.
 - **zsh's `echo` ate `\t` in a psql script a third time.** Build psql files in Python.
 
+### Brazil's regulator, sums counted twice, and figures a year early (2026-12-26)
+
+muffin-ingest#305 (Brazil), branches `sums-across-regions` and `lines-over-their-parts`;
+muffin-deployment#639 to #641; muffin-ui#159. Spec: `docs/specs/2026-12-25-brazil-segments.md`.
+
+- **THE FILING CAN STATE THE TOTAL FOR YOU.** Brazil's annual report carries its audited accounts as XML
+  beside the notes' PDF, so the split is held to a figure nobody had to find in a page. Hong Kong's reader has
+  to find it, and most of its misses came from there. Look for the machine-readable half first.
+- **ONE REGULATOR CAN PACK ONE FORM TWO WAYS.** Reports before about 2018 are a ZIP inside the ZIP with other
+  file names, and their amounts carry ten decimals. A reader written on this year's reports read none of
+  them. Open the oldest document before writing the parser.
+- **A SUM OF A GRID MUST ADD UP BY ITSELF, AND TWO GRIDS ARE NEVER ADDED.** Where a filer tags sales by region
+  within each segment, the reader sums each region across the segments. The filer often tags the same sales
+  again by product, or states a subtotal as a row, and both went into one sum: Gentex's US sales were served
+  as 1,421 m for 733 m, and National Fuel Gas, ADM and Suzano likewise. Found only by comparing Suzano's
+  Brazilian filing with its American one. **A second regulator's copy of the same company is the best test
+  there is.**
+- **A VALUE IS NOT AN ADDRESS.** Looking a line's parts up by the line's value gave 2007 the parts of 2008,
+  because both years came to 890. Find a cell again by its row, its year and its figure; use the value only to
+  check. The comparison over real reports showed it, not the tests.
+- **A LINE PRINTED OVER ITS PARTS IS ONE LINE.** Wharf lists `Logistics` over `Terminals` and `Others`. Read as
+  one list, no choice of lines came to the revenue except by chance, and that chance was served.
+- **A YEAR PRINTED ONCE, IN THE HEADER, BELONGS TO THE ROWS UNDER IT.** Only the second year was a row, so 16 of
+  Wharf's reports were stored a year early, every figure right.
+- **208 REFERENCE REPORTS PASSED WHAT 4,300 DID NOT**, again: an equity statement read as a split (MTR 2010) and
+  titles taken for part of a name (`Investments Australia`, already in production).
+- **A LOCAL TICKER STORED AS A US ONE TAKES A NAMESAKE'S SEC NUMBER.** 4,006 promoted companies had their local
+  symbol under the kind that means "US ticker", and three took a stranger's SEC number by it. Nothing had been
+  collected yet.
+- **TIME THE EXACT TEXT OF A QUERY.** A rewrite of the two-regulators check was fast when I ran its core and
+  slow as shipped, because the outer `order by` changed the plan. It had been pushed before being timed.
+- **A TEMPORARY FOLDER DIES WITH A RESTART.** This computer restarted overnight, most likely out of memory with
+  two comparisons running, and took the harnesses, the vocabulary files and the sample of 101 reports. The
+  branches survived because they were pushed. Commit and push as you go, and keep a harness in the skill.
+- **A REBASE ACROSS A DELIBERATE REMOVAL REMOVES IT AGAIN.** The rule I had taken out of one branch vanished from
+  the branch that needed it, with no conflict. The tests caught it. Run them before starting a long comparison.
+
 ## Running an OpenSandbox server locally
 
 - **`docker run -d -p 8080:8080 -v /var/run/docker.sock:/var/run/docker.sock opensandbox/server:latest`.**

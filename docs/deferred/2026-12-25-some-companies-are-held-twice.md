@@ -1,15 +1,22 @@
 # Thirty-one companies are held twice, and a dozen share-buyback lines are held as companies
 
-Created 2026-12-25 · Found while checking that no ticker names two companies · Status: **DECIDED
-by the user the same day; built, the first merge waits for the user to see what moves**
+Created 2026-12-25 · Found while checking that no ticker names two companies · Status: **DONE
+2026-12-26**: all 31 merged with the user's yes, and a daily job merges any new pair of one share class
+
+## Closed, 2026-12-26
+
+- **All 31 pairs are merged** (the user: "Merge all 31"), and `merge_duplicate_companies` ran for the first
+  time on its schedule on 2026-12-26. It found no pair left.
+- Calida's buyback line was removed and Calida's own line added (the user's decision).
+- No symbol names two companies any more, and no buyback line is held as a company.
 
 ## Decided and built, 2026-12-25
 
 - **The thirteen buyback lines are gone** (muffin-deployment#637), and `market.second_line` keeps the 26 the
   directory lists out of the weekly wave and of the app's search. Three more are held and were not in the
   thirteen: Holcim's `HOLNE`, Valiant's `VATNE`, and Calida's `CALNE`, whose own line is not held.
-- **Merge each pair, and a new pair of one share class by itself.** The functions are live and uncalled
-  (muffin-deployment#638); the daily asset waits in muffin-ingest#303.
+- **Merge each pair, and a new pair of one share class by itself.** The functions went live
+  (muffin-deployment#638); the daily asset is muffin-ingest#303.
   - All 31 were run on production and undone: 14 seconds, no company served twice, no pair left.
   - The survivor is the record whose symbol is the company's line. A Korean company's `.KS` copy has as many
     bars as its real `.KQ` line, so length alone would choose wrongly.
