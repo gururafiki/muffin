@@ -5076,6 +5076,8 @@ regulator holding a filer, and what was read
 - [x] **A split of the segments' own total** (muffin-ingest#315, muffin-deployment#649): Nu Holdings, JBS,
       Birkenstock and Weyco, 18 filings.
 - [x] The hourly heartbeat goes before every other run (muffin-ingest#313).
+- [ ] **The data disk grows 380 -> 480 GB** (the user, 2026-12-27; muffin-deployment#650, about $4.25 a month): merged,
+      deploys after the night's backup.
 - [ ] check 2026-12-29 — **China after its re-read**: reports still behind version 28 (a second pass over the grid if
       any), the 346 company-years a thousand times off, the pages of China Coal, SF Holding and Yili, and the 52
       newly matched companies' first reports.
@@ -5978,11 +5980,11 @@ Decisions (the user, 2026-11-26):
     - [x] 2026-12-20: closed. No `permission denied` in 493 runs after the deploy, and the first
           scheduled `segment_read_checks` raised no ERROR. [Note](docs/deferred/2026-12-13-segment-control-rows-and-checks-are-not-guarded.md).
 
-### Phases 7-8 — derived and serving, then retirement — not started
+### Phases 7-8 — derived and serving, then retirement — PLANNED 2026-12-27
 
-Derived and serving (with Wikidata, the segment spine refresh and the classification), then
-retirement of the edge function. **Each gets its own planning session**, per the phased-work
-convention.
+Chosen by the user on 2026-12-27 as what comes after the business lines, and planned as one: four small jobs are
+left on the edge function. [Spec](docs/specs/2026-12-27-finishing-the-ingestion-move.md), eight steps.
+- [ ] The user's four decisions (the spec's table).
 
 
 ## Other P2
