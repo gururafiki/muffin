@@ -6017,6 +6017,7 @@ left on the edge function. [Spec](docs/specs/2026-12-27-finishing-the-ingestion-
       one more read of every filer follows the roll
 - [x] A revenue for 1,478 companies and a total debt for about 2,700 more, from lines Yahoo states and nothing read
       (muffin-deployment#665 and #666, 2026-12-27)
+- [x] What share of companies holds each yearly line, sampled daily, with a panel and an alert (muffin-deployment#667)
 - [ ] The accounts of 6,139 companies in Japan, Korea and India from the reports on our disk: for the user to decide
       ([note](docs/deferred/2026-12-27-asia-s-accounts-are-in-the-reports-we-hold.md))
 - [ ] check 2026-12-28 — **the SEC re-read** (`yunvvsjf`, the full one on #330's reader, launched 2026-12-27 19:23) ended, its figures compared with the snapshot of 12-27 13:38,

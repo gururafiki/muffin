@@ -192,7 +192,8 @@ The old table stays as `listing_legacy` until step 7.
 - **Two more companies were held twice** after a change of ISIN: Storage King and Public Property Invest
   (muffin-deployment#664).
 - **1,478 companies had no revenue** (muffin-deployment#665), 1,436 of them small ones in Japan and Korea. Found by asking
-  what share of companies holds each yearly line: 97% a net income, 94% a gross profit, 70% a revenue. Yahoo leaves its
+  what share of companies holds each yearly line: outside the SEC all have a net income, 93% a gross profit, 88% a
+  revenue. Yahoo leaves its
   total out for them and states the parts, which come to the total in 51,734 of the 51,782 statements that state both.
 - **About 2,700 companies had no total debt** (muffin-deployment#666): it is worked out from the long-term line, which
   Yahoo leaves out where there is none. Where leases and short-term debt account for all of it, the long-term part is

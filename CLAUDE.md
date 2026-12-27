@@ -7914,9 +7914,12 @@ muffin-ingest#317 to #329, muffin-deployment#651 to #663, muffin-ui#160 to #163.
 - **A NAME THAT IS RIGHT FOR FOUR COMPANIES IN FIVE IS RIGHT FOR 98% ONCE EACH COMPANY'S OTHER YEARS ARE ASKED.** The same
   answer then holds for the years nobody else covers. The rule that applied one answer to everyone (depreciation without
   its amortisation, right two times in three) was dropped instead.
-- **ASK WHAT SHARE OF COMPANIES HOLDS EACH LINE, ONCE A WEEK.** 97% of companies outside the SEC had a net income, 94% a
-  gross profit and 70% a revenue. That one table found 1,478 companies with no revenue and 2,700 with no total debt.
-  Every check until then compared the figures we hold, and none looked at the ones we don't.
+- **ASK WHAT SHARE OF COMPANIES HOLDS EACH LINE.** Outside the SEC all had a net income, 93% a gross profit and 88% a
+  revenue. That one table found 1,478 companies with no revenue and 2,700 with no total debt. Every check until then
+  compared the figures we hold, and none looked at the ones we don't. It is sampled daily now
+  (`market.sample_line_shares`, the coverage dashboard, the alert `muffin-line-share-fell`).
+- **`security.is_tradeable` SAYS HOW A COMPANY WAS ADDED, NOT WHETHER IT TRADES.** Toyota has it off. Filtering on it
+  counted half the companies, and made that revenue share read 70%.
 - **A PROVIDER LEAVES A TOTAL OUT AND STATES ITS PARTS, OR LEAVES A LINE OUT BECAUSE IT IS ZERO.** Its other lines say
   which. Measure the rule on the companies that state everything, and use only the part that holds: debt fully
   accounted for means no long-term debt; a remainder is long-term debt only 83% of the time, so it is not read.
