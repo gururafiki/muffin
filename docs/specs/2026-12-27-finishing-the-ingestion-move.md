@@ -2,7 +2,7 @@
 
 Planned 2026-12-27, after the user chose it as the next step. It covers the last two rows of
 [the rework design](../superpowers/specs/2026-09-09-ingestion-rework-design.md) § 8: *Derived + serving* and
-*Retirement*. Status: **waiting for the decisions below**.
+*Retirement*. Status: **decided and being built**.
 
 ## Why now, and what it gives
 
@@ -40,7 +40,9 @@ exists. Ending it gives:
 
 ## Decisions
 
-| # | Question | Options | Recommended |
+The user took the recommended option of each on 2026-12-27.
+
+| # | Question | Options | Decided |
 |---|---|---|---|
 | 1 | The refresh button on a stock page | a. remove it; b. keep it, as a request row in the database that Dagster picks up within a minute | a |
 | 2 | The business-lines table | a. update changed companies, check the whole nightly; b. rebuild it whole every hour, in Dagster | a |

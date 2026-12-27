@@ -5984,7 +5984,17 @@ Decisions (the user, 2026-11-26):
 
 Chosen by the user on 2026-12-27 as what comes after the business lines, and planned as one: four small jobs are
 left on the edge function. [Spec](docs/specs/2026-12-27-finishing-the-ingestion-move.md), eight steps.
-- [ ] The user's four decisions (the spec's table).
+- [x] The user's four decisions, 2026-12-27: the refresh button goes; the business-lines table is updated for changed
+      companies and checked whole nightly; Wikidata moves to Dagster and is asked again each quarter; old data is
+      dropped 30 days after a list of what no new lane reproduces.
+- [ ] Step 1 — Wikidata's industry labels on Dagster
+- [ ] Step 2 — the business-lines table by changed company, and the screener table, on Dagster
+- [ ] Step 3 — the refresh button leaves the stock page
+- [ ] Step 4 — alerts and panels on Dagster's freshness
+- [ ] Step 5 — the edge function, its scheduler and `openbb-api` are retired
+- [ ] Step 6 — `market.listing` as the derived view (the list of 50 goes to the user first)
+- [ ] Step 7 — the list of what no new lane reproduces, to the user; the drops 30 days after
+- [ ] Step 8 — docs and skills describe one system
 
 
 ## Other P2
