@@ -162,3 +162,7 @@ The old table stays as `listing_legacy` until step 7.
   Yahoo's. About 150 filers' cost of revenue, stated without depreciation, was not read.
 - **Price-to-earnings and price-to-book charts of foreign companies began in 2026** (muffin-deployment#663,
   muffin-ui#162). The yearly figure now counts until the first trailing one: SAP 13 weekly points, now 573.
+- **A "whole" that states less than another of the filer's own lines is no whole** (muffin-ingest#326). 106 companies'
+  figures change; it is read last instead of first.
+- **Earnings per share were shown without cents** in the financial statements (muffin-ui#163): UnitedHealth's 13.23
+  read "$13". Found by opening four pages on live data.
