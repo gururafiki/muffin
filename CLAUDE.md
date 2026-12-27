@@ -28,7 +28,7 @@ docs before working inside a submodule** — do not re-derive that detail here.
 | `agent-chat-ui-docker` | Legacy chat UI (Next.js, same-origin `/api` proxy), arm64 build — served at `muffin-chat.*` | `ghcr.io/gururafiki/agent-chat-ui-docker` | [agent-chat-ui-docker/README.md](agent-chat-ui-docker/README.md) |
 | `nuq-postgres-docker` | arm64 rebuild of Firecrawl's `nuq-postgres` queue DB | `ghcr.io/gururafiki/nuq-postgres-docker` | [nuq-postgres-docker/README.md](nuq-postgres-docker/README.md) |
 | `langchain-opensandbox` | OpenSandbox backend for LangChain deep agents (MIT) — extracted from `muffin-agent` 2026-08-08 and shared with the community. **A library, not a service**: no image, no deployment, nothing in the Swarm stack. `muffin-agent` depends on it. | — (PyPI) | [langchain-opensandbox/README.md](langchain-opensandbox/README.md) |
-| `muffin-ingest` | The ingestion library + Dagster assets replacing the `market-refresh` edge function — providers, the `ingest` task ledger client, parsers, facets. **AGPL-3.0**, not GPLv3, because `openbb-core` is AGPL and is imported in-process rather than called over HTTP. One image runs all three Swarm services (code location, daemon, webserver). Added 2026-09-09; see the rework design below. | `ghcr.io/gururafiki/muffin-ingest` | [muffin-ingest/README.md](muffin-ingest/README.md) |
+| `muffin-ingest` | Everything that collects and refreshes market data: the ingestion library and the Dagster project over it (providers, parsers, facets, assets). **AGPL-3.0**, not GPLv3, because `openbb-core` is AGPL and is imported in-process rather than called over HTTP. One image runs all three Swarm services (code location, daemon, webserver). Added 2026-09-09. | `ghcr.io/gururafiki/muffin-ingest` | [muffin-ingest/README.md](muffin-ingest/README.md) |
 
 **The detailed agent architecture (MuffinAgentBuilder, middleware stack, the persona/criteria/research/
 trading-decision graphs, memory routes, testing rules) lives in [muffin-agent/CLAUDE.md](muffin-agent/CLAUDE.md).**
@@ -43,122 +43,68 @@ This umbrella file only covers the cross-submodule picture.
 - **Request path:** Cloudflare (DNS + Access) → Traefik → a UI that proxies `/api` → `langgraph-api`
   (the `muffin-agent` image). Two UIs are exposed: the Expo app (`muffin.*`, `muffin-ui`) and the
   legacy chat UI (`muffin-chat.*`, `agent-chat-ui`); plus the LangGraph API (`muffin-api.*`).
-- **Private overlay (~14 services total, none externally exposed):** `openbb-mcp`, `openbb-api`, Firecrawl
+- **Private overlay (none externally exposed):** `openbb-mcp` (the agent's market tools), Firecrawl
   (api/mcp/playwright/redis/rabbitmq + `firecrawl-postgres` = `nuq-postgres`), `searxng`, `opensandbox`,
-  `langgraph-redis`. See `muffin-deployment/stack/docker-compose.yaml` for the
+  `langgraph-redis`, `http-cache`, and `muffin-ingest` with Dagster's daemon and web server. See `muffin-deployment/stack/docker-compose.yaml` for the
   full stack + per-service memory budget.
 - **`langgraph-postgres` is no longer rendered post-cutover.** It is wrapped in
   `{% if not use_supabase_db %}` (the stack template's only Jinja control block); with
   `USE_SUPABASE_DB=true` it simply isn't in the stack, freeing 1 GB. Its `langgraph-data` volume is
   still declared on purpose, so flipping the flag back is a real rollback.
 
-## The market-data path (UI ← Supabase ← OpenBB)
-
-Added 2026-08-09. muffin-ui's Globe/Markets numbers were authored constants in the JS bundle;
-sector performance is now real. The chain, and why each hop exists:
+## The market-data path (providers → Dagster → Postgres → the app)
 
 ```
-muffin-ui  ──supabase.schema('market').select()──►  PostgREST (supabase-rest)  ──►  market.performance
-           ──supabase.functions.invoke()────────►  edge fn market-refresh  ──fetch──►  openbb-api:6900
+providers ──http-cache──► muffin-ingest (Dagster) ──► raw Parquet: the provider's answer, kept whole
+                                                 └──► market.* tables ──► views ──► PostgREST ──► muffin-ui
 ```
 
-- **Reads have no API server in the path.** `market.*` is a Postgres schema exposed through PostgREST
-  — the same component `user_backups` already used. Adding an endpoint is adding a table, not code.
-  **PostgREST *is* `supabase-rest`**; it is not a separate thing to install.
-- **`openbb-api` is a second service from the `openbb-mcp-docker` image**, not a new repo:
-  `openbb-core` hard-depends on fastapi/uvicorn, so the REST app is already installed. This is why
-  no Deno MCP client was needed. Route convention `obb.x.y.z` → `/api/v1/x/y/z` is **not perfectly
-  regular** (`/equity/price/performance` vs `/etf/price_performance`) — check `/openapi.json`.
-- **finviz + yfinance are keyless**, which is what makes this free. `equity/compare/groups`
-  (sectors) is finviz-only and **US-listed only** — do not relabel it as global.
-- **Per-symbol performance has no ready-made endpoint here.** finviz's `price_performance` is
-  **broken upstream** (mangles the symbol: `AAPL` → `'AAAPL' is not in list`, 422) and fmp's
-  `etf/price_performance` is a **premium** endpoint that 402s on this deployment's free key. So
-  country returns are computed from `etf/historical` (yfinance, keyless) — ~5.2y of daily closes
-  for all 19 country ETFs in ONE batched call (~4 MB, ~5 s; the provider adds a `symbol` column
-  only when several are requested). That is also why countries offer 3Y/5Y and sectors do not.
-  They are **price** returns — dividends excluded.
-- **Classification data is server-owned and editable.** Memberships upsert `do nothing` so a
-  redeploy cannot revert a Studio correction; schemes/groups/countries upsert `do update`.
-  `WorldMap` takes a resolved `Scheme`, not an id.
-- **Hong Kong has no SVG path in `world-geo.ts`** despite being modelled and drillable, so
-  anything iterating `WORLD_GEO` alone silently drops it — the seed generator unions the map ISOs
-  with `COUNTRIES`.
-- **`with_fileglob` does NOT sort.** The first deploy of this ran the migrations `04, 01, 05,
-  02, 03` and failed (`schema "market" does not exist`) — Ansible returns filesystem order, so
-  the numeric prefixes meant nothing until the glob was piped through `| sort`.
-- **An instrument's provider symbol is not always its ticker.** `market.instruments.price_symbol`
-  carries the difference (NESN → `NESN.SW` on yfinance; the bare ticker returns an **empty 200**,
-  which makes `res.json()` throw a `SyntaxError` naming neither call nor symbol). Every other
-  seeded name has a US listing or ADR, which is why exactly one row failed.
-- **`force: true` bypasses the TTL — SERVICE-ROLE ONLY.** `begin_refresh` correctly skips inside
-  the TTL, which gets in the way when data is fresh and *wrong*. `force` also clears the error
-  backoff but NOT the in-flight lock, so concurrent forced refreshes still collapse into one
-  upstream fetch. The role check is load-bearing: the anon key is public, and a public
-  cache-buster is a free way to hammer the provider.
-- **The price refresh is BATCHED (12 symbols at a time) and that is load-bearing.** Doing the
-  whole universe at once returned Kong's *bare* 502 — the worker died rather than answering, so
-  the function's try/catch reported nothing. Ruled out by measurement: the fetch (a LARGER one
-  succeeds), the write (real rows upsert in ~0.1s), and the code (identical run returns 200 on the
-  same edge-runtime image locally). Never reproduced off the node. Batching bounds peak memory to
-  one batch and makes any recurrence name the batch. **A bare 502 from an edge function means the
-  worker died — look at memory, not at your error handling.**
-  **That rule was only true again from 2026-08-13.** Until then `market-refresh` ALSO answered 502
-  on an ordinary application failure, and the JSON body naming the reason never arrived: something
-  in Cloudflare/Traefik/Kong owns that status and substitutes its own 16-byte `error code: 502`.
-  Measured — a 400 from the same function arrives with its full 482-byte body, so it is the 502
-  specifically that is synthesized. It cost four probes on a `security-profiles` failure whose
-  cause (`profile provider returned nothing for all 30 batches`, i.e. the rate limit) was sitting
-  in `refresh_log` the whole time, and it had been making the warm-up log
-  `::warning::… failed (HTTP 502): error code: 502` — a monitoring line with no content. An
-  application failure is now **200 with `"ok": false`**: the invocation succeeded and is reporting
-  a failed outcome. Keep 5xx for genuine crashes, or the bare-502 rule stops meaning anything.
-- **`market.prices` is deliberately a ~400-day window**, daily for the recent 90 days and weekly
-  before that (~107 bars/symbol). It exists because the
-  performance refresh already downloads full daily history and discards it. The chart offers
-  1M/3M/6M/1Y only — it never offers a range it cannot draw, while the 3Y/5Y *numbers* still come
-  from `market.performance`.
-- **Chart windows anchor on the LAST BAR, not `Date.now()`.** Wall-clock in render is impure and
-  React Compiler rejects it; anchoring on the data also means a stale series draws a full month
-  instead of shrinking toward empty.
-- **Sub-sectors come from `equity/profile.industry_category`, NOT `.industry`** — the latter is
-  present on the yfinance response and always null. `equity/screener` cannot do this job at all:
-  yfinance's returns no sector/industry/country columns and orders by day change, and index
-  constituents are gated on both providers (fmp premium/402, cboe has no `^GSPC`).
-- **`market.instruments.sector_id` is a CURATED placement, kept next to the fetched
-  `provider_sector`** rather than overwritten — yfinance says "Financial Services" where muffin
-  says "financials". Same reason memberships upsert `do nothing`: editorial choices live in the
-  DB and a redeploy must not revert them.
-- **OpenBB returns performance as a FRACTION** (`-0.0366` = −3.66%) while the UI wants percent.
-  Guarded by `functions/market-refresh/check.ts`, which drives the real provider.
-- **A quoted `numeric` would drop every row.** PostgREST v14.12 sends `numeric` as a JSON number
-  (measured, including at high precision), so `z.coerce` in the client schema is a guard, not a
-  fix for a live bug — but without it a driver that quoted the value would make `parseArray` drop
-  every row and the UI would silently show authored data. `smoke-market.mjs` feeds quoted values
-  to keep the guard honest.
-- **Anything not live stays badged SAMPLE**, and live values show age + source. A list never mixes
-  the two — a sector with no server row shows no number rather than an authored one.
-- **`priced = false` is not the same as "no data".** Cash and bond yields have no meaningful price
-  return, so they are excluded from the refresh and render with no number. Showing a 10Y yield
-  move as "+4.1%" would read as a gain.
-- **FMP's free tier is per-SYMBOL, not just per-endpoint.** Measured 2026-08-09 on
-  `equity/fundamental/metrics`: AAPL/MSFT/NVDA/JPM/XOM/PFE/KO/NKE/TSLA return 200 while NEE, PLD,
-  BHP and SAP return **402** — including every non-US name tested. So "the endpoint works" proved
-  nothing; a 3-symbol probe that all happened to be covered led me to build a fundamentals feature
-  that could never serve the universe, and it was reverted. **Probe an endpoint with symbols you
-  expect to FAIL, not just the obvious mega-caps.**
-- **The sector donut weights are BLOCKED, not deferred**: `etf/sectors` is FMP-premium (402) and
-  `index/sectors` is TMX-only. Deriving weights from muffin's own 35 curated tickers would be a
-  different number wearing the index's name — the SAMPLE badge stays until there is a real source.
+**One system collects and refreshes everything: Dagster, in `muffin-ingest`** (since 2026-12-27). Until then a Supabase
+edge function did (`market-refresh`, with `refresh_log`, a pg_cron rotation and `openbb-api` behind it). Nothing calls
+it now, and it leaves the stack from 2027-01-03
+([note](docs/deferred/2026-12-27-the-edge-function-leaves-after-a-quiet-week.md)). **Many lessons below were learned on
+it and name its parts; the rule usually still holds, the part does not exist.** What it looked like is kept in
+[docs/history](docs/history/2026-08-09-the-market-data-path-through-the-edge-function.md).
+
+- **A family is a folder** under `muffin-ingest/projects/muffin-ingest/src/muffin_ingest_dagster/defs/`: `prices`,
+  `indices`, `fx`, `companies` (Yahoo), `sec`, `segments` with one regulator each in `registries`, `edinet`, `esef`,
+  `mops`, `hkex` and `cvm`, `discovery` (funds and exchanges), `symbology`, `promotion`, `earnings`, `news`, `macro`,
+  `industries` (Wikidata) and `serving` (the tables the app reads that are computed ahead). To add or change one, load
+  `dagster-ingestion-best-practices`; to run one, `muffin-dagster-operations`.
+- **Reads have no API server in the path.** `market.*` is a Postgres schema exposed through PostgREST, which *is*
+  `supabase-rest`. Adding an endpoint is adding a table or a view, not code. The app reads with the public key, which has
+  a 3-second limit: time a new read as that role (`muffin-schema-change`).
+- **What pg_cron still runs is only the sampling of numbers for Grafana**, and its clean-up. No data comes from it.
+- **finviz and yfinance need no key.** `equity/compare/groups` (sectors) is finviz-only and **US-listed only**: do not
+  relabel it as global.
+- **FMP's free tier is per SYMBOL, not just per endpoint.** AAPL and MSFT answer while NEE, PLD, BHP and SAP get 402.
+  **Probe an endpoint with symbols you expect to FAIL, not just the obvious mega-caps.**
+- **Classification data is server-owned and editable.** Memberships upsert `do nothing` so a redeploy cannot revert a
+  Studio correction; schemes, groups and countries upsert `do update`. `market.instruments.sector_id` is a CURATED
+  placement kept next to the fetched `provider_sector`, for the same reason. `WorldMap` takes a resolved `Scheme`, not
+  an id.
+- **Hong Kong has no SVG path in `world-geo.ts`** despite being modelled and drillable, so anything iterating
+  `WORLD_GEO` alone silently drops it: the seed generator unions the map ISOs with `COUNTRIES`.
+- **A security's symbol at a provider is not always its ticker** (NESN is `NESN.SW` at Yahoo), and Yahoo answers a wrong
+  one with an empty 200. `security_provider_symbol` holds the difference; `symbology` fills it.
+- **Chart windows anchor on the LAST BAR, not `Date.now()`.** Wall-clock in render is impure and React Compiler rejects
+  it; anchoring on the data also means a stale series draws a full month instead of shrinking toward empty.
+- **A quoted `numeric` would drop every row.** PostgREST sends `numeric` as a JSON number (measured), so `z.coerce` in
+  the client schema is a guard, not a fix for a live bug. `smoke-market.mjs` feeds quoted values to keep it honest.
+- **Anything not live stays badged SAMPLE**, and live values show age and source. A list never mixes the two: a sector
+  with no server row shows no number rather than an authored one.
+- **`priced = false` is not the same as "no data".** Cash and bond yields have no meaningful price return, so they render
+  with no number. Showing a 10Y yield move as "+4.1%" would read as a gain.
 
 
 ## The HTTP cache (added 2026-08-23)
 
 Every external provider call now goes through **`http-cache`**, an OpenResty read-through cache on
 `muffin-net` (`stack/proxy/nginx.conf`). Callers reach a provider through a base URL, so no calling
-code knows a cache exists: `origins.ts` supplies the seven provider origins for the edge functions,
-`OPENBB_API_URL` the REST hop, `OPENBB_MCP_URL` the agent's MCP hop. **Every default is the real
-origin**, which is what makes the cache removable without an outage.
+code knows a cache exists: `settings.CACHE_LOCATIONS` in muffin-ingest names each location and the host
+behind it, and `OPENBB_MCP_URL` is the agent's MCP hop. **Every default is the real origin**, which is
+what makes the cache removable without an outage. (DART is the exception that needed it: the edge
+runtime could not speak its TLS. Python can.)
 
 Things here that are easy to get wrong, all measured 2026-08-23:
 
@@ -199,10 +145,11 @@ Things here that are easy to get wrong, all measured 2026-08-23:
   incrementing `"id"`, so hashing it gives a unique key per call and a 0% hit rate. cjson does not
   sort keys, so the canonicaliser sorts objects and preserves array order (OpenFIGI reads its
   response positionally).
-- **A provider with no `location` keeps working and silently bypasses the cache for ever** — the
-  `origins.ts` defaults see to that, and nothing in production can report it. `quality.yml`'s
-  `http-cache-covers-every-provider` job fails a PR in both directions: an origin with no location,
-  and a location no caller uses.
+- **A provider with no `location` keeps working and silently bypasses the cache for ever**, and nothing in
+  production can report it. CI compares muffin-ingest's `CACHE_LOCATIONS` with `nginx.conf` in both
+  directions: a location the reader names and the proxy lacks, and one no caller uses
+  (`check_cache_locations.py`, from muffin-deployment#657; until it merges the job still reads the edge
+  function's `origins.ts`).
 - **Never cache a non-2xx.** A cached 429 is poison. Note `proxy_cache_use_stale ... http_429` is
   the OPPOSITE and is correct — it serves the last GOOD response when a provider starts throttling.
 
