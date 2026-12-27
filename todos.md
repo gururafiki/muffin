@@ -6005,8 +6005,7 @@ left on the edge function. [Spec](docs/specs/2026-12-27-finishing-the-ingestion-
 - [x] Step 6 — `market.listing` as the derived view (muffin-deployment#654, muffin-ingest#319). No company loses its
       symbol, so there was no list to decide on; the old table stays as `listing_legacy` until step 7
 - [ ] Step 7 — the list of what no new lane reproduces, to the user; the drops 30 days after. Counted again once the
-      full SEC re-read (`yvbottcz`, from 2026-12-27 17:05, and `bcoicjzo`, the 120 companies it read before
-      muffin-ingest#326 rolled at 17:55) has ended
+      full SEC re-read (`yunvvsjf`) has ended
   - The list also has the SEC figures the edge function wrote straight into the metrics in October 2026, which no
     statement backs: about 39,000 (2,434 in a sixteenth of the companies on 2026-12-27). Balances at dates that are no
     period end, a company's years before its first report, and companies listed this year with no annual report yet.
@@ -6016,7 +6015,11 @@ left on the edge function. [Spec](docs/specs/2026-12-27-finishing-the-ingestion-
 - [ ] Step 8 — docs and skills describe one system. The guide does; the skills are mirrored when step 5 merges
 - [x] Lines filed in parts, put together, and names only some companies use (muffin-ingest#329 and #330, 2026-12-27);
       one more read of every filer follows the roll
-- [ ] check 2026-12-28 — **the SEC re-read** (`yvbottcz`, then the full one after #329) ended, its figures compared with the snapshot of 12-27 13:38,
+- [x] A revenue for 1,478 companies and a total debt for about 2,700 more, from lines Yahoo states and nothing read
+      (muffin-deployment#665 and #666, 2026-12-27)
+- [ ] The accounts of 6,139 companies in Japan, Korea and India from the reports on our disk: for the user to decide
+      ([note](docs/deferred/2026-12-27-asia-s-accounts-are-in-the-reports-we-hold.md))
+- [ ] check 2026-12-28 — **the SEC re-read** (`yunvvsjf`, the full one on #330's reader, launched 2026-12-27 19:23) ended, its figures compared with the snapshot of 12-27 13:38,
       NVIDIA's, TSMC's, Alibaba's and McDonald's ratios over the years, and market-verify green
 
 

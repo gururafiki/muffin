@@ -191,3 +191,11 @@ The old table stays as `listing_legacy` until step 7.
   to Yahoo's and 25 not.
 - **Two more companies were held twice** after a change of ISIN: Storage King and Public Property Invest
   (muffin-deployment#664).
+- **1,478 companies had no revenue** (muffin-deployment#665), 1,436 of them small ones in Japan and Korea. Found by asking
+  what share of companies holds each yearly line: 97% a net income, 94% a gross profit, 70% a revenue. Yahoo leaves its
+  total out for them and states the parts, which come to the total in 51,734 of the 51,782 statements that state both.
+- **About 2,700 companies had no total debt** (muffin-deployment#666): it is worked out from the long-term line, which
+  Yahoo leaves out where there is none. Where leases and short-term debt account for all of it, the long-term part is
+  zero. Where something is left over, nothing is read.
+- **Earnings per share are missing for 1,816 Japanese and Korean companies** at Yahoo, and their own reports on our disk
+  state them, with ten to fifteen years of accounts: [note](../deferred/2026-12-27-asia-s-accounts-are-in-the-reports-we-hold.md).

@@ -27,6 +27,12 @@ def queries(folder: Path) -> None:
     yahoo = "market.security_statement st join market.metric_source_field f on f.source_code = st.source_code " \
         "and f.statement = st.statement"
     wanted = "st.source_code = 'yfinance' and jsonb_typeof(st.data->f.field) = 'number'"
+    stated = (
+        "f.sign * coalesce(own.sign, 1) * (st.data->>f.field)::numeric "
+        f"from {yahoo} join {one} s using (security_id) left join lateral (select max(o.sign) as sign "
+        "from market.metric_source_field o where o.source_code = 'sec-xbrl' "
+        f"and o.metric_code = f.metric_code) own on true where {wanted}"
+    )
     dumps = {
         "calendars": "select s.cik, p.regime, p.fiscal_year, p.fiscal_period, p.period_start, p.period_end, "
         f"p.is_canonical, p.is_observed, p.is_recast from market.fiscal_period p join {one} s using (security_id)",
@@ -34,11 +40,10 @@ def queries(folder: Path) -> None:
         "from market.xbrl_concept union all select metric_code, taxonomy, concept, priority, unit "
         "from market.xbrl_fact_concept order by 1, 2, 3",
         "lines": "select metric_code, statement from market.metric_source_field where source_code = 'sec-xbrl'",
-        "revenue": "select s.cik, st.period_type, st.period_ending, st.data->>f.field "
-        f"from {yahoo} join {one} s using (security_id) where {wanted} and f.metric_code = 'revenue' "
+        # Every line in the sign a filing states it: the reader keeps those it lets Yahoo judge.
+        "judge": f"select s.cik, f.metric_code, st.period_type, st.period_ending, {stated} "
         "and st.period_type in ('annual', 'quarter')",
-        "yahoo": "select s.cik, f.metric_code, st.period_ending, f.sign * (st.data->>f.field)::numeric "
-        f"from {yahoo} join {one} s using (security_id) where {wanted} and st.period_type = 'annual'",
+        "yahoo": f"select s.cik, f.metric_code, st.period_ending, {stated} and st.period_type = 'annual'",
     }
     for name, query in dumps.items():
         (folder / f"{name}.sql").write_text(f"{HEAD}\\copy ({query}) to stdout csv\n")
@@ -87,9 +92,11 @@ def read(folder: Path, out: Path, lib: str | None) -> None:
                 int(r[1]), int(r[2]), r[3], day(r[4]), day(r[5]), r[6] == "t", r[7] == "t", r[8] == "t"
             )
         )
-    revenue: dict[int, dict[tuple[str, date], float]] = defaultdict(dict)
-    for r in table("revenue"):
-        revenue[int(r[0])][(r[1], day(r[2]))] = float(r[3])
+    # What Yahoo states for the lines the reader lets it judge (`sec_facts.JUDGED`).
+    judge: dict[int, dict[str, dict[tuple[str, date], float]]] = defaultdict(lambda: defaultdict(dict))
+    for r in table("judge"):
+        if r[1] in getattr(sec_facts, "JUDGED", ("revenue",)):
+            judge[int(r[0])][r[1]][(r[2], day(r[3]))] = float(r[4])
     currencies = set("USD EUR GBP CAD JPY CNY TWD BRL MXN CHF DKK SEK NOK AUD INR ILS KRW HKD SGD".split())
     stats: Counter[str] = Counter()
     started, filers = time.monotonic(), 0
@@ -105,10 +112,14 @@ def read(folder: Path, out: Path, lib: str | None) -> None:
             except fiscal.FactsUnreadable:
                 stats["unreadable"] += 1
                 continue
-            named = sec_facts.for_company(concepts, facts, revenue[int(cik)], stats)
+            theirs = judge[int(cik)]
+            # A library from before muffin-ingest#329 took Yahoo's revenue alone.
+            whole = hasattr(sec_facts, "JUDGED")
+            named = sec_facts.for_company(concepts, facts, theirs if whole else theirs["revenue"], stats)
             rows = sec_facts.statement_rows(
                 facts, fiscal.Calendar([], periods[int(cik)]), named, lines,
                 security_ids=[cik], known_currencies=currencies, as_of="gate",
+                **({"yahoo": theirs} if whole else {}),
             ).rows  # fmt: skip
             for row in rows:
                 at = [cik, row["source_code"], row["period_type"], str(row["period_ending"])]
