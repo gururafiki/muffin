@@ -184,3 +184,10 @@ The old table stays as `listing_legacy` until step 7.
     `total equity` that is a reserve. For 2021 and later they agree with Yahoo 32% (current debt), 50% (operating
     income), 60% (administrative cost) and 74% (net income) of the time. Where old and new differ and Yahoo can say,
     the new one is right 14 times and the old one never.
+- **Names that are a line for some companies only** (muffin-ingest#330), found from the other side: every figure Yahoo
+  states for 789 filers and the reader did not was looked up in the filers' own answers. 9% of companies name their cash
+  only together with what is restricted, and one that owes no tax states no profit before it. Two dozen names, each
+  read only where Yahoo's figures for the company's other years confirm it: 15,687 more figures over the 789, 903 equal
+  to Yahoo's and 25 not.
+- **Two more companies were held twice** after a change of ISIN: Storage King and Public Property Invest
+  (muffin-deployment#664).

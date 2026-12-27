@@ -6010,11 +6010,12 @@ left on the edge function. [Spec](docs/specs/2026-12-27-finishing-the-ingestion-
   - The list also has the SEC figures the edge function wrote straight into the metrics in October 2026, which no
     statement backs: about 39,000 (2,434 in a sixteenth of the companies on 2026-12-27). Balances at dates that are no
     period end, a company's years before its first report, and companies listed this year with no annual report yet.
-- [ ] Two companies are held twice after a change of ISIN and share one price symbol: Storage King (`SKG.AX`) and
+- [x] Merged by muffin-deployment#664: two companies are held twice after a change of ISIN and share one price symbol: Storage King (`SKG.AX`) and
       Public Property Invest (`PUBLI.OL`). OpenFIGI no longer knows the old ISINs, so the share-class rule cannot
       pair them. Merge both with `market.merge_security` in the next migration
 - [ ] Step 8 — docs and skills describe one system. The guide does; the skills are mirrored when step 5 merges
-- [x] Lines filed in parts, put together (muffin-ingest#329, 2026-12-27); one more read of every filer follows its roll
+- [x] Lines filed in parts, put together, and names only some companies use (muffin-ingest#329 and #330, 2026-12-27);
+      one more read of every filer follows the roll
 - [ ] check 2026-12-28 — **the SEC re-read** (`yvbottcz`, then the full one after #329) ended, its figures compared with the snapshot of 12-27 13:38,
       NVIDIA's, TSMC's, Alibaba's and McDonald's ratios over the years, and market-verify green
 
