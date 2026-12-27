@@ -133,3 +133,23 @@ The old table stays as `listing_legacy` until step 7.
   (muffin-deployment#658): 244 yearly and 197 quarterly figures become right.
 - **94 companies showed August's market cap** (muffin-deployment#655, muffin-ingest#320): Yahoo leaves the figure out
   of some weekly answers, and the lane then erased the one it held. The sector page read August's for every company.
+- **Earnings per share stood on the shares of the day they were filed, prices on today's** (muffin-deployment#661,
+  muffin-ingest#324). About 1,070 SEC filers have split their shares since 2009; NVIDIA read 6.63 for fiscal 2019 and
+  0.17 for 2023, and its page showed a price of 0.45 times earnings for 2018. `security_statement.share_basis` is the
+  day a figure was stated, and the derivation restates it for every split since. Of the figures filed before a split
+  that Yahoo also states, 78 agree only once restated and 18 only as filed, those mostly for splits of the last weeks.
+  A spin-off's price adjustment, which Yahoo files under the same kind, changes no share count and is left out.
+- **A receipt stands for several shares** (muffin-deployment#662). TSMC reports per ordinary share and is priced by a
+  receipt for five; Alibaba by one for eight. 43 companies. The number is learned from the share counts the SEC and
+  Yahoo state for the same periods, and from Yahoo's count of priced units, which says whose count is the odd one: for
+  Digital Realty and FirstEnergy it is Yahoo's. Every number found is the published one.
+- **Share counts stated in thousands or millions** (same change): McDonald's 716.4. About 15 filers, whose
+  price-to-sales was up to a million times off.
+- **Depreciation left out amortisation, and current debt left out loans and commercial paper** (muffin-deployment#661,
+  muffin-ingest#324). Yearly figures that agree with Yahoo: depreciation 1,702, now about 5,300; current debt 1,581,
+  now 3,278.
+- **A ratio used a figure nobody stated any more.** NVIDIA stopped stating the line its free cash flow was computed
+  from, so its 2020 figure priced the shares at 7,736 times cash flow in 2025. A figure now ends 18 months after its
+  period.
+- **The stock page's income statement put quarters beside years and credited Yahoo for the SEC's figures**
+  (muffin-ui#161).

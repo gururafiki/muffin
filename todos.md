@@ -5988,7 +5988,7 @@ left on the edge function. [Spec](docs/specs/2026-12-27-finishing-the-ingestion-
       companies and checked whole nightly; Wikidata moves to Dagster and is asked again each quarter; old data is
       dropped 30 days after a list of what no new lane reproduces.
 - [x] Step 1 — Wikidata's industry labels on Dagster (muffin-ingest#317, 2026-12-27: thirteen groups, one a week;
-      the first round is under way)
+      the first round ended 14:23)
 - [x] Step 2 — the business-lines table by changed company, and the screener table, on Dagster
       (muffin-deployment#651, muffin-ingest#318; first scheduled run 13:16 on 2026-12-27, 26 s)
 - [x] Step 3 — the refresh button leaves the stock page (muffin-ui#160)
@@ -5999,8 +5999,11 @@ left on the edge function. [Spec](docs/specs/2026-12-27-finishing-the-ingestion-
       request to `openbb-api`. [Note](docs/deferred/2026-12-27-the-edge-function-leaves-after-a-quiet-week.md)
 - [x] Step 6 — `market.listing` as the derived view (muffin-deployment#654, muffin-ingest#319). No company loses its
       symbol, so there was no list to decide on; the old table stays as `listing_legacy` until step 7
-- [ ] Step 7 — the list of what no new lane reproduces, to the user; the drops 30 days after
-- [ ] Step 8 — docs and skills describe one system
+- [ ] Step 7 — the list of what no new lane reproduces, to the user; the drops 30 days after. Counted again once the
+      full SEC re-read (`yfwakpdy`, from 2026-12-27 14:58) has ended
+- [ ] Step 8 — docs and skills describe one system. The guide does; the skills are mirrored when step 5 merges
+- [ ] check 2026-12-28 — **the SEC re-read `yfwakpdy`** ended, its figures compared with the snapshot of 12-27 13:38,
+      NVIDIA's, TSMC's, Alibaba's and McDonald's ratios over the years, and market-verify green
 
 
 ## Other P2

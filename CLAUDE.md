@@ -7848,7 +7848,7 @@ muffin-ingest#313 to #316, muffin-deployment#649. Note:
 
 ### Dagster runs everything, and what a company calls its revenue (2026-12-27)
 
-muffin-ingest#317 to #323, muffin-deployment#651 to #659, muffin-ui#160. Record:
+muffin-ingest#317 to #324, muffin-deployment#651 to #662, muffin-ui#160 and #161. Record:
 `docs/specs/2026-12-27-finishing-the-ingestion-move.md`, *As built*.
 
 - **ONE ODD QUARTER IN A FIFTY-COMPANY TEST LED TO 450 COMPANIES SHOWING PART OF THEIR REVENUE.** Reading more SEC
@@ -7872,6 +7872,21 @@ muffin-ingest#317 to #323, muffin-deployment#651 to #659, muffin-ui#160. Record:
 - **WIKIDATA REFUSES A SECOND LARGE QUESTION ASKED STRAIGHT AFTER THE FIRST** (504, 502, then 429). Ten minutes apart
   they all answer.
 - **IN zsh, `rm -f dir/*.sql` ON AN EMPTY FOLDER ABORTS THE REST OF THE LINE** ("no matches found"). Put it on its own.
+- **A PRICE IS ON TODAY'S SHARES AND A FILING IS ON THE SHARES OF ITS DAY.** NVIDIA's earnings per share read 6.63,
+  1.13, 3.85 and 0.17 in four years, all as filed. Store the day a figure was stated, and restate it when deriving.
+  Found by drawing one company's price-to-earnings over ten years, not by any check: each figure matched its filing.
+- **WHOSE SHARE IS IT?** A receipt stands for 2 to 2,000 of the shares its company reports, and the SEC's figures are
+  per share while the price is per receipt (43 companies, TSMC and Alibaba among them). The SEC's and Yahoo's share
+  counts for the same periods give the number.
+- **A STEADY DISAGREEMENT DOES NOT SAY WHO IS WRONG, SO ASK A THIRD FIGURE.** Digital Realty's two counts also stand at
+  a steady four, and there Yahoo is the one split four ways too often. Yahoo's count of priced units settles it. I had
+  the rule written for "foreign receipts" when three American names in the list of matches showed it was not enough.
+- **RUN A LEARNING QUERY ON PRODUCTION'S ROWS, INTO A TEMPORARY TABLE, BEFORE SHIPPING IT.** The tests passed. On the
+  real tables it timed out (a lookup function per row, 100 s), then named Vale (a count in thousands) and Bradesco (a
+  filing that counts one of two share classes) as receipts. Functions can be created in `pg_temp` for this, so nothing
+  is written.
+- **A SHARE COUNT CAN BE STATED IN MILLIONS WITHOUT SAYING SO** (McDonald's 716.4). Net income over earnings per share
+  says what it should come to.
 
 ## Running an OpenSandbox server locally
 
