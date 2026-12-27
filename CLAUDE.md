@@ -7899,6 +7899,33 @@ muffin-ingest#313 to #316, muffin-deployment#649. Note:
 - **A COMPANY'S NAME WRITTEN FROM MEMORY WAS WRONG THREE TIMES** in comments (山东钢铁 as 华能国际). Look the
   code up in the database.
 
+### Dagster runs everything, and what a company calls its revenue (2026-12-27)
+
+muffin-ingest#317 to #323, muffin-deployment#651 to #659, muffin-ui#160. Record:
+`docs/specs/2026-12-27-finishing-the-ingestion-move.md`, *As built*.
+
+- **ONE ODD QUARTER IN A FIFTY-COMPANY TEST LED TO 450 COMPANIES SHOWING PART OF THEIR REVENUE.** Reading more SEC
+  names gave American Express one quarter 60% above its neighbours. The new name was right; the old ones were its fees.
+  Where a filer states both its whole revenue and its contract revenue, the list ranked the contract figure first, for
+  years. **When two names for one line disagree, count which of them an outside source agrees with, over everything
+  held**: 723 against 128 settled in a minute what no check inside a filing could show.
+- **WHAT A NAME MEANS IS A PROPERTY OF THE COMPANY, NOT OF THE PERIOD.** Of 307 filers whose two figures differ, only
+  two go both ways. So it is settled once per company, and the answer holds for the years nobody else covers. A choice
+  per period, or a better order for everyone, breaks the companies that use the name differently (General Mills,
+  Hasbro, Chevron).
+- **MOST US BANKS TAG NO REVENUE AT ALL.** Fees stood in for it, or nothing did. Net interest income plus non-interest
+  income is what they publish, and where a stated total differs from that sum the sum is right 95% of the time.
+- **A PROVIDER LEAVES A FIGURE OUT OF SOME ANSWERS, AND THAT IS NOT "IT HAS NONE".** Yahoo omitted the market value of
+  94 companies in one week, Moutai and TCS among them. The lane wrote the empty answer over last week's figure, and the
+  page fell back to August's. Keep the held figure and its date.
+- **CHECK WHAT RECORDS A THING BEFORE SAYING NOTHING DOES.** I told the user that night's data check would fail because
+  the new job recorded nothing; the function it calls still did.
+- **A PLAN'S COST CAN BE WRONG IN THE GOOD DIRECTION TOO.** The listing swap was planned with "50 companies lose their
+  symbol, for the user to decide". Compared by what a page shows, none does.
+- **WIKIDATA REFUSES A SECOND LARGE QUESTION ASKED STRAIGHT AFTER THE FIRST** (504, 502, then 429). Ten minutes apart
+  they all answer.
+- **IN zsh, `rm -f dir/*.sql` ON AN EMPTY FOLDER ABORTS THE REST OF THE LINE** ("no matches found"). Put it on its own.
+
 ## Running an OpenSandbox server locally
 
 - **`docker run -d -p 8080:8080 -v /var/run/docker.sock:/var/run/docker.sock opensandbox/server:latest`.**

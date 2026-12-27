@@ -1,7 +1,14 @@
 # The listing swap waits on two decisions
 
-Created 2026-11-29 (the item dates from 2026-10-04, Phase 3 Stage 2c) · Status: **deferred to Phase 8
-(the user, 2026-11-29)**
+Created 2026-11-29 (the item dates from 2026-10-04, Phase 3 Stage 2c) · Status: **closed 2026-12-27**
+(muffin-deployment#654, muffin-ingest#319)
+
+## How it closed
+
+Neither decision was needed. The edge's currency writer retired, and the view keeps a line the directory no longer
+returns as a company's own when it has no other. Measured on production before the swap: no company loses its symbol,
+its currency or its regulator's code; 13 more are found at Hong Kong's exchange. The old table is `listing_legacy`,
+dropped with [the rest](2026-09-30-the-retired-families-leave-columns-behind.md).
 
 ## Why
 

@@ -2416,14 +2416,14 @@ returns **0 rows** against `exchange_listing`'s 148,782. The Markets search has 
                   179 lost, 174 of them US** — the directory's cap, which blocks 2c.
                   `eager()` did NOT fire on the new asset by itself: `since_last_handled` counts a
                   new asset's initial evaluation as handled, so `newly_missing` cancelled against it.
-            - [ ] 2c — the swap. **Re-measured 2026-10-04 after the directory's first pass:**
+            - [x] 2c — the swap. **Re-measured 2026-10-04 after the directory's first pass:**
                   `listing_covers_legacy` lost 179 -> 36, legacy-only 295, so the gate (lost == 0)
                   will not pass on its own. Two decisions are the user's before it is built: what a
                   security with derived lines but no derived primary keeps (the 36; mostly a home line
                   that delisted), and how the edge's `writeCurrencyFor` keeps updating a listing's
                   currency once `market.listing` is a view (it updates by
                   `(security_id, provider_symbol)`, and a union view rejects that).
-                  **2026-11-29 audit:** [note](docs/deferred/2026-11-29-the-listing-swap-waits-on-two-decisions.md): **deferred to Phase 8** (the user, 2026-11-29); re-measure the gate then.
+                  **2026-12-27: done** with Phase 7-8 step 6. [Note](docs/deferred/2026-11-29-the-listing-swap-waits-on-two-decisions.md).
             - [x] 2d — `symbol_security` refreshed by Dagster. **muffin-deployment#415 deployed
                   2026-10-04 17:21 and muffin-ingest#94 rolled 17:41**: `refresh_symbol_map()`
                   (EXECUTE to `ingest_rw` only), Track refreshes the map, `refresh_facets` no longer
@@ -5987,12 +5987,18 @@ left on the edge function. [Spec](docs/specs/2026-12-27-finishing-the-ingestion-
 - [x] The user's four decisions, 2026-12-27: the refresh button goes; the business-lines table is updated for changed
       companies and checked whole nightly; Wikidata moves to Dagster and is asked again each quarter; old data is
       dropped 30 days after a list of what no new lane reproduces.
-- [ ] Step 1 — Wikidata's industry labels on Dagster
-- [ ] Step 2 — the business-lines table by changed company, and the screener table, on Dagster
-- [ ] Step 3 — the refresh button leaves the stock page
-- [ ] Step 4 — alerts and panels on Dagster's freshness
-- [ ] Step 5 — the edge function, its scheduler and `openbb-api` are retired
-- [ ] Step 6 — `market.listing` as the derived view (the list of 50 goes to the user first)
+- [x] Step 1 — Wikidata's industry labels on Dagster (muffin-ingest#317, 2026-12-27: thirteen groups, one a week;
+      the first round is under way)
+- [x] Step 2 — the business-lines table by changed company, and the screener table, on Dagster
+      (muffin-deployment#651, muffin-ingest#318; first scheduled run 13:16 on 2026-12-27, 26 s)
+- [x] Step 3 — the refresh button leaves the stock page (muffin-ui#160)
+- [x] Step 4 — alerts and panels on Dagster's freshness (muffin-deployment#652, deployed 2026-12-27 13:29; the last
+      timer of the old system fired at 13:25)
+- [ ] Step 5 — the edge function, its scheduler and `openbb-api` are retired: muffin-deployment#657, a draft.
+      **Merge from 2027-01-03**, once a week has passed with no `refresh_run` row after 2026-12-27 13:25 and no
+      request to `openbb-api`. [Note](docs/deferred/2026-12-27-the-edge-function-leaves-after-a-quiet-week.md)
+- [x] Step 6 — `market.listing` as the derived view (muffin-deployment#654, muffin-ingest#319). No company loses its
+      symbol, so there was no list to decide on; the old table stays as `listing_legacy` until step 7
 - [ ] Step 7 — the list of what no new lane reproduces, to the user; the drops 30 days after
 - [ ] Step 8 — docs and skills describe one system
 

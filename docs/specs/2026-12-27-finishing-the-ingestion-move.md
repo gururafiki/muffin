@@ -55,8 +55,9 @@ The user took the recommended option of each on 2026-12-27.
 - **No separate `api` schema.** The design meant to move the app's ~40 reads from `market` to `api`. Every table is
   already guarded by row-level policies and explicit grants, so it would change every read and nothing a reader
   sees.
-- **`market.listing` becomes the derived view here** (postponed to this phase on 2026-11-29). 50 companies would
-  lose their symbol, against 36 then. The list comes to you with a rule for them before the switch.
+- **`market.listing` becomes the derived view here** (postponed to this phase on 2026-11-29). **Correction,
+  2026-12-27:** this said 50 companies would lose their symbol, which is what the old check counted. Compared by
+  what a page shows, none does, so there is no list to decide on.
 - **The legacy migrations folder goes**, with the CI steps that build the baseline from it. The baseline has
   rebuilt the database on its own since October.
 
@@ -86,3 +87,49 @@ The user took the recommended option of each on 2026-12-27.
 
 New data sources, comparing business lines across companies, and reading scanned reports. Each was offered on
 2026-12-27 and comes after this.
+
+## As built
+
+**Step 1, Wikidata (muffin-ingest#317).** Thirteen buckets of companies, one asked a week, so every company is asked
+again each quarter; the question goes by ISIN, by LEI and by SEC number. Compared over all equities before it
+shipped: 2,816 of the 2,929 labelled companies read the same, 105 gained labels, 60 lost one that Wikidata has since
+renamed or removed, and 652 more companies have one.
+
+**Step 2, the served tables (muffin-deployment#651, muffin-ingest#318).** `security_segment_spine` is a table.
+Triggers on the segment figures and their vocabulary list the companies to update, and `serving_tables` updates them
+hourly with the screener table, in a pool of their own. `segment_spine_rebuild` computes the whole at 14:40 UTC and
+compares: a difference warns, and a hundred fail. Two older lanes gained the freshness deadline they lacked, the
+nightly price lane among them.
+
+**Step 3, the button (muffin-ui#160).** Gone, with the code that called the edge function.
+
+**Step 6, the listings (muffin-deployment#654, muffin-ingest#319).** Measured on production, old table against the view:
+
+| | Result |
+|---|---|
+| Companies losing their symbol, currency or regulator code | none |
+| Companies found at Hong Kong's exchange | 13 more (HSBC, Prudential, Manulife) |
+| Old or foreign symbols that lead to a company's page | 4,973, now about 21,800 |
+| Shown symbols that change | Storage King, to `SKG.AX`; three companies that had none get one |
+
+The old table stays as `listing_legacy` until step 7.
+
+**Found on the way.**
+- **Capital expenditure was missing from 2,347 of 10,261 annual SEC reports**, and free cash flow with it: filers
+  state it under names we did not read. Twelve names added (muffin-deployment#653), each checked against Yahoo's
+  figure for the same company and year.
+- **About 450 companies showed a part of their revenue as all of it** (muffin-ingest#322). Where a filer states both
+  its whole revenue and its revenue from contracts with customers, the reader took the contract figure. For a
+  landlord, a lender or a company with leases that is a part: American Express read 24.8 bn for 2017 against 33.5 bn.
+  It is now settled once per company, by Yahoo's figures where they exist: of 307 filers whose two figures differ and
+  whom Yahoo covers, 249 agree with it only through the whole, 56 only through the contract figure, two both ways.
+  Tested over 3,257 filers' stored answers: 723 yearly and 746 quarterly figures become right, 4 become wrong, and
+  about 7,600 periods change. Found by reading one odd quarter in the fifty-filer test of the names above.
+- **Most US banks showed their fees as revenue, or no revenue** (muffin-ingest#323, muffin-deployment#659). They tag no
+  total. Net interest income plus non-interest income is added per filing, and both lines are kept. Over 302 banks'
+  stored answers: 499 yearly and 1,332 quarterly fee figures replaced, none of them right, and 3,066 yearly and 10,513
+  quarterly periods filled. The sum is a median 2% from Yahoo's figure.
+- **Long-term debt was read as total debt** where a filer states a broader non-current name beside it
+  (muffin-deployment#658): 244 yearly and 197 quarterly figures become right.
+- **94 companies showed August's market cap** (muffin-deployment#655, muffin-ingest#320): Yahoo leaves the figure out
+  of some weekly answers, and the lane then erased the one it held. The sector page read August's for every company.

@@ -6,6 +6,11 @@ without it** (2026-10-24). **Scheduled 2026-11-09 (the user): Phase 5 step 11, 2
 and five readers still name the column (`security_market_cap_usd`, `security_current`,
 `instrument_current` as the fallback; `sector_constituents`, `security_facets`).
 
+**2026-12-27: the readers are moved** (muffin-deployment#655). `sector_constituents` orders by the current cap, and the
+78 caps held only in the old column moved with their date. Left: the fallback in `security_market_cap_usd` and
+`security_current`, and the column itself, both with step 7 of
+[the last phase](../specs/2026-12-27-finishing-the-ingestion-move.md).
+
 ## Why it is deferred
 
 Since Phase 4 step 5 (muffin-deployment, migration `20261010200000_a_market_cap_carries_its_currency`),
