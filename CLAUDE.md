@@ -7848,7 +7848,7 @@ muffin-ingest#313 to #316, muffin-deployment#649. Note:
 
 ### Dagster runs everything, and what a company calls its revenue (2026-12-27)
 
-muffin-ingest#317 to #325, muffin-deployment#651 to #663, muffin-ui#160 to #162. Record:
+muffin-ingest#317 to #329, muffin-deployment#651 to #663, muffin-ui#160 to #163. Record:
 `docs/specs/2026-12-27-finishing-the-ingestion-move.md`, *As built*.
 
 - **ONE ODD QUARTER IN A FIFTY-COMPANY TEST LED TO 450 COMPANIES SHOWING PART OF THEIR REVENUE.** Reading more SEC
@@ -7904,6 +7904,16 @@ muffin-ingest#317 to #325, muffin-deployment#651 to #663, muffin-ui#160 to #162.
 - **SAYING "QUEUED BEHIND" IS NOT QUEUEING IT.** I told the user the full SEC read was queued behind a five-company
   check, and had launched only the check. An hour and forty minutes passed with nothing running. Launch it in the same
   command, or say it is not launched.
+
+- **LIST WHAT MOVED AWAY FROM THE OUTSIDE FIGURE, NOT ONLY WHAT MOVED TOWARDS IT.** The re-read that put thousands of SEC
+  figures right had also doubled T-Mobile's current debt and given Texas Roadhouse its partners' profit. Both came from
+  changes made the same day, and both sat in a list of 90 names nobody had asked for yet.
+- **BEFORE KEEPING OLD ROWS BECAUSE "NOTHING ELSE HOLDS THEM", LOOK EACH VALUE UP IN THE SOURCE.** 28,035 figures came only
+  from the retired SEC rows. Matching each to the company's own filing said which names they came from: most were lines
+  filed in parts, which the new reader could put together for everyone, and many were a different line altogether.
+- **A NAME THAT IS RIGHT FOR FOUR COMPANIES IN FIVE IS RIGHT FOR 98% ONCE EACH COMPANY'S OTHER YEARS ARE ASKED.** The same
+  answer then holds for the years nobody else covers. The rule that applied one answer to everyone (depreciation without
+  its amortisation, right two times in three) was dropped instead.
 
 ## Running an OpenSandbox server locally
 

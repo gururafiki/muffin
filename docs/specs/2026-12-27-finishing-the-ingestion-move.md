@@ -172,3 +172,15 @@ The old table stays as `listing_legacy` until step 7.
   depreciation that leave out amortisation, was right 95 times and wrong 47, so it was dropped.
 - **Earnings per share were shown without cents** in the financial statements (muffin-ui#163): UnitedHealth's 13.23
   read "$13". Found by opening four pages on live data.
+- **Lines a filer names in parts were missing** (muffin-ingest#329), found by asking what the old SEC rows still
+  supply: 28,035 yearly figures in 1,116 companies. Each was looked for in the company's own filing.
+  - The valid ones are mostly lines stated in parts. The new reader now puts them together for every filer: selling,
+    general and administrative cost (shown for 1,421 of 3,422 before), total liabilities, gross profit, share-based
+    pay, and revenue and cost under the names retired in 2018. Over 789 filers: 31,171 more figures, none lost, 1,910
+    equal to Yahoo's and 22 not.
+  - Whether a line put together is the company's line is settled per company by Yahoo's figures for its other years.
+    That takes administrative cost alone from right 81% of the time to 98%.
+  - Many of the old figures are wrong: `goodwill` with other intangibles in it, `operating income` that is revenue,
+    `total equity` that is a reserve. For 2021 and later they agree with Yahoo 32% (current debt), 50% (operating
+    income), 60% (administrative cost) and 74% (net income) of the time. Where old and new differ and Yahoo can say,
+    the new one is right 14 times and the old one never.

@@ -6008,7 +6008,8 @@ left on the edge function. [Spec](docs/specs/2026-12-27-finishing-the-ingestion-
       full SEC re-read (`yvbottcz`, from 2026-12-27 17:05, and `bcoicjzo`, the 120 companies it read before
       muffin-ingest#326 rolled at 17:55) has ended
 - [ ] Step 8 — docs and skills describe one system. The guide does; the skills are mirrored when step 5 merges
-- [ ] check 2026-12-28 — **the SEC re-read `yvbottcz`** ended, its figures compared with the snapshot of 12-27 13:38,
+- [x] Lines filed in parts, put together (muffin-ingest#329, 2026-12-27); one more read of every filer follows its roll
+- [ ] check 2026-12-28 — **the SEC re-read** (`yvbottcz`, then the full one after #329) ended, its figures compared with the snapshot of 12-27 13:38,
       NVIDIA's, TSMC's, Alibaba's and McDonald's ratios over the years, and market-verify green
 
 
