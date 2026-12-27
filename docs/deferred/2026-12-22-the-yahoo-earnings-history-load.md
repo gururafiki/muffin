@@ -1,6 +1,6 @@
 # Yahoo's frozen earnings history is loaded once, by backfill
 
-**Status: open.** Shipped 2026-12-22 (muffin-ingest#273, muffin-deployment#613). The load is an
+**Status: done 2026-12-27** (result at the end). Shipped 2026-12-22 (muffin-ingest#273, muffin-deployment#613). The load is an
 operator backfill; nothing schedules it. Spec: `docs/specs/2026-12-22-us-earnings-after-nasdaq.md`,
 design C and decision 4.
 
@@ -33,3 +33,14 @@ other provider states.
   read the ones with none: ETFs mistyped as equities, or Yahoo's `total: 0`, as for ETRA);
 - the stock page of a company whose oldest quarters come only from this source renders them,
   labelled "Yahoo Finance".
+
+## Result, 2026-12-27
+
+- Backfill `ariubspt`, 16 runs of 200 companies: 3,105 asked, 2,787 answered, 188 Yahoo has nothing for, 130 without a US
+  ticker to ask by, none refused or unasked. The counters of every run add up.
+- 172,508 quarters of 2,711 companies, 1992-02 to 2025-05. The other 76 that answered hold only calls and events, with no
+  figures.
+- On live data, Costco's page lists 137 quarters back to November 1992. The page showed eight and had no way to the rest,
+  so it gained "Show earlier quarters" (muffin-ui#164).
+- Three companies added after the launch are loaded by a backfill of their own the same evening. Companies added later get
+  their quarters from the current lanes.

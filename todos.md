@@ -5355,7 +5355,8 @@ Decisions (the user, 2026-11-26):
               (the three lanes; Nasdaq's defs removed), muffin-ui#153 (labels). **Next: roll, live
               tiny runs, both schedules RUNNING, then the history load.**
               [Note](docs/deferred/2026-12-22-nasdaq-refuses-non-browser-clients.md)
-            - [ ] 2026-12-22: load Yahoo's frozen earnings history once, by backfill at priority −1
+            - [x] 2026-12-22: load Yahoo's frozen earnings history once, by backfill at priority −1
+              (done 2026-12-27: 172,508 quarters of 2,711 companies)
               ([note](docs/deferred/2026-12-22-the-yahoo-earnings-history-load.md)).
             - [ ] Deferred (decision 5): the per-quarter earnings list mixes share bases across
               providers ([note](docs/deferred/2026-12-22-earnings-quarters-sit-on-different-share-bases.md)).
