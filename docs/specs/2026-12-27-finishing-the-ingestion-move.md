@@ -200,3 +200,9 @@ The old table stays as `listing_legacy` until step 7.
   zero. Where something is left over, nothing is read.
 - **Earnings per share are missing for 1,816 Japanese and Korean companies** at Yahoo, and their own reports on our disk
   state them, with ten to fifteen years of accounts: [note](../deferred/2026-12-27-asia-s-accounts-are-in-the-reports-we-hold.md).
+- **Yahoo's frozen earnings history is loaded** (approved 2026-12-22, run 2026-12-27): 3,105 companies asked, 2,787 answered,
+  188 it has nothing for, 130 without a US ticker, none refused. 172,508 quarters of 2,711 companies, back to 1992. The page
+  showed eight quarters and no way to the rest, so it gained "Show earlier quarters" (muffin-ui#164).
+- **"Revenue ¥0"** stood on the pages of about 1,500 companies: the app read an empty figure as zero (muffin-ui#164).
+- **No company's figures were worked out from 18:56 to about 20:35** on 2026-12-27: one company with five reverse splits had
+  a share factor that rounded to zero (muffin-deployment#668).

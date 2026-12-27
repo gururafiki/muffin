@@ -7926,6 +7926,20 @@ muffin-ingest#317 to #329, muffin-deployment#651 to #663, muffin-ui#160 to #163.
 - **A TEST'S STAND-IN DATABASE THAT ANSWERS BY TABLE NAME ANSWERS THE NEXT QUERY ON THAT TABLE TOO.** #330's new query
   got the answer meant for another one, and every lane test failed in CI. I had run the library's tests and not the
   lanes'. Run both, whatever the change touches.
+- **READ EVERY FAILED RUN'S ERROR; A RESTART LEAVES NONE.** Six runs that failed on a division by zero stood among twenty
+  my rolls had stopped, and I called them all restarts. For an hour nobody's figures were worked out.
+  `failed_runs.sh` in `muffin-dagster-operations` groups them by error.
+- **ONE ROW STOPPED EVERY COMPANY'S FIGURES FOR THE THIRD TIME** (a currency nobody listed, two rows for one key, a share
+  factor of zero), because a page is one statement. The page is now worked out one company at a time when it fails; the
+  one that fails is set aside with its error and raises the data alert (muffin-deployment#668). Do the same for any
+  derivation that takes a page of companies in one statement.
+- **TEN DECIMALS ARE NOT TEN FIGURES.** Meridian's five reverse splits multiply to 0.0000000000012, which `round(x, 10)`
+  makes zero. Round by the size of the number.
+- **`Number(null)` IS 0.** The app showed "Revenue ¥0" for about 1,500 companies whose revenue Yahoo sent empty
+  (muffin-ui#164). Read a figure from the server view that has no row where there is none, and open the page of a company
+  from every new group: this was found by looking at one small Japanese company.
+- **DATA NOBODY CAN REACH IS NOT DELIVERED.** 172,508 earnings quarters were loaded for a list that showed eight. When a
+  load ends, open the page and look for the oldest row.
 
 ## Running an OpenSandbox server locally
 
