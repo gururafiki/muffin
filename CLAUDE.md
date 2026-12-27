@@ -7859,7 +7859,7 @@ muffin-deployment#642 to #648. China's reader follows (branch `china-s-reports-b
   old. A regulator counts while the newest annual report is within three years.
 - **THE COVER IS NOT ALWAYS THIS YEAR'S.** A stale header or last year's mention misdated some 640 Chinese
   reports. Hold the year against the day of publication.
-- **A DEPLOY CAN FAIL ON SOMEONE ELSE'S SITE**: a package index was down for an hour. Read which step failed
+- **A DEPLOY CAN FAIL ON SOMEONE ELSE'S SITE**: a third-party package site was down. Read which step failed
   before looking for a cause in the change.
 
 ## Running an OpenSandbox server locally

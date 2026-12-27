@@ -5046,14 +5046,15 @@ regulator holding a filer, and what was read
       **live 2026-12-26 17:07 UTC** (muffin-ingest#305 and #307, muffin-deployment#641, muffin-ui#159).
       First five companies read, every split equal to the filed total; 1,514 reports of 2010 to 2026
       listed. `cvm_reports_due` reads the history by itself, one to two days.
-      - [ ] muffin-deployment#642 (the source counted in coverage, the coverage page's texts) deploys.
+      - [x] muffin-deployment#642 (the source counted in coverage, the coverage page's texts): deployed 22:23.
       - [ ] check 2026-12-28: `every_cvm_report_was_read`, the counters of a few runs, the share of
         reports with a split by year (scans before 2014 read into nothing), and one company's page.
       [spec](docs/specs/2026-12-25-brazil-segments.md),
       [note](docs/deferred/2026-12-25-which-market-comes-next.md)
 - [x] **Every reader's comparison read, and all live** (2026-12-26, 22:14 to 23:49 UTC):
-  - [x] SEC and Korea, sums over a grid (muffin-ingest#306, muffin-deployment#645): 1,429 American filings that
-        did not add up now do; 4,426 re-queued, and 152 more for years a newer filing gave up (#646).
+  - [x] SEC and Korea, sums over a grid (muffin-ingest#306, muffin-deployment#645): over every stored filing, 1,745
+        American splits of 2024 to 2026 and 4,363 older ones now add up, and 84 and 195 are no longer placed.
+        4,426 filings re-queued, and 152 more for years a newer filing gave up (#646).
   - [x] Europe's revenue notes (muffin-ingest#309, muffin-deployment#644, `esef` 14).
   - [x] Hong Kong (muffin-ingest#308, muffin-deployment#648, `hkex` 5): 951 of 5,952 reports differ, 208 gain
         a split. Its re-read started by itself at 23:41.
