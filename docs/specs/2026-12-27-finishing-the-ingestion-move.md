@@ -206,3 +206,6 @@ The old table stays as `listing_legacy` until step 7.
 - **"Revenue ¥0"** stood on the pages of about 1,500 companies: the app read an empty figure as zero (muffin-ui#164).
 - **No company's figures were worked out from 18:56 to about 20:35** on 2026-12-27: one company with five reverse splits had
   a share factor that rounded to zero (muffin-deployment#668).
+- **After both were worked out** (20:40): 99.5% of companies outside the SEC hold a revenue (88% before) and 89% a total debt
+  (76%); of SEC filers, 98% a total debt (83%).
+- **The statements table** listed its lines in the order the rows came in and named four quarters "2026" (muffin-ui#165).
