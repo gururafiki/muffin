@@ -5014,8 +5014,9 @@ regulator holding a filer, and what was read
       them waiting for the reader. Background runs are limited to two of four (muffin-deployment#635,
       muffin-ingest#302).
       [note](docs/deferred/2026-09-16-sql-pool-run-granularity-blocks-every-lane.md)
-- [ ] check 2026-12-27 — **after #299**: the mean of a `cninfo` run (was 8.2 min) and of an `edinet` one
-      (1.5), and the hours `sql` was held a day.
+- [ ] check 2026-12-31 — **after #299**: the mean of a `cninfo` run (was 8.2 min) and of an `edinet` one
+      (1.5), and the hours `sql` was held a day. On 12-27 the re-reads of that week fill the slots and
+      a run waits inside for its pool (20 min a run), so the figure says nothing yet.
       [note](docs/deferred/2026-09-16-sql-pool-run-granularity-blocks-every-lane.md)
 - [ ] **orjson has a critical advisory with no fixed release** (2026-12-25): upgrade when one exists.
       `filelock` 4.3.0 is in (muffin-ingest#238, #239, merged and rolled 2026-12-25).
@@ -5023,11 +5024,12 @@ regulator holding a filer, and what was read
 - [x] **1,081 companies are shown under a symbol we do not price**: shown under the one we price since
       2026-12-25 11:18 (muffin-deployment#632, muffin-ui#156); old tickers lead to their company.
       [note](docs/deferred/2026-12-24-a-thousand-companies-are-shown-under-a-symbol-we-do-not-price.md)
-- [ ] **109 companies worth $4.3tn are priced on US over-the-counter lines** (2026-12-25): Airbus, ICBC, every
+- [x] **109 companies worth $4.3tn are priced on US over-the-counter lines** (2026-12-25; **2026-12-27: five are
+      left**, each a separate line: State Bank of India's receipt, Telecom Italia's savings share, Richter, two others): Airbus, ICBC, every
       large H-share. Built: muffin-ingest#302, muffin-deployment#635. After the roll, replay
       `security_symbology` for the 164 companies the rule changes, then check their symbols.
       [note](docs/deferred/2026-10-05-what-the-dead-symbol-repair-cannot-reach.md)
-- [ ] check 2026-12-27 — **the re-priced companies**: each has a price history under its new symbol and a
+- [x] check 2026-12-27 — **the re-priced companies**: done, 14 of 14 looked at have it. Each has a price history under its new symbol and a
       market cap (`security_price_span`, `security_market_cap_usd`), and the H-shares carry their
       A-share's segments (CNINFO's Hong Kong list links them by `.HK` symbol).
       [note](docs/deferred/2026-10-05-what-the-dead-symbol-repair-cannot-reach.md)
@@ -5065,8 +5067,8 @@ regulator holding a filer, and what was read
 - [ ] **Taiwan's re-reads** (muffin-ingest#310, muffin-deployment#646): `aupalmwl` (13 financial holding
       companies, fresh lists) and `ikcpepzh` (the whole grid, 2,409 reports due), both launched 23:50.
       [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
-- [ ] check 2026-12-27 — the re-reads' counters, Cathay's and Fubon's pages, and `new_nport_filings` (a tick at
-      00:06 that succeeds). [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
+- [ ] check 2026-12-29 — the re-reads' counters, Cathay's and Fubon's pages (53 runs of `ikcpepzh` still queued on
+      12-27). `new_nport_filings` succeeds since 12-27 00:06. [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
 - [ ] **China's reports by year, unit and layout** (muffin-ingest#316, muffin-deployment#649): rolled 02:21 and
       deployed 02:39 UTC on 2026-12-27. Every held report is read again by backfill `nwjlpskm` (stage 2 alone,
       `grid:cninfo_filer`, priority −1, about 30 hours).
