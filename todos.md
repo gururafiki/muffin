@@ -5049,7 +5049,10 @@ regulator holding a filer, and what was read
       First five companies read, every split equal to the filed total; 1,514 reports of 2010 to 2026
       listed. `cvm_reports_due` reads the history by itself, one to two days.
       - [x] muffin-deployment#642 (the source counted in coverage, the coverage page's texts): deployed 22:23.
-      - [ ] check 2026-12-28: `every_cvm_report_was_read`, the counters of a few runs, the share of
+      - 2026-12-27 18:30: about a fifth of each year's reports are read, and 15 of those 20 or so companies have a
+        split every year since 2014. The last four runs waited behind 700 others and were moved forward. The check
+        reads zero meanwhile, because it counts only reports waiting a week.
+      - [ ] check 2026-12-29: `every_cvm_report_was_read`, the counters of a few runs, the share of
         reports with a split by year (scans before 2014 read into nothing), and one company's page.
       [spec](docs/specs/2026-12-25-brazil-segments.md),
       [note](docs/deferred/2026-12-25-which-market-comes-next.md)
