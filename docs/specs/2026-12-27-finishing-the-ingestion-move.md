@@ -164,5 +164,11 @@ The old table stays as `listing_legacy` until step 7.
   muffin-ui#162). The yearly figure now counts until the first trailing one: SAP 13 weekly points, now 573.
 - **A "whole" that states less than another of the filer's own lines is no whole** (muffin-ingest#326). 106 companies'
   figures change; it is read last instead of first.
+- **Profit included the minority owners' share, and one debt was counted twice** (muffin-ingest#327), both found by
+  reading what moved AWAY from Yahoo's figures in the re-read. Leaving proxy statements out (#325) had also removed the
+  only place some companies name their own net income; it is now the shared profit less the others' share (Texas
+  Roadhouse, Welltower). T-Mobile, Devon and AMD file one debt under two names. 327 companies. Over 611 filers, net
+  income: 133 yearly figures become Yahoo's and 1 stops being; current debt: 44 and none. A third rule, for totals of
+  depreciation that leave out amortisation, was right 95 times and wrong 47, so it was dropped.
 - **Earnings per share were shown without cents** in the financial statements (muffin-ui#163): UnitedHealth's 13.23
   read "$13". Found by opening four pages on live data.
