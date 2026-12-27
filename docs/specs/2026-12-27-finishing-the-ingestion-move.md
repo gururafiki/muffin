@@ -11,7 +11,9 @@ two services, a scheduler of its own, 11 dashboard panels and 6 alerts that desc
 exists. Ending it gives:
 - one place that says what ran, what failed and why;
 - about 750 MB of memory back (`openbb-api` 619 MB, `supabase-functions` 131 MB), under limits of 2.5 GB;
-- business lines on a page minutes after a filing is read, rather than up to an hour.
+- the hourly rebuild of the business-lines table, which was months from its limit, replaced by an update of what
+  changed. **Correction, 2026-12-27:** this said business lines would reach a page sooner. They already do at once:
+  a stock page reads `security_segment_current`, and only the dashboards, coverage and classification read the table.
 
 ## What is left, measured 2026-12-27
 

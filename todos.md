@@ -5076,8 +5076,8 @@ regulator holding a filer, and what was read
 - [x] **A split of the segments' own total** (muffin-ingest#315, muffin-deployment#649): Nu Holdings, JBS,
       Birkenstock and Weyco, 18 filings.
 - [x] The hourly heartbeat goes before every other run (muffin-ingest#313).
-- [ ] **The data disk grows 380 -> 480 GB** (the user, 2026-12-27; muffin-deployment#650, about $4.25 a month): merged,
-      deploys after the night's backup.
+- [x] **The data disk grew 380 -> 480 GB** on 2026-12-27 (the user's decision, about $4.25 a month): 472 GB usable, 191
+      free, and the three Dagster services kept running through the deploy.
 - [ ] check 2026-12-29 — **China after its re-read**: reports still behind version 28 (a second pass over the grid if
       any), the 346 company-years a thousand times off, the pages of China Coal, SF Holding and Yili, and the 52
       newly matched companies' first reports.
