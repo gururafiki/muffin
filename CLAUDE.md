@@ -7823,7 +7823,7 @@ muffin-deployment#639 to #641; muffin-ui#159. Spec: `docs/specs/2026-12-25-brazi
 ### Four readers in one evening, and what only an outside figure can show (2026-12-26, night)
 
 muffin-ingest#306 (SEC, Korea), #308 (Hong Kong), #309 (Europe), #310 (Taiwan), #311, #312;
-muffin-deployment#642 to #648. China's reader follows (branch `china-s-reports-by-year`).
+muffin-deployment#642 to #648. China's reader is in the next section.
 
 - **A SPLIT THAT ADDS UP TO ITSELF PROVES NOTHING. HOLD IT AGAINST A FIGURE FROM OUTSIDE THE TABLE.**
   - Sinopec's total row was taken for a line: the split came to exactly twice its revenue, and added up.
@@ -7861,6 +7861,43 @@ muffin-deployment#642 to #648. China's reader follows (branch `china-s-reports-b
   reports. Hold the year against the day of publication.
 - **A DEPLOY CAN FAIL ON SOMEONE ELSE'S SITE**: a third-party package site was down. Read which step failed
   before looking for a cause in the change.
+
+### China held against its own key figures, and companies no registry reached (2026-12-27)
+
+muffin-ingest#313 to #316, muffin-deployment#649. Note:
+`docs/deferred/2026-12-26-china-s-reports-by-year-unit-and-layout.md`.
+
+- **A YARDSTICK IS ONLY AS GOOD AS WHERE IT WAS READ, SO READ WHAT IT RULES OUT, NOT ONLY WHAT IT SAVES.**
+  China's splits are held to the revenue the report states. The first version took the first amount beside
+  the word, and it was the first quarter's, a division's or a subsidiary's. The second took figures printed to
+  the fen, and lost Air China (stated in thousands, the unit over the table) and Yunnan Aluminium (a chart
+  that draws last year's bar beside this year's). It now takes the figure named inside the key-figures
+  section, under that section's unit. A trust's fees are in its TOTAL operating revenue alone: 475 m
+  against 20 m.
+- **A SENTENCE IS WEAKER EVIDENCE THAN A KEY FIGURE, SO ASK MORE OF IT.** Any figure falls within 0.3 to 1.2 of
+  another by some factor of a thousand one time in five. Datang Power's 77 bn became 77 m that way. A figure
+  from a sentence now changes a unit only where the split comes within a tenth of it.
+- **READ EVERY CHANGE THE COUNTS CALL "OTHER".** "No correct split lost, 278 put right" was true while two power
+  companies were being divided by a thousand and two lists of customers were read as products. All four sat
+  among 40 lines nobody had to classify.
+- **KEEP WHAT STANDS BEFORE THE LAST RULE.** Three changes to that rule each cost a re-read of the same
+  reports. The comparison now saves the figures as they were before it, so the next change is a computation.
+- **TWO LISTS PRINTED AS ONE ADD UP TO TWICE THE REVENUE** (Yili FY2005: industries, then products). Where
+  the first lines come to the revenue exactly, they are the split and the rest a second one.
+- **THE LIST OF COMPANIES A REGULATOR COVERS BUT HOLDS NO FILING FOR IS A TO-DO LIST. READ IT BY NAME.** It
+  named 52 Chinese companies nobody had asked CNINFO about, Moore Threads and Huadian New Energy among them.
+  Their listing row had no symbol in it, and the registry read the code from there alone. Two Indian ones
+  were held under the ISIN they had before a share split; the first nine characters name the company and
+  the kind of share, and do not change.
+- **A COMPARISON ON THE NODE SLOWS THE PRICE NIGHT.** Six containers took its runs from ~90 to 167-192
+  seconds. This computer reads a Chinese report in about a second against 4.5 there, so the files are fetched
+  160 at a time and read here (`cninfo_gate_here.py` in `dagster-pipeline-local-test`).
+- **A KILLED POOL LEAVES ITS WORKERS.** 31 of them, some 14 hours old, held 1.5 GB. Kill the group, and look
+  for `spawn_main` with parent 1.
+- **A CANARY GOES FIRST.** The hourly heartbeat waited behind 445 queued runs since pools are held per step.
+  It carries the short lanes' priority now.
+- **A COMPANY'S NAME WRITTEN FROM MEMORY WAS WRONG THREE TIMES** in comments (山东钢铁 as 华能国际). Look the
+  code up in the database.
 
 ## Running an OpenSandbox server locally
 

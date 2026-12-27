@@ -5067,9 +5067,14 @@ regulator holding a filer, and what was read
       [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
 - [ ] check 2026-12-27 — the re-reads' counters, Cathay's and Fubon's pages, and `new_nport_filings` (a tick at
       00:06 that succeeds). [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
-- [ ] **China's reports by year, unit and layout** (branch `china-s-reports-by-year`): the comparison over
-      ~8,000 stored reports runs on the node since 23:54; then the PR and the re-read.
+- [ ] **China's reports by year, unit and layout** (muffin-ingest#316, muffin-deployment#649): the
+      reader is merged 2026-12-27 01:51 UTC; it rolls after the price night, then version 28 and the re-read.
       [note](docs/deferred/2026-12-26-china-s-reports-by-year-unit-and-layout.md)
+- [x] **54 companies no registry had matched** (muffin-ingest#314): 52 Chinese ones by the symbol they are priced
+      by, two Indian ones by the ISIN a split renewed.
+- [x] **A split of the segments' own total** (muffin-ingest#315, muffin-deployment#649): Nu Holdings, JBS,
+      Birkenstock and Weyco, 18 filings.
+- [x] The hourly heartbeat goes before every other run (muffin-ingest#313).
 - [ ] **Brazil's audited statements are in the files the segment lane fetches** (2026-12-26): three years a
       report, where we hold Yahoo's.
       [note](docs/deferred/2026-12-26-brazil-s-audited-statements-are-in-the-same-files.md)

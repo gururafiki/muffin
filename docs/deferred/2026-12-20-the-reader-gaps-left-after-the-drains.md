@@ -225,6 +225,31 @@ lines add up to a figure the filing tags. Banks, insurers and several exporters 
 
 **Shiseido, closed.** Two unplaced depreciation figures of one FY2018 report, shown as printed.
 
+**Where the large companies without a split are (2026-12-27).** 1,657 of them over $2 bn, $24.3 T, against
+2,979 and $53.9 T on 2026-11-26. 938 ($16.4 T) are in countries no regulator we read covers. A split of revenue
+is what counts here: about 30 banks and insurers have one of total income or premiums instead.
+
+| Regulator | Large companies | With no split | What they are |
+|---|---|---|---|
+| none | 938 | 938 ($16.4 T) | Switzerland, Germany, Saudi Arabia, Australia, Canada and others |
+| SEC | 1,911 | 217 ($2.4 T) | newest report read for all but three. One business, or none stated (NextEra, Ulta, VICI, Edison) |
+| ESEF | 548 | 159 ($2.1 T) | listed above; 26 more have no report in the index |
+| NSE | 354 | 161 ($1.5 T) | most declare a single segment |
+| China | 1,164 | 30 ($0.5 T) | 14 of them had no filer, below |
+| Japan | 469 | 44 ($0.4 T) | 21 have no filer: property trusts, which have one business |
+| Taiwan | 155 | 43 ($0.5 T) | the 13 financial holding companies, being read now |
+| Korea, Hong Kong, Brazil | 387 | 65 ($0.6 T) | Brazil's first reading still runs |
+
+**Companies no registry had matched (muffin-ingest#314).** 52 Chinese ones held a listing row with no symbol in
+it (Moore Threads, Huadian New Energy, the B-shares of BOE, Gujing and Baosight), and two Indian ones the ISIN
+from before a share split. All 54 are matched from the next weekly registry run on.
+
+**The segments' own total (muffin-ingest#315).** Nu Holdings splits its segments' $12,084 m by country, and its
+revenue, $15,775 m, counts more. JBS, Birkenstock and Weyco have the same shape: 18 filings gain a split.
+
+**Left on purpose:** COSCO Shipping Ports files its annual report in Hong Kong as a page of links to its parts.
+34 companies have done so for 122 reports, and it is the only one with no whole report since 2009.
+
 ## Done when
 
 Each bucket above is either fixed and re-measured, or each remaining company carries a cause read
