@@ -6000,9 +6000,9 @@ left on the edge function. [Spec](docs/specs/2026-12-27-finishing-the-ingestion-
 - [x] Step 6 — `market.listing` as the derived view (muffin-deployment#654, muffin-ingest#319). No company loses its
       symbol, so there was no list to decide on; the old table stays as `listing_legacy` until step 7
 - [ ] Step 7 — the list of what no new lane reproduces, to the user; the drops 30 days after. Counted again once the
-      full SEC re-read (`yfwakpdy`, from 2026-12-27 14:58) has ended
+      full SEC re-read (`yvbottcz`, from 2026-12-27 17:05) has ended
 - [ ] Step 8 — docs and skills describe one system. The guide does; the skills are mirrored when step 5 merges
-- [ ] check 2026-12-28 — **the SEC re-read `yfwakpdy`** ended, its figures compared with the snapshot of 12-27 13:38,
+- [ ] check 2026-12-28 — **the SEC re-read `yvbottcz`** ended, its figures compared with the snapshot of 12-27 13:38,
       NVIDIA's, TSMC's, Alibaba's and McDonald's ratios over the years, and market-verify green
 
 

@@ -7848,7 +7848,7 @@ muffin-ingest#313 to #316, muffin-deployment#649. Note:
 
 ### Dagster runs everything, and what a company calls its revenue (2026-12-27)
 
-muffin-ingest#317 to #324, muffin-deployment#651 to #662, muffin-ui#160 and #161. Record:
+muffin-ingest#317 to #325, muffin-deployment#651 to #663, muffin-ui#160 to #162. Record:
 `docs/specs/2026-12-27-finishing-the-ingestion-move.md`, *As built*.
 
 - **ONE ODD QUARTER IN A FIFTY-COMPANY TEST LED TO 450 COMPANIES SHOWING PART OF THEIR REVENUE.** Reading more SEC
@@ -7887,6 +7887,23 @@ muffin-ingest#317 to #324, muffin-deployment#651 to #662, muffin-ui#160 and #161
   is written.
 - **A SHARE COUNT CAN BE STATED IN MILLIONS WITHOUT SAYING SO** (McDonald's 716.4). Net income over earnings per share
   says what it should come to.
+- **"THE NEWEST FILING WINS" NEEDS TO ASK WHAT KIND OF FILING.** SEC's company facts include proxy statements, whose pay
+  table repeats five years of net income tagged by hand. Filed after the annual report, it won: Medtronic's 3,676 million
+  became 3,676 dollars, and Kymera's loss a profit, in about 90 companies (FedEx, Schwab, PG&E). `sec_facts` skips forms
+  ending in 14A or 14C.
+- **COMPARE EVERY LINE WITH THE OTHER PROVIDER, NOT ONLY THE ONE YOU CAME FOR.** One query over 265,095 pairs of yearly
+  figures, sorted by how many are 15% apart, took a minute and found the proxies, the insurers' missing medical costs
+  (UnitedHealth 51 of 365 billion) and the foreign filers' missing bonds (TSMC 32 of 958 billion). Then ask of each
+  difference whether it is a definition: ours equalled Yahoo's "as reported" operating income in 99% of cases.
+- **A FALLBACK THAT IS ALL OR NOTHING VANISHES WHEN THE BETTER FIGURE FIRST APPEARS.** The ratio view used yearly
+  earnings only for a company with no trailing figure at all. Yahoo's first trailing ones are of 2026, so SAP's and
+  TSMC's price-to-earnings charts lost every year before. Fall back per period.
+- **`git add -A` IN A TEST FOLDER COMMITTED A LINK NAMED `node_modules`,** because the ignore rule `node_modules/` does
+  not match a link. Checking that commit out then REPLACED the installed packages with the link: git removes ignored
+  files that stand in its way. Add files by name, and read `git status --short` before every commit.
+- **SAYING "QUEUED BEHIND" IS NOT QUEUEING IT.** I told the user the full SEC read was queued behind a five-company
+  check, and had launched only the check. An hour and forty minutes passed with nothing running. Launch it in the same
+  command, or say it is not launched.
 
 ## Running an OpenSandbox server locally
 

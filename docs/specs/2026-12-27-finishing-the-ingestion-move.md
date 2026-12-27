@@ -153,3 +153,12 @@ The old table stays as `listing_legacy` until step 7.
   period.
 - **The stock page's income statement put quarters beside years and credited Yahoo for the SEC's figures**
   (muffin-ui#161).
+- **A pay table overwrote net income** (muffin-ingest#325). A proxy statement repeats five years of it, tagged by hand
+  and filed after the annual report: 75 companies off by a thousand or a million (Medtronic, FedEx, Schwab), 12 with
+  the wrong sign.
+- **Two lines were read in part** (muffin-ingest#325, muffin-deployment#663). A health insurer's cost left out the care
+  it pays for (UnitedHealth 50.7 of 364.7 bn). Long-term debt left out bonds for foreign filers (TSMC 32 of 958 bn), and
+  was empty for companies that name only convertible notes or a credit line: 326 of the 400 figures now added are
+  Yahoo's. About 150 filers' cost of revenue, stated without depreciation, was not read.
+- **Price-to-earnings and price-to-book charts of foreign companies began in 2026** (muffin-deployment#663,
+  muffin-ui#162). The yearly figure now counts until the first trailing one: SAP 13 weekly points, now 573.
