@@ -5052,8 +5052,8 @@ regulator holding a filer, and what was read
       - 2026-12-27 18:30: about a fifth of each year's reports are read, and 15 of those 20 or so companies have a
         split every year since 2014. The last four runs waited behind 700 others and were moved forward. The check
         reads zero meanwhile, because it counts only reports waiting a week.
-      - [ ] check 2026-12-29: `every_cvm_report_was_read`, the counters of a few runs, the share of
-        reports with a split by year (scans before 2014 read into nothing), and one company's page.
+      - [x] check 2026-12-29: `every_cvm_report_was_read` passes, all 1,530 reports are read, and 65% to 76% of
+        each year's hold a split of the year's revenue, 2011 to 2026.
       [spec](docs/specs/2026-12-25-brazil-segments.md),
       [note](docs/deferred/2026-12-25-which-market-comes-next.md)
 - [x] **Every reader's comparison read, and all live** (2026-12-26, 22:14 to 23:49 UTC):
@@ -5070,8 +5070,10 @@ regulator holding a filer, and what was read
 - [ ] **Taiwan's re-reads** (muffin-ingest#310, muffin-deployment#646): `aupalmwl` (13 financial holding
       companies, fresh lists) and `ikcpepzh` (the whole grid, 2,409 reports due), both launched 23:50.
       [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
-- [ ] check 2026-12-29 — the re-reads' counters, Cathay's and Fubon's pages (53 runs of `ikcpepzh` still queued on
-      12-27). `new_nport_filings` succeeds since 12-27 00:06. [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
+- [x] check 2026-12-29 — Taiwan is read but for 250 reports of 37 companies, which the daily visits take. Cathay
+      (350.4 bn) and Fubon (381.3 bn) hold their five businesses to the bank's own total. Micro-Star's 2013 and 2014,
+      Parade's 2014 to 2017 and Mitac's 2015 are still a thousand times too small:
+      [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
 - [ ] **China's reports by year, unit and layout** (muffin-ingest#316, muffin-deployment#649): rolled 02:21 and
       deployed 02:39 UTC on 2026-12-27. Every held report is read again by backfill `nwjlpskm` (stage 2 alone,
       `grid:cninfo_filer`, priority −1, about 30 hours).
@@ -5083,9 +5085,13 @@ regulator holding a filer, and what was read
 - [x] The hourly heartbeat goes before every other run (muffin-ingest#313).
 - [x] **The data disk grew 380 -> 480 GB** on 2026-12-27 (the user's decision, about $4.25 a month): 472 GB usable, 191
       free, and the three Dagster services kept running through the deploy.
-- [ ] check 2026-12-29 — **China after its re-read**: reports still behind version 28 (a second pass over the grid if
-      any), the 346 company-years a thousand times off, the pages of China Coal, SF Holding and Yili, and the 52
-      newly matched companies' first reports.
+- [x] check 2026-12-29 — **China after its re-read**: every report we hold is read. SF Holding, Yili and China Coal are
+      right (China Coal's businesses add up to more than its revenue before eliminations, so they are kept and not
+      drawn as a split). 32 company-years are still 100 times too large, all of 2004 to 2011 but Hengli's, which is a
+      real change of business; they stand in the 18,473 older reports not held, 2007 to 2020 mostly, which the daily
+      visits have fetched since 12-28 at 2,000 to 4,000 a day (about 13 GB a day).
+- [ ] check 2027-01-04 — those 18,473 older Chinese reports are read, the 32 company-years are right, and `/mnt/data`
+      stands under 80% (64% on 12-29).
       [note](docs/deferred/2026-12-26-china-s-reports-by-year-unit-and-layout.md)
 - [ ] **Brazil's audited statements are in the files the segment lane fetches** (2026-12-26): three years a
       report, where we hold Yahoo's.
@@ -6021,8 +6027,18 @@ left on the edge function. [Spec](docs/specs/2026-12-27-finishing-the-ingestion-
 - [x] What share of companies holds each yearly line, sampled daily, with a panel and an alert (muffin-deployment#667)
 - [ ] The accounts of 6,139 companies in Japan, Korea and India from the reports on our disk: for the user to decide
       ([note](docs/deferred/2026-12-27-asia-s-accounts-are-in-the-reports-we-hold.md))
-- [ ] check 2026-12-28 — **the SEC re-read** (`yunvvsjf`, the full one on #330's reader, launched 2026-12-27 19:23) ended, its figures compared with the snapshot of 12-27 13:38,
-      NVIDIA's, TSMC's, Alibaba's and McDonald's ratios over the years, and market-verify green
+- [x] check 2026-12-28 — **the SEC re-read** ended 12-27 21:22, 78 of 78. 7,700 yearly figures became Yahoo's and 214 of
+      110 companies stopped being them; the ratios of NVIDIA, TSMC, Alibaba, McDonald's, Apple and SAP read soundly over
+      ten to twenty years.
+- [x] **A company's own years say which of its names is the line** (muffin-ingest#331, 2026-12-29): those 214, and 1,600
+      figures in all become Yahoo's over 3,808 filers, 3 stop being them.
+- [x] **Total non-current assets were shown as "long-lived assets"** for 870 companies, Disney and Intel among them; the
+      weekly SEC number lookup timed out since the listings became a view; the daily data check failed two days on a
+      right figure (muffin-deployment#669, 2026-12-29).
+- [x] **A new company is priced the next night** (muffin-ingest#332): 725 waited for the rotation on 12-29.
+- [ ] check 2026-12-30 — the third SEC read (`the-name-its-own-years-confirm`), the first prices of 737 companies
+      (Garmin, Chubb, Bunge), `security_cik`, Korea's registry, the SEC segment pass that a roll had cancelled on 12-27
+      (`every_sec_filing_was_read`), and market-verify green
 
 
 ## Other P2

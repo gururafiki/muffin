@@ -7941,6 +7941,32 @@ muffin-ingest#317 to #329, muffin-deployment#651 to #663, muffin-ui#160 to #163.
 - **DATA NOBODY CAN REACH IS NOT DELIVERED.** 172,508 earnings quarters were loaded for a list that showed eight. When a
   load ends, open the page and look for the oldest row.
 
+### The names a company uses, and three checks that were wrong (2026-12-29)
+
+muffin-ingest#331 and #332, muffin-deployment#669.
+
+- **7,700 FIGURES PUT RIGHT AND 214 PUT WRONG IS NOT DONE UNTIL THE 214 ARE LOOKED UP.** In the companies' own answers
+  they were five shapes: one debt under two names added up (GE HealthCare, Costco), a loss filed without its sign, a late
+  report with a typing slip (Nutanix's 1,507m profit for a 255m loss), a part read as the whole, a total with a part added
+  again. One ranking of names cannot be right for everyone; the company's other years say which name it means.
+- **A RULE WRITTEN FOR ONE COMPANY UNDID INTEL'S.** "The other name states less, so this one is the whole" was Carter's.
+  Asking that the parts ADD UP to it kept Carter's and gave Intel its 13.0 bn back. Only the run over all 3,808 filers
+  showed it, after 868 had come out clean.
+- **YAHOO'S FIGURE IS NOT ALWAYS THE LINE.** It gives Kinetik the profit it shares with its partners, and utilities their
+  depreciation without the rest. Net income stays the owners' share, and depreciation is never the smaller name.
+- **SWAPPING A TABLE FOR A VIEW CHANGES THE PLAN OF EVERY FUNCTION THAT READS IT.** `apply_cik_map` gets SEC's map as one
+  jsonb value, which Postgres takes for one row, so over the new `market.listing` it compared 10,317 tickers with 19,853
+  lines one by one. No test is large enough to show it. After such a swap, time each weekly job that joins it.
+- **A CHECK CAN GO RED BECAUSE THE DATA GOT BETTER.** Share counts are restated for splits, receipts and thousands since
+  12-27, and the check still wanted the filing's own number (Banco Macro). When a derivation starts to change a figure on
+  purpose, change the check that compares it in the same pull request.
+- **MEASURE BEFORE LOOSENING A RULE THAT LOOKS TOO STRICT.** SEC's evening index names the day it was built, and we wait a
+  day for it. The next evening's file held 12 to 51 more filings for that day, five times of six. The wait is right.
+- **TOTAL NON-CURRENT ASSETS ARE NOT LONG-LIVED ASSETS.** A line's label was wrong for 870 companies for months, and every
+  number under it was right. Compare a line with the total it belongs to: Disney's was 88% of everything it owns.
+- **GITHUB CAN LEAVE A FINISHED JOB `in_progress` WITH THE RESULT `success`.** A wait on the status never ends. Wait for a
+  result on every check, and for `mergeStateStatus` CLEAN.
+
 ## Running an OpenSandbox server locally
 
 - **`docker run -d -p 8080:8080 -v /var/run/docker.sock:/var/run/docker.sock opensandbox/server:latest`.**
