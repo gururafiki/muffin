@@ -11,6 +11,7 @@ group of old rows was compared with the new lanes' by company and period. Counte
 | US earnings against estimates, from Nasdaq | 141,957 | **31,159 quarters, 3,111 companies** (24,798 of them before June 2025) | Nasdaq has refused us since 2026-12-18; Yahoo's history covers 2,714 companies |
 | The same, from Alpha Vantage | 4,835 | **806 quarters, 42 companies** | one test in August |
 | SEC statements read by the old reader | 44,542 | **7,431 figures, 615 companies**, 70 whole statements of 24 companies | mostly pay in shares, administrative cost and operating income of 2008 to 2021, under names the new reader does not trust |
+| SEC figures the old system wrote with no statement behind them | about 39,000, in some 2,700 companies (counted in a sixteenth) | **most of them** | balances at dates that end no period, years before a company's first annual report, companies listed this year |
 | Analyst actions from Finviz | 49,025 | **96 actions, 17 companies** | Yahoo covers the other 2,826 companies |
 | Dividends and splits from Tiingo | 132 | all of them, in 52 companies | the days Yahoo states nothing for |
 | Insider trades without a filing number | 71,497 | **477 trades** | the new lane reads the filings themselves |
