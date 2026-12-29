@@ -6038,10 +6038,13 @@ left on the edge function. [Spec](docs/specs/2026-12-27-finishing-the-ingestion-
       weekly SEC number lookup timed out since the listings became a view; the daily data check failed two days on a
       right figure (muffin-deployment#669, 2026-12-29).
 - [x] **A new company is priced the next night** (muffin-ingest#332): 725 waited for the rotation on 12-29.
-- [ ] **Ninety Taiwanese reports without their unit**: five were stored a thousand times too small (Micro-Star 2013 and
-      2014, Parade 2014, 2015 and 2017) and 85 not at all (Delta, Uni-President). muffin-ingest#333, then a re-read of
-      the 90 ([note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md))
-- [ ] check 2026-12-30 — the third SEC read (`the-name-its-own-years-confirm`), the first prices of 737 companies ([note](docs/specs/2026-12-27-finishing-the-ingestion-move.md))
+- [x] **Ninety Taiwanese reports without their unit**: five were stored a thousand times too small (Micro-Star 2013 and
+      2014, Parade 2014, 2015 and 2017) and 85 not at all (Delta, Uni-President). muffin-ingest#333, muffin-deployment#670;
+      all 90 read again 2026-12-29, and the five are right ([note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md))
+- [x] **Europe's visits failed on 28 and 29 December** (77 of 87 requests): one unanswered request no longer ends a run
+      (muffin-ingest#334, live 22:39), the cache waits longer, and an alarm watches every source (muffin-deployment#671).
+- [ ] check 2026-12-30 — the third SEC read (`the-name-its-own-years-confirm`; done 20:27 on 12-29, figures all worked out,
+      market-verify green 22:49), the first prices of 737 companies ([note](docs/specs/2026-12-27-finishing-the-ingestion-move.md))
       (Garmin, Chubb, Bunge), `security_cik`, Korea's registry, the SEC segment pass that a roll had cancelled on 12-27
       (`every_sec_filing_was_read`), and market-verify green
 

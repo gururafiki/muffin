@@ -7967,6 +7967,34 @@ muffin-ingest#331 and #332, muffin-deployment#669.
 - **GITHUB CAN LEAVE A FINISHED JOB `in_progress` WITH THE RESULT `success`.** A wait on the status never ends. Wait for a
   result on every check, and for `mergeStateStatus` CLEAN.
 
+### Nine more European countries, and what a revenue note adds (2026-12-29)
+
+muffin-ingest#333 and #334 (Taiwan's unit; a request nobody answers) and the pull request for the countries;
+muffin-deployment#670 to #672.
+
+- **A WHOLE NOTE WE ALREADY STORE WAS READ ONLY AS A LAST RESORT.** A European report's revenue note was opened only where
+  its segment note gave nothing. Read beside it, for the kinds of split the segment note leaves out, it gives about 900
+  more over the reports already on disk: Hermès' crafts, Maersk's lines, Safran's, Lifco's industries. It came up because
+  two companies LOST a split when their segment note began to read. Before adding a source, ask what a stored one says
+  that nobody reads.
+- **A LIST OF COUNTRIES UNDER THE SEGMENTS' HEADING IS SOMETIMES THE SEGMENTS** (Telia, Tele2) **AND SOMETIMES KEEPS THEM
+  OUT** (Sandvik, Holmen, Alleima, Cellnex: served as `USA, Kina, Sverige…` for months). No vocabulary separates the two.
+  Reading the note twice does: with every country's name known, if a split by business is still there, the countries were
+  regions.
+- **BEFORE ENABLING A COUNTRY, LOOK AT THE NEWEST REPORT OF ITS COMPANIES.** The index holds Poland, Romania and Czechia,
+  and stopped collecting them in 2022, 2022 and 2020. One Greek report stands under the year 4172, which would have been
+  its company's newest for ever: a report whose period ends after it was published is left out.
+- **TWO DAYS OF EUROPE'S VISITS FAILED AND NOTHING SAID SO** (77 of 87 requests). The index took 20 seconds to open a
+  connection, the cache gave it 10, and the first failure ended the run as a success. There is an alarm now for a source
+  that leaves over half of its requests unanswered, and a run goes on after one failure.
+- **A UNIT LINE THE READER MISSES MAKES FIGURES A THOUSAND TIMES TOO SMALL, AND EVERY SPLIT STILL ADDS UP** (Taiwan: five
+  reports, Micro-Star's among them). The check that finds it compares a company's years with one another.
+- **EACH ROUND'S FIX BROKE ONE COMPANY NO TEST HELD, SEVEN ROUNDS LONG.** What kept it honest was a list, after each full
+  read, of every split LOST and every split CHANGED, read by name. "975 gained, 5 lost" named Mapfre; "28 changed" held
+  Orange's `Activités poursuivies Totem`.
+- **MY OWN READING SCRIPT JOINED TWO LISTS THE READER KEEPS APART**, and a company looked as if it were served twice its
+  revenue. Look at only the first list (`partition_id = 1`), as the app does.
+
 ## Running an OpenSandbox server locally
 
 - **`docker run -d -p 8080:8080 -v /var/run/docker.sock:/var/run/docker.sock opensandbox/server:latest`.**
