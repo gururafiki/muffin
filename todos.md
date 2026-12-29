@@ -4787,7 +4787,7 @@ and instead making deferred notes?").** Measured 2026-12-20 with `market-health`
 query: **2,101 of 5,906** large equities ($30.65 T) hold no placed revenue split for FY2023+. By the
 regulator holding a filer, and what was read
 ([the reader-gap note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)):
-- [ ] SEC (343): 132 hold revenue rows none of which is placed ($1.69 T); 31 hold rows but no
+- [x] SEC (343): 132 hold revenue rows none of which is placed ($1.69 T); 31 hold rows but no
       revenue (banks); 39 read into no rows; 170 file no annual report with the SEC ($3.25 T, a
       home-regulator question, below). [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
       **2026-12-20:** concentration-risk qualifiers (benchmark open, type pinned to geographic),
@@ -4811,7 +4811,7 @@ regulator holding a filer, and what was read
       cells of its own kind: PTC's plain Emflaza cell inside `country:US` no longer reconciles to
       a US total holding a concentration cell. Gate before these: 225 revenue splits gained, 0
       lost. Fifth gate running on `189ef8d`.
-- [ ] ESEF (225): 177 read into no rows ($2.43 T); 17 place other metrics only. [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
+- [x] ESEF (225): 177 read into no rows ($2.43 T); 17 place other metrics only. [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
       **2026-12-20:** banks' total income (label rules for 22 phrases, concepts NetBankingIncome,
       GrossIncome, MargineDiIntermediazione; a concept decides between revenue and total income
       where a label names either). Gate over 3,697 reports: 74 gain a total-income split, 0 real
@@ -4838,7 +4838,7 @@ regulator holding a filer, and what was read
       external revenue (£2,461 m) on table order. Securitas keeps its gross line, from the first
       table, by the first-table rule (a 120m difference; its external line stays printed). Gate 8
       running.
-- [ ] NSE (180): 143 read into no rows ($1.34 T); 35 hold no annual filing since mid-2023. [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
+- [x] NSE (180): 143 read into no rows ($1.34 T); 35 hold no annual filing since mid-2023. [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
       **2026-12-20:** the results list stops at FY2024; SEBI's Integrated Filing carries every
       quarter from March 2025 (`in-capmkt` taxonomy). muffin-ingest#268 (rolled 12:16) reads it,
       muffin-deployment#607 (deployed 12:10) seeds its four axes. Tiny live subset `dbyuzvvb`
@@ -4859,7 +4859,7 @@ regulator holding a filer, and what was read
       standalone refused + 75 absent; the 147 newly named filings fetched; 443 standalone filings
       read as statements; 2,381 `Amp` rows retracted. **India 168 -> 159**, of which 140 state a
       single segment. Total large equities without a split **1,954 ($27.94 T)**.
-- [ ] CNINFO (62): 53 read into no rows ($2.35 T), mostly banks. **Decided 2026-12-20:** regional
+- [x] CNINFO (62): 53 read into no rows ($2.35 T), mostly banks. **Decided 2026-12-20:** regional
       operating segments go on the operating-segment axis as filed; revenue printed only as
       components is computed and kept where it reconciles, marked as computed
       ([the China note](docs/deferred/2026-11-27-what-china-s-segment-note-reader-cannot-read-yet.md)).
@@ -4890,7 +4890,7 @@ regulator holding a filer, and what was read
       could not. muffin-ingest#281 rolled 19:03, `cninfo` 27 with muffin-deployment#620 (deployed
       19:19). `jfktfwwe`'s queued chunks now read at 27; the 21 it ran at 26 (525 filers) re-run
       as `pifafjat` (priority −2), launched 19:22.
-- [ ] EDINET (42): 35 read into no rows; E32486 and E02946's older reports. [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
+- [x] EDINET (42): 35 read into no rows; E32486 and E02946's older reports. [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
       **2026-12-22:** the v13 re-read has landed (30,655 reports). Tagged-split disputes over every
       filer's newest report: **2 of 2,133** (E32486, E33868), from 27 of 1,993.
       **2026-12-23:** US GAAP filers' segment notes (a section of the notes block), revenue less an
@@ -4912,7 +4912,7 @@ regulator holding a filer, and what was read
 - [x] **Shiseido (E00990)**: closed 2026-12-24 without a change. What the reader misses is two unplaced
       depreciation figures of one FY2018 report, and its page shows them in the table as printed.
       [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
-- [ ] **SEC: the column that adds up** (2026-12-24): eliminations were stored as segment revenue for Aon,
+- [x] **SEC: the column that adds up** (2026-12-24): eliminations were stored as segment revenue for Aon,
       Abbott, 3M, State Street and Nike. Gate over 143,217 filings: 2,425 gain their first split, 32
       one-line "splits" go. muffin-ingest#288 (rolled 12:27) and muffin-deployment#625, which re-queues
       14,219 SEC and 318 DART filings and makes 3,394 tagged 6-Ks due. Open: the re-read, then re-measure.
@@ -4925,13 +4925,13 @@ regulator holding a filer, and what was read
       compacted: 20.5 GB -> 9.3 GB, and all 407,658 partitions keep their status. The daily schedule
       starts with muffin-ingest#289; the alert is 15 GB (muffin-deployment#624).
       [note](docs/deferred/2026-12-23-dagster-s-event-log-is-90-percent-superseded.md)
-- [ ] check 2026-12-25 — **the first scheduled prune** (04:40 UTC): `finished=True`, about one day's events
+- [x] check 2026-12-25 — **the first scheduled prune** (04:40 UTC): `finished=True`, about one day's events
       deleted. [note](docs/deferred/2026-12-23-dagster-s-event-log-is-90-percent-superseded.md)
 - [x] **DONE 2026-12-25: 421 of 422 counts identical, 337 MB restored in 11 minutes.** check 2026-12-25 — **prove a restore of Dagster's nightly dump** (in the bucket since 2026-12-24).
       [note](docs/deferred/2026-12-23-dagster-s-database-is-in-no-backup.md)
 - [ ] 2026-12-31 — delete `/mnt/data/dagster-db-copies/` (the copy taken before the prune).
       [note](docs/deferred/2026-12-23-dagster-s-event-log-is-90-percent-superseded.md)
-- [ ] DART (24): 15 hold revenue rows none of which is placed. [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
+- [x] DART (24): 15 hold revenue rows none of which is placed. [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
       **2026-12-22:** two shapes. (1) A company filing SEPARATE statements only had every figure
       refused, because `ConsolidatedAndSeparateFinancialStatementsAxis` is pinned to
       `ConsolidatedMember` (HPSP: splits reconciling to its separate revenue, 172.96 bn won). Read
@@ -4958,7 +4958,7 @@ regulator holding a filer, and what was read
       2026-12-23 07:39; the DART v23 re-read (`zwmvzmxb`, priority −1) was launched 08:00.
       **2026-12-23 Next:** when `zwmvzmxb` ends, run the registry asset (alphanumeric codes) and
       `security_filer_siblings`, then re-measure the 27.
-- [ ] Taiwan (151): waits for pass 2 and stage 2. [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
+- [x] Taiwan (151): waits for pass 2 and stage 2. [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
       **2026-12-21 03:07:** pass 2 (`xowvjafh`) completed; stage 2 over all 529 filers launched as
       `fbxsoxrj` (priority −2). Its outcome counters measure the reader over pass 2's documents,
       so no separate gate.

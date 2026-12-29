@@ -250,6 +250,26 @@ revenue, $15,775 m, counts more. JBS, Birkenstock and Weyco have the same shape:
 **Left on purpose:** COSCO Shipping Ports files its annual report in Hong Kong as a page of links to its parts.
 34 companies have done so for 122 reports, and it is the only one with no whole report since 2009.
 
+**Counted again 2026-12-29, every re-read done.** 5,916 large companies; 1,519 without a split of revenue ($22.4 T),
+942 of them in countries no regulator we read covers. In the markets we read, 4,397 of 4,974 have one, and 88 of
+the other 577 show a split of total income or premiums.
+
+| Regulator | Large companies | With no split of revenue | Of those, total income or premiums |
+|---|---|---|---|
+| none | 942 | 942 ($16.4 T) | |
+| SEC | 1,908 | 184 ($1.7 T) | 35 |
+| NSE | 356 | 157 ($1.4 T), most declare a single segment | |
+| ESEF | 550 | 119 ($1.6 T), 25 of them without a report in the index | 24 |
+| Taiwan | 155 | 29 ($0.4 T) | 14 |
+| China | 1,144 | 10 ($0.3 T) | |
+| Korea | 153 | 21 ($0.2 T) | 4 |
+| Japan | 469 | 41 ($0.2 T), 21 of them property trusts | 1 |
+| Brazil | 46 | 9 ($0.2 T) | 6 |
+| Hong Kong | 193 | 7 ($0.1 T) | 4 |
+
+**Still open, and being done:** nine countries of the European index that nobody had enabled (Austria, Poland, Ireland,
+Greece, Portugal, Hungary, Czechia, Luxembourg, Cyprus): 185 companies, 91 of them large.
+
 ## Done when
 
 Each bucket above is either fixed and re-measured, or each remaining company carries a cause read
