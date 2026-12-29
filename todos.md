@@ -6011,8 +6011,9 @@ left on the edge function. [Spec](docs/specs/2026-12-27-finishing-the-ingestion-
       request to `openbb-api`. [Note](docs/deferred/2026-12-27-the-edge-function-leaves-after-a-quiet-week.md)
 - [x] Step 6 — `market.listing` as the derived view (muffin-deployment#654, muffin-ingest#319). No company loses its
       symbol, so there was no list to decide on; the old table stays as `listing_legacy` until step 7
-- [ ] Step 7 — the list of what no new lane reproduces, to the user; the drops 30 days after. Counted again once the
-      full SEC re-read (`yunvvsjf`) has ended
+- [ ] Step 7 — the list of what no new lane reproduces, to the user; the drops 30 days after. Written and counted
+      2026-12-29; the SEC lines once more when that day's re-read has ended
+      ([note](docs/deferred/2026-12-29-what-only-the-old-system-holds.md))
   - The list also has the SEC figures the edge function wrote straight into the metrics in October 2026, which no
     statement backs: about 39,000 (2,434 in a sixteenth of the companies on 2026-12-27). Balances at dates that are no
     period end, a company's years before its first report, and companies listed this year with no annual report yet.
@@ -6020,6 +6021,7 @@ left on the edge function. [Spec](docs/specs/2026-12-27-finishing-the-ingestion-
       Public Property Invest (`PUBLI.OL`). OpenFIGI no longer knows the old ISINs, so the share-class rule cannot
       pair them. Merge both with `market.merge_security` in the next migration
 - [ ] Step 8 — docs and skills describe one system. The guide does; the skills are mirrored when step 5 merges
+      ([note](docs/deferred/2026-12-27-the-edge-function-leaves-after-a-quiet-week.md))
 - [x] Lines filed in parts, put together, and names only some companies use (muffin-ingest#329 and #330, 2026-12-27);
       one more read of every filer follows the roll
 - [x] A revenue for 1,478 companies and a total debt for about 2,700 more, from lines Yahoo states and nothing read
@@ -6036,7 +6038,10 @@ left on the edge function. [Spec](docs/specs/2026-12-27-finishing-the-ingestion-
       weekly SEC number lookup timed out since the listings became a view; the daily data check failed two days on a
       right figure (muffin-deployment#669, 2026-12-29).
 - [x] **A new company is priced the next night** (muffin-ingest#332): 725 waited for the rotation on 12-29.
-- [ ] check 2026-12-30 — the third SEC read (`the-name-its-own-years-confirm`), the first prices of 737 companies
+- [ ] **Ninety Taiwanese reports without their unit**: five were stored a thousand times too small (Micro-Star 2013 and
+      2014, Parade 2014, 2015 and 2017) and 85 not at all (Delta, Uni-President). muffin-ingest#333, then a re-read of
+      the 90 ([note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md))
+- [ ] check 2026-12-30 — the third SEC read (`the-name-its-own-years-confirm`), the first prices of 737 companies ([note](docs/specs/2026-12-27-finishing-the-ingestion-move.md))
       (Garmin, Chubb, Bunge), `security_cik`, Korea's registry, the SEC segment pass that a roll had cancelled on 12-27
       (`every_sec_filing_was_read`), and market-verify green
 
