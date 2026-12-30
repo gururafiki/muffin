@@ -8019,6 +8019,27 @@ muffin-ingest#338 and #339, muffin-deployment#673 and #674, muffin-ui#166.
 - **A PASS LAUNCHED BY HAND WAITS BEHIND EVERYTHING QUEUED AT ITS PRIORITY.** Two Korean runs held both background slots
   for hours, one of them only waiting for the other. `instance.add_run_tags(run_id, {"dagster/priority": "0"})` moves it.
 
+### Tables printed as running text, and three rules in the wrong order (2026-12-30, evening)
+
+muffin-ingest (Europe's reader, version 16) and muffin-deployment. Record: the European note, *Version 16*.
+
+- **A SPLIT CAN ADD UP WITH EVERY NAME ONE COLUMN OFF.** A page converted from PDF may not say where a line ends, so
+  names are counted onto the columns, and one stray cell shifts them all: Neste's regions each stood over the
+  next one's figures. No sum can see it. Two searches over all companies do: the same figures under other names in
+  another year's report, and a name that is only the end of a longer one the company uses elsewhere.
+- **THE FIGURES CAN JUDGE THE HEADER.** Where every row ends in the sum of the others, the last name must be a
+  total. If none is, the header is not this table's.
+- **A NEW WAY TO READ GOES LAST, AND ADDS ONLY WHAT IS MISSING.** "Read the table as what the note is about" was right
+  for Hexpol and Hydro. Run first, it gave Nolato divisions for products. Run in both readings of the note, it
+  put Sandvik's countries in its divisions' place and SSP's `Air` and `Rail` in its regions'. Run last, for a
+  kind or a year nothing else states, it lost nothing. Three full comparisons to find the place of one rule.
+- **A RULE THAT MENDS ONE REPORT AND BREAKS THREE IS DROPPED THE SAME MINUTE.** Re-read the reports that changed last
+  time first (33 of them, under a minute); only a version that passes those is worth twelve minutes on all.
+- **WHEN A SPLIT DISAPPEARS, ASK WHETHER IT WAS RIGHT.** Sectra's "geography" was its products under the names of
+  countries. It went when the table was read properly, and the list of losses is where it showed.
+- **CUTTING A TEST REPORT OVERWROTE ONE OF THE SAME NAME** (Sandvik's). `git status` before running the tests showed
+  it. Look at the folder first.
+
 ## Running an OpenSandbox server locally
 
 - **`docker run -d -p 8080:8080 -v /var/run/docker.sock:/var/run/docker.sock opensandbox/server:latest`.**

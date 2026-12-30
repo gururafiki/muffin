@@ -147,6 +147,29 @@ Portuguese, 11 of 26 Icelandic). Still missed, each read in its report:
 - Erste's older reports, set in a layout of their own;
 - most reports of 2022: running text with no table at all.
 
+## Version 16 (2026-12-30): notes printed as running text, and pages with text beside the table
+
+Compared over the 3,697 reports on disk, old reader against new: **546 splits gained, 42 changed, 22 no
+longer shown**, each of the 64 read by name. Reports with a split: 1,799 -> 1,975. Of 817 companies, 679 have
+one in their newest report (652 before).
+
+- **Running text.** A converted page can keep no mark of where a line ends. Its cells are counted out into rows
+  under the header, and the figures judge the header: where the rows end in their total and no name says
+  "total", a name begins with a figure, or a name breaks off (`Pohjois- ja`), every name is one column off and
+  the table is left unread. Neste, Indutrade and Acciona added up perfectly with each region's figures under its
+  neighbour's name.
+- **Text beside the table** (Bavarian Nordic, Ambu, NTG, ALK): the page is parted into its columns first.
+- **A header printed again** under a title or a new year begins the next table (Alfa Laval's orders, then its
+  sales; Vicat's 2023, then 2022). With neither, it is the same table going on (Hikma).
+- **A table taken for regions, of which nothing came**, is read as what the note is about: Hexpol's two divisions
+  over its markets, Hydro's and Boliden's products. Only for a kind or a year the note does not state otherwise.
+- Finnish headings and places; `25/26` as a year; a flow is never held to a balance-sheet figure (KBC 2022).
+
+**Known, and left:** DFDS 2023 (`Division` for Logistics Division), Frasers 2023 (`(£’m)` for Oceania),
+Matas (`sales` for Retail sales), Systemair and Scandic (names cut at a line's end), RCS 2024, Diös 2025 (its own
+rounding is out by more than the bound), Tokmanni (one coarser list of countries). Joining columns until there are
+as many as the header names was tried for Frasers, and broke three reports of 33 to mend one.
+
 ## What to do
 
 - Read Schneider's FY2024 block with the per-table dump to see which rule misses (cause 1).

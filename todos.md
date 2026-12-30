@@ -4919,8 +4919,10 @@ regulator holding a filer, and what was read
       [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
 - [ ] **Nine more European countries** (Austria, Greece, Ireland, Portugal, Luxembourg, Hungary, Iceland, Lithuania,
       Cyprus; 130 companies): live 2026-12-30 (muffin-ingest#335 to #337, muffin-deployment#672). Poland, Romania and
-      Czechia stay off: the index stopped collecting them. Open: their reports are being fetched, and every stored
-      European report is read again (backfill `ecqeralv`); then count what is still missing.
+      Czechia stay off: the index stopped collecting them. **Version 16 the same day** (muffin-ingest#341,
+      muffin-deployment#675): reports printed as running text, 546 more splits. Open: the second pass over
+      reports the index refused (backfill `wamlmmon`), the re-read at version 16 (`xezigeon`); then count what
+      is still missing.
       [note](docs/deferred/2026-11-28-what-europe-s-segment-note-reader-cannot-read-yet.md)
 - [x] **Prune Dagster's event log** (2026-12-24): 6,225,776 superseded events deleted in three passes, then
       compacted: 20.5 GB -> 9.3 GB, and all 407,658 partitions keep their status. The daily schedule
