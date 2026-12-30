@@ -270,6 +270,17 @@ the other 577 show a split of total income or premiums.
 **Still open, and being done:** nine countries of the European index that nobody had enabled (Austria, Poland, Ireland,
 Greece, Portugal, Hungary, Czechia, Luxembourg, Cyprus): 185 companies, 91 of them large.
 
+**A company with no full year (2026-12-30).** SpaceX ($2.1 T) was the largest of the 184 without a split under the SEC.
+Its two quarterly reports are read and add up; the page serves full years, and it has none until its first annual
+report. 55 companies are in that position (Honeywell Aerospace, Quantinuum, Janus Living, INNIO). They now show their
+newest quarter, under its own date and from a view of its own (`security_segment_quarter`, muffin-deployment#674,
+muffin-ui#166). The prospectus was looked at first: in a first listing it carries no tagged figures.
+
+**Lists under a heading that is no kind of ours (2026-12-30).** 78 companies filing with the SEC and 462 Chinese ones
+split their whole revenue by SALES CHANNEL (stores, online, wholesale), and the figures add up exactly. They stand
+under "More from the filing". Only six companies ($31 bn) have nothing else: Lamar Advertising files billboards, transit
+and logos under that heading. A fourth tab beside Products, Segments and Geography is a question for the user.
+
 ## Done when
 
 Each bucket above is either fixed and re-measured, or each remaining company carries a cause read

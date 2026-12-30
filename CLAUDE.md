@@ -8001,6 +8001,24 @@ muffin-deployment#670 to #672.
 - **AFTER A LARGE GAIN, SEARCH THE GAINED LISTS FOR LINES THAT CANNOT BE WHAT THEY ARE FILED AS.** Contract balances,
   performance obligations and `Kund 1` stood among 641 new splits by product, each adding up.
 
+### Read and not shown, and a symbol asked again under the same wrong name (2026-12-30)
+
+muffin-ingest#338 and #339, muffin-deployment#673 and #674, muffin-ui#166.
+
+- **"NO BUSINESS LINES" CAN MEAN "NONE FOR A FULL YEAR".** SpaceX, $2.1 T, had 84 revenue figures read, placed and adding
+  up, and an empty page, because the view serves years and it has no annual report yet. 55 companies were like it. When a
+  large company lacks something, look for its rows in the raw table before looking at the reader.
+- **A SHORTER PERIOD GETS A VIEW OF ITS OWN** (`security_segment_quarter`), as premiums did. In the yearly view a quarter
+  would read as a company that discloses a quarter of itself, and the income chart would draw it so.
+- **RE-ASKING THE SAME DIRECTORY GIVES THE SAME WRONG NAME.** OpenFIGI writes LG Electronics India as `LGEL`; the exchange
+  and Yahoo write `LGEINDIA`. We already held the exchange's own symbol, by ISIN, for the filings. It now comes first.
+- **AND THE OTHER SPELLING IS NOT A RULE UNTIL EACH ANSWER IS READ.** Of 13 Korean companies tried on the other board, 5
+  were right, 3 answered as funds (Yahoo's shadow of a line that is not there) and 5 had no answer. Five rows, not a rule.
+- **IN A TEST, `string_agg(a || b)` DROPS THE ROW WHERE `b` IS EMPTY**, so the fault it should catch shows as nothing.
+  Coalesce every part. Two of ten faults passed for that and for a nested line named like a larger one.
+- **A PASS LAUNCHED BY HAND WAITS BEHIND EVERYTHING QUEUED AT ITS PRIORITY.** Two Korean runs held both background slots
+  for hours, one of them only waiting for the other. `instance.add_run_tags(run_id, {"dagster/priority": "0"})` moves it.
+
 ## Running an OpenSandbox server locally
 
 - **`docker run -d -p 8080:8080 -v /var/run/docker.sock:/var/run/docker.sock opensandbox/server:latest`.**

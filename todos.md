@@ -5015,9 +5015,8 @@ regulator holding a filer, and what was read
       them waiting for the reader. Background runs are limited to two of four (muffin-deployment#635,
       muffin-ingest#302).
       [note](docs/deferred/2026-09-16-sql-pool-run-granularity-blocks-every-lane.md)
-- [ ] check 2026-12-31 — **after #299**: the mean of a `cninfo` run (was 8.2 min) and of an `edinet` one
-      (1.5), and the hours `sql` was held a day. On 12-27 the re-reads of that week fill the slots and
-      a run waits inside for its pool (20 min a run), so the figure says nothing yet.
+- [x] check 2026-12-31 — **after #299** (done 2026-12-30): a `cninfo` run takes 0.6 to 1.5 min (was 8.2), an
+      `edinet` one 1.0 (was 1.5), and the database slot is held 3 to 5 hours a day (was about 20).
       [note](docs/deferred/2026-09-16-sql-pool-run-granularity-blocks-every-lane.md)
 - [ ] **orjson has a critical advisory with no fixed release** (2026-12-25): upgrade when one exists.
       `filelock` 4.3.0 is in (muffin-ingest#238, #239, merged and rolled 2026-12-25).
@@ -6044,7 +6043,7 @@ left on the edge function. [Spec](docs/specs/2026-12-27-finishing-the-ingestion-
       all 90 read again 2026-12-29, and the five are right ([note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md))
 - [x] **Europe's visits failed on 28 and 29 December** (77 of 87 requests): one unanswered request no longer ends a run
       (muffin-ingest#334, live 22:39), the cache waits longer, and an alarm watches every source (muffin-deployment#671).
-- [ ] check 2026-12-30 — the third SEC read (`the-name-its-own-years-confirm`; done 20:27 on 12-29, figures all worked out,
+- [x] check 2026-12-30 — the third SEC read (`the-name-its-own-years-confirm`; **all confirmed 2026-12-30**; done 20:27 on 12-29, figures all worked out,
       market-verify green 22:49), the first prices of 737 companies ([note](docs/specs/2026-12-27-finishing-the-ingestion-move.md))
       (Garmin, Chubb, Bunge), `security_cik`, Korea's registry, the SEC segment pass that a roll had cancelled on 12-27
       (`every_sec_filing_was_read`), and market-verify green
