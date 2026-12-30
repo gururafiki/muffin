@@ -8040,6 +8040,29 @@ muffin-ingest (Europe's reader, version 16) and muffin-deployment. Record: the E
 - **CUTTING A TEST REPORT OVERWROTE ONE OF THE SAME NAME** (Sandvik's). `git status` before running the tests showed
   it. Look at the folder first.
 
+### A split of no size of the company's, and a laptop that shut itself down (2026-12-30, night)
+
+muffin-ingest#342, #344 and #345, muffin-deployment#676. Record: the European note, *Version 17*.
+
+- **HOLD EACH TOTAL TO THE COMPANY'S OWN TOP LINE, WHATEVER IT ADDS UP TO.** Billerud breaks down 248 m of other income
+  under a total it tags, beside 40,488 m of sales, and it came out as its products. Setting all 6,800 stored totals
+  against the largest top line of their report found twelve like it already served, one a million times too large. The
+  gap was clean (all wrong under 0.1, the smallest right one at 0.17), which is what makes it a rule and not a guess.
+- **`2023/24` WAS TAKEN FOR 2023, SO A YEAR'S FIGURES STOOD UNDER THE ONE BEFORE.** Found by a test over a real report, whose
+  second year was missing. Every split added up. Retailers and Nordic groups end their years in spring.
+- **LIST THE REPORTS THAT HOLD A TABLE AND SERVE NOTHING, AND READ WHAT EACH CALLS ITS TOP LINE.** 350 of them: rents,
+  premiums, `Basisindtægter`, or three rows that nobody added up. Sixty now read, most for a missing word.
+- **AN ABSOLUTE BOUND SUITS ONE SIZE OF COMPANY.** 0.05% was written for Tokio Marine and refused a 500 m split off by one
+  unit. Bound rounding by what rounding does: three standard deviations of one error a part.
+- **READING MORE TABLES CAN LOSE A SPLIT.** Hydro's and Ithaca's products went because a subtotal now read first and was
+  then refused, and nothing looked behind it. Refuse a candidate where it is found, not after it has won.
+- **AFTER A NARROW CHANGE, READ THE REPORTS THAT HOLD ITS WORDS, NOT ALL OF THEM.** The saved results say which: 43, then
+  26 of 3,829. The second list caught BAE's `Kingdom of Saudi Arabia`, refused by a rule meant for `Kingdom Rest of`.
+- **THE LAPTOP SLEEPS WITH ITS LID CLOSED, AND `caffeinate` DOES NOT STOP THAT.** It slept from 18:07 to 22:06 with a
+  comparison half done, then shut down for heat (`Dark Wake Thermal Emergency`) when six processes ran in the dark.
+  Read `pmset -g log | grep -E "Sleep|Wake"` when the clock jumps; with the lid closed, run two processes at most,
+  or on the server outside the price night.
+
 ## Running an OpenSandbox server locally
 
 - **`docker run -d -p 8080:8080 -v /var/run/docker.sock:/var/run/docker.sock opensandbox/server:latest`.**

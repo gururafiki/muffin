@@ -4921,8 +4921,11 @@ regulator holding a filer, and what was read
       Cyprus; 130 companies): live 2026-12-30 (muffin-ingest#335 to #337, muffin-deployment#672). Poland, Romania and
       Czechia stay off: the index stopped collecting them. **Version 16 the same day** (muffin-ingest#341,
       muffin-deployment#675): reports printed as running text, 546 more splits. Open: the second pass over
-      reports the index refused (backfill `wamlmmon`), the re-read at version 16 (`xezigeon`); then count what
-      is still missing.
+      reports the index refused (done; a fourth pass runs for the last 147). **Version 17 the same night**
+      (muffin-ingest#344 and #345, muffin-deployment#676): landlords, insurers and savings banks, 303 more splits.
+      The version 16 re-read finished (200 of 200 runs). **2026-12-31:** the re-read at 17 starts by itself after the
+      price night (`/tmp/claude-eunode/run4.sh` on the node, reason `eu-v17-again`, ~3 h): check it ended, count
+      companies with a split per country, time the app's reads, then tick this.
       [note](docs/deferred/2026-11-28-what-europe-s-segment-note-reader-cannot-read-yet.md)
 - [x] **Prune Dagster's event log** (2026-12-24): 6,225,776 superseded events deleted in three passes, then
       compacted: 20.5 GB -> 9.3 GB, and all 407,658 partitions keep their status. The daily schedule

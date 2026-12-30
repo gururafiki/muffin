@@ -170,6 +170,37 @@ Matas (`sales` for Retail sales), Systemair and Scandic (names cut at a line's e
 rounding is out by more than the bound), Tokmanni (one coarser list of countries). Joining columns until there are
 as many as the header names was tried for Frasers, and broke three reports of 33 to mend one.
 
+## Version 17 (2026-12-30): landlords, insurers, savings banks, and a year over two calendar ones
+
+muffin-ingest#344, muffin-deployment#676. Compared over the 3,829 reports on disk: **303 splits gained, 47
+changed, 18 no longer shown**, each of the last two read by name. Companies with no split in their two newest
+reports: 115 -> 91 of 860.
+
+- **What a company calls its top line.** A landlord tags its rents and an insurer its premiums. A split may now be
+  held to either where no revenue is tagged that it comes to (never a bank's premiums: they are its insurance arm's).
+- **A total nobody printed.** Norway's savings banks set net interest, net fees and net trading for each division and
+  go on to the costs. The first rows are added up only where they come to the figure the report tags.
+- **A revenue row over its parts** (Clas Ohlson, Thule), **two years side by side** under the same names (Jyske), a year
+  with its own names over it (Sparebanken Vest's 2024 had stood one name off), `Year ended` or a unit over every column.
+- **What rounding explains.** A table's own printed total may miss its parts by three standard deviations of one
+  rounding a part. The old bound, 0.05%, refused any split of 500 m that missed by one.
+- **`2023/24` is the year ending in 2024.** It was read as 2023: Colruyt's 2023/24 figures were served as the year
+  before.
+- **A split must be of the company's size.** Each total was set against the largest top line its report tags, over
+  6,800 splits: every one under a tenth was wrong (PostNL's other income, Renault's, Balfour Beatty's), one of Aegon's
+  was a million times too large, and the smallest right one stood at 0.17. Limits: 0.15 to 1,000; 0.3 in the revenue note.
+- **In the revenue note only a tagged total counts**, table by table: Hydro's sales before its price hedges are no
+  figure of its accounts, and read first they left the note with no split.
+  (muffin-ingest#345: a year the report tags no top line for is held to the nearest that it does.)
+- No parts of a company: how long leases still run, what insurance revenue is recognised for, opening balances, a
+  figure and what was added to it, rents beside their own discounts.
+
+**Known, and left** (each opened): Unicaja (one segment), SEB (its rows stand one label off), Almirall (its columns
+have lost their names), British Land and Landsec's newer reports (rents by share of joint ventures), Hufvudstaden (three
+revenue rows, one a business), SOL (percentages between the columns), Nord-Norge (the names stand in a line over the
+table), IG Group, TBC, Mediolanum. Most of the other 80 tag no note a machine can read (Intesa, Aviva, Industrivärden,
+Sofina), or the index stopped at 2022.
+
 ## What to do
 
 - Read Schneider's FY2024 block with the per-table dump to see which rule misses (cause 1).
