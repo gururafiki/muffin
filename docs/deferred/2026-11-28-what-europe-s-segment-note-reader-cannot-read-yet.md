@@ -121,6 +121,32 @@ The fix would be to scope the skip to the table the sentence introduces, not to 
 - Sanofi, which holds no SEC split and so is ESEF's: one segment (`Biopharma`) and three regions
   summing to revenue (FY2025 43,626m).
 
+## Version 15 (2026-12-29): nine more countries, and the revenue note
+
+muffin-ingest#335, #336 and #337, muffin-deployment#672. Compared over the 3,697 reports on
+disk, old reader against new: **1,075 splits gained, 71 changed, 5 no longer shown**.
+
+- **Countries.** The index holds nine more that it still collects: Austria, Greece, Portugal, Ireland,
+  Hungary, Luxembourg, Iceland, Lithuania and Cyprus. **Poland and Romania stop at 2022, Czechia at 2020**,
+  and Malta, Germany and Switzerland are not in it at all.
+- **The revenue note is read beside the segment note** (it was only a last resort) and gives the kinds of
+  split the segment note leaves out. 210 companies gain a kind; a split by product goes from 82 companies to 235.
+- **Countries under the segments' heading** no longer stand for the divisions (Sandvik, Holmen, Alleima,
+  Cellnex): the note is read once more with every country's name known.
+- Causes fixed on the way: names wrapped over several header lines (JD's `and Outdoors`), one table set as
+  two (Bonheur, cause 12), the short list of country names (Swedish, Spanish, German, Greek, Hungarian).
+
+**Of 229 sample reports of these countries, 143 place a split** (45 of 56 Austrian, 39 of 53 Greek, 13 of 26
+Portuguese, 11 of 26 Icelandic). Still missed, each read in its report:
+
+- OTP: the total of its segments is stated nowhere else;
+- REN: tags no revenue, and its total row reads `GRUPO`;
+- Altri: two markets over a total with no name;
+- Sonae, Reitir and Arion: figures and headers sit in different columns;
+- Eurofins, Kerry's 2024 report, Kingspan's 2022 one, Reinet, Cairn: not traced;
+- Erste's older reports, set in a layout of their own;
+- most reports of 2022: running text with no table at all.
+
 ## What to do
 
 - Read Schneider's FY2024 block with the per-table dump to see which rule misses (cause 1).

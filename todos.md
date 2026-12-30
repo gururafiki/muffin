@@ -4917,10 +4917,11 @@ regulator holding a filer, and what was read
       one-line "splits" go. muffin-ingest#288 (rolled 12:27) and muffin-deployment#625, which re-queues
       14,219 SEC and 318 DART filings and makes 3,394 tagged 6-Ks due. Open: the re-read, then re-measure.
       [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
-- [ ] **Austria, Greece, Ireland, Portugal, Luxembourg, Hungary, Poland, Czechia, Cyprus in ESEF** (95 large
-      companies without a split, ~$0.7 T): filings.xbrl.org was down from 22:10 on 2026-12-23. Sample
-      five a country with the reader, add the vocabulary, then the coverage rows.
-      [note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md)
+- [ ] **Nine more European countries** (Austria, Greece, Ireland, Portugal, Luxembourg, Hungary, Iceland, Lithuania,
+      Cyprus; 130 companies): live 2026-12-30 (muffin-ingest#335 to #337, muffin-deployment#672). Poland, Romania and
+      Czechia stay off: the index stopped collecting them. Open: their reports are being fetched, and every stored
+      European report is read again (backfill `ecqeralv`); then count what is still missing.
+      [note](docs/deferred/2026-11-28-what-europe-s-segment-note-reader-cannot-read-yet.md)
 - [x] **Prune Dagster's event log** (2026-12-24): 6,225,776 superseded events deleted in three passes, then
       compacted: 20.5 GB -> 9.3 GB, and all 407,658 partitions keep their status. The daily schedule
       starts with muffin-ingest#289; the alert is 15 GB (muffin-deployment#624).

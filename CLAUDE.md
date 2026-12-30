@@ -7973,8 +7973,8 @@ muffin-ingest#333 and #334 (Taiwan's unit; a request nobody answers) and the pul
 muffin-deployment#670 to #672.
 
 - **A WHOLE NOTE WE ALREADY STORE WAS READ ONLY AS A LAST RESORT.** A European report's revenue note was opened only where
-  its segment note gave nothing. Read beside it, for the kinds of split the segment note leaves out, it gives about 900
-  more over the reports already on disk: Hermès' crafts, Maersk's lines, Safran's, Lifco's industries. It came up because
+  its segment note gave nothing. Read beside it, for the kinds of split the segment note leaves out, it gives about 1,000
+  more over the reports already on disk (companies with a split by product went from 82 to 235): Hermès' crafts, Maersk's lines, Securitas' services, Addtech's industries. It came up because
   two companies LOST a split when their segment note began to read. Before adding a source, ask what a stored one says
   that nobody reads.
 - **A LIST OF COUNTRIES UNDER THE SEGMENTS' HEADING IS SOMETIMES THE SEGMENTS** (Telia, Tele2) **AND SOMETIMES KEEPS THEM
@@ -7994,6 +7994,12 @@ muffin-deployment#670 to #672.
   Orange's `Activités poursuivies Totem`.
 - **MY OWN READING SCRIPT JOINED TWO LISTS THE READER KEEPS APART**, and a company looked as if it were served twice its
   revenue. Look at only the first list (`partition_id = 1`), as the app does.
+- **"NO TEST FAILS WITHOUT IT" DOES NOT MEAN "NOTHING NEEDS IT".** A fault run missed three rules, so I took them out.
+  Two were indeed unneeded. The third cost 42 splits (Securitas' services, Campari's brands, Legrand). Take a rule out
+  only after reading everything held without it; and where it is needed, the real report it breaks shows what the test
+  has to look like, which three invented ones had not.
+- **AFTER A LARGE GAIN, SEARCH THE GAINED LISTS FOR LINES THAT CANNOT BE WHAT THEY ARE FILED AS.** Contract balances,
+  performance obligations and `Kund 1` stood among 641 new splits by product, each adding up.
 
 ## Running an OpenSandbox server locally
 
