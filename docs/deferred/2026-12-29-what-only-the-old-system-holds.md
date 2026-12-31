@@ -1,6 +1,6 @@
 # What only the old system holds
 
-Created 2026-12-29 · Waits for the user's answer · Status: open
+Created 2026-12-29 · Decided 2026-12-31 · Drops on or after 2027-01-26 · Status: open
 
 Step 7 of [finishing the ingestion move](../specs/2026-12-27-finishing-the-ingestion-move.md). The old system stopped
 writing on 2026-12-27. The user's rule (2026-12-05) is that a row goes only once a new lane reproduces it, so each
@@ -19,12 +19,17 @@ group of old rows was compared with the new lanes' by company and period. Counte
 | The old system's own records (`refresh_run`, `refresh_log`, `backlog_sample`, `backlog_negative_cache`, `cron_resource`) | 68 MB | its history of runs | of no use to the app |
 | Eleven columns on the companies table (`*_missing_at`, `*_fetched_at`, `nse_history_walked_at`) | — | nothing | the old system's notes on whom it had asked |
 
+## Decided (the user, 2026-12-31)
+
+**Keep only the unique rows.** What exists nowhere else stays under its old source name, and the app keeps showing it where
+it does today. Duplicates, the old system's own logs and its leftover columns go. No figure is lost.
+
 ## What to do
 
-1. The user chooses what stays.
-2. One migration on or after **2027-01-26**: columns and system tables first, then the duplicated rows. Whatever only
-   the old system holds stays unless the user says otherwise, under its own source name, where the app reads it today.
-3. Recount each group the same day, since the SEC re-read of 2026-12-29 lowers the third.
+1. One migration on or after **2027-01-26**: columns and system tables first, then the duplicated rows of each group.
+2. Recount each group the same day: later SEC re-reads lower the third and fourth.
+3. For each group, the rows to delete are selected by "a new lane holds this company, line and period", never by source
+   alone. A guard test keeps one unique row beside one duplicate in every group.
 
 ## Done when
 

@@ -1,6 +1,6 @@
 # Asia's accounts are in the reports we already hold
 
-Created 2026-12-27 · Waits for the user's go-ahead · Status: open
+Created 2026-12-27 · Approved by the user 2026-12-31 · Status: open, a spec comes first
 
 ## What was found
 
@@ -29,8 +29,8 @@ No provider is asked for anything: it is a second reading of files on disk.
 
 ## What to do
 
-1. Ask the user (a new source of statements is a plan of its own, with the usual spec).
-2. If approved: a reader per vocabulary into `security_statement` under the regulator's own source, above Yahoo and
+1. ~~Ask the user.~~ Approved 2026-12-31, to follow the switch-off of the old system on 2027-01-03.
+2. A spec, then a reader per vocabulary into `security_statement` under the regulator's own source, above Yahoo and
    below nothing; per-share figures dated by their report, so splits are applied as for the SEC; compared with Yahoo's
    figures for the years both state, as `facts_gate.sh` does for the SEC.
 

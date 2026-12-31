@@ -6016,7 +6016,8 @@ left on the edge function. [Spec](docs/specs/2026-12-27-finishing-the-ingestion-
       request to `openbb-api`. [Note](docs/deferred/2026-12-27-the-edge-function-leaves-after-a-quiet-week.md)
 - [x] Step 6 — `market.listing` as the derived view (muffin-deployment#654, muffin-ingest#319). No company loses its
       symbol, so there was no list to decide on; the old table stays as `listing_legacy` until step 7
-- [ ] Step 7 — the list of what no new lane reproduces, to the user; the drops 30 days after. Written and counted
+- [ ] Step 7 — **decided 2026-12-31: keep only the unique rows**; the drops on or after 2027-01-26. The list of what no
+      new lane reproduces: Written and counted
       2026-12-29; the SEC lines once more when that day's re-read has ended
       ([note](docs/deferred/2026-12-29-what-only-the-old-system-holds.md))
   - The list also has the SEC figures the edge function wrote straight into the metrics in October 2026, which no
@@ -6032,7 +6033,8 @@ left on the edge function. [Spec](docs/specs/2026-12-27-finishing-the-ingestion-
 - [x] A revenue for 1,478 companies and a total debt for about 2,700 more, from lines Yahoo states and nothing read
       (muffin-deployment#665 and #666, 2026-12-27)
 - [x] What share of companies holds each yearly line, sampled daily, with a panel and an alert (muffin-deployment#667)
-- [ ] The accounts of 6,139 companies in Japan, Korea and India from the reports on our disk: for the user to decide
+- [ ] The accounts of 6,139 companies in Japan, Korea and India from the reports on our disk: **approved 2026-12-31**, a
+      spec first
       ([note](docs/deferred/2026-12-27-asia-s-accounts-are-in-the-reports-we-hold.md))
 - [x] check 2026-12-28 — **the SEC re-read** ended 12-27 21:22, 78 of 78. 7,700 yearly figures became Yahoo's and 214 of
       110 companies stopped being them; the ratios of NVIDIA, TSMC, Alibaba, McDonald's, Apple and SAP read soundly over
@@ -6048,6 +6050,10 @@ left on the edge function. [Spec](docs/specs/2026-12-27-finishing-the-ingestion-
       all 90 read again 2026-12-29, and the five are right ([note](docs/deferred/2026-12-20-the-reader-gaps-left-after-the-drains.md))
 - [x] **Europe's visits failed on 28 and 29 December** (77 of 87 requests): one unanswered request no longer ends a run
       (muffin-ingest#334, live 22:39), the cache waits longer, and an alarm watches every source (muffin-deployment#671).
+- [x] CLAUDE.md is split (the user, 2026-12-31): 705 KB → 30 KB, with the lessons unchanged in fourteen files under
+      [docs/lessons/](docs/lessons/), every line accounted for
+- [ ] Two lines of the skill `dagster-ingestion-best-practices` still send the reader to CLAUDE.md for lessons: fix them in
+      `muffin-ingest` with its next pull request, and mirror here
 - [x] check 2026-12-30 — the third SEC read (`the-name-its-own-years-confirm`; **all confirmed 2026-12-30**; done 20:27 on 12-29, figures all worked out,
       market-verify green 22:49), the first prices of 737 companies ([note](docs/specs/2026-12-27-finishing-the-ingestion-move.md))
       (Garmin, Chubb, Bunge), `security_cik`, Korea's registry, the SEC segment pass that a roll had cancelled on 12-27
